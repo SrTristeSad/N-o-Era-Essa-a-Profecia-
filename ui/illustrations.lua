@@ -5,6 +5,7 @@ local W,H=480,164
 local pi=math.pi
 local sin,cos=math.sin,math.cos
 local lg=love.graphics
+local unitScale=1
 local P={
  ink={.22,.23,.24}, paper={.96,.92,.82}, stone={.73,.70,.63},
  stone2={.84,.81,.73}, shadow={.52,.52,.49}, wood={.55,.36,.25},
@@ -21,7 +22,13 @@ local function outline(c,x,y,w,h,width)
  color(c); lg.setLineWidth(width or 1); lg.rectangle("line",x,y,w,h)
 end
 local function poly(c,...)
- color(c); lg.polygon("fill",...)
+ local vertices={...}
+ color(c)
+ -- LÖVE só garante o preenchimento de polígonos convexos.
+ if love.math.isConvex(vertices) then lg.polygon("fill",vertices)
+ else
+  for _,triangle in ipairs(love.math.triangulate(vertices)) do lg.polygon("fill",triangle) end
+ end
 end
 local function line(c,width,...)
  color(c); lg.setLineWidth(width); lg.line(...)
@@ -40,21 +47,21 @@ end
 local function weather(s) return s.world and s.world.weather or "Céu limpo" end
 
 -- Cera imóvel. Pavio escuro liga a chama à cera através de um vão visível.
--- O ponto inferior da chama fica 4 unidades acima da cera:
--- ~2,5 px na largura móvel de 300 px, ~4 px na largura de referência.
+-- O vão é de aproximadamente 2,5 pixels lógicos em cada resolução.
 function V.candle(x,y,t,phase)
  local f=phase or 0
  local lean=sin(t*2.8+f)*1.5+sin(t*4.1+f)*.45
- local tip=y-18+sin(t*3.6+f)*1.2
+ local base=y-2.5/unitScale
+ local tip=base-14+sin(t*3.6+f)*1.2
  rect(P.cream,x-5,y,10,23)
  poly(P.paper,x-5,y,x-2,y-1,x+2,y,x+5,y-1,x+5,y+5,x+2,y+4,x+1,y+9,x-1,y+8,x-1,y+3,x-5,y+4)
  line(P.ink,.85,x-5,y+1,x-5,y+23,x+5,y+23,x+5,y+1)
- line(P.ink,1.65,x,y+.5,x+.3,y-5)
+ line(P.ink,math.max(1,1/unitScale),x,y+.5,x+.3,base-1)
  -- Chama desenhada com contorno contínuo e base ancorada ao pavio.
  local cx=x+.3
- local pts={cx,y-4,cx-3.3,y-5.5,cx-4.1,y-9,cx-2.4,y-12.4,cx+lean,tip,cx+2.6+lean*.45,y-12,cx+4.0,y-8.7,cx+2.7,y-5.4}
+ local pts={cx,base,cx-3.3,base-1.5,cx-4.1,base-5,cx-2.4,base-8.4,cx+lean,tip,cx+2.6+lean*.45,base-8,cx+4.0,base-4.7,cx+2.7,base-1.4}
  poly(P.orange,unpack(pts))
- poly(P.yellow,cx,y-5,cx-1.9,y-7,cx-1.6,y-9.5,cx+lean*.35,y-12.6,cx+1.9,y-8.8,cx+1.6,y-6.6)
+ poly(P.yellow,cx,base-1,cx-1.9,base-3,cx-1.6,base-5.5,cx+lean*.35,base-8.6,cx+1.9,base-4.8,cx+1.6,base-2.6)
 end
 
 local function stand(x,y,t,p)
@@ -471,9 +478,11 @@ function V.draw(s,x,y,w,h,t)
  local scale=math.min(w/W,h/H)
  lg.translate((w-W*scale)/2,(h-H*scale)/2)
  lg.scale(scale,scale)
+ unitScale=scale
  rect(P.paper,0,0,W,H)
  painters[kind](t or 0,s,s.scene)
  outline(P.ink,.5,.5,W-1,H-1,1)
+ unitScale=1
  lg.pop()
 end
 V.kinds=painters
