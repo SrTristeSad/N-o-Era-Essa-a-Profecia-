@@ -1,4 +1,4 @@
-return {
+local W = {
  items={
   bread={name="Pão",food=30,price=3},
   sword={name="Espada Elizabeth",slot="weapon",attack=6},
@@ -51,3 +51,5 @@ return {
  },
  enemies={slime={name="Slime",hp=24,attack=5,xp=30,gold=8}}
 }
+require("data.campaign")(W)
+return W
