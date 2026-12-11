@@ -1,4 +1,4 @@
-# Não Era Essa a Profecia! — 0.4.2
+# Não Era Essa a Profecia! — 0.4.3
 
 RPG narrativo, simulador de vida e fantasia de humor irreverente, em Lua/LÖVE2D 11.5.
 
@@ -7,6 +7,14 @@ RPG narrativo, simulador de vida e fantasia de humor irreverente, em Lua/LÖVE2D
 Instale o LÖVE (https://love2d.org), baixe este repositório e arraste a pasta que contém `main.lua` sobre o executável do LÖVE, ou execute `love .` na raiz. O workflow **Pacotes de teste** gera o arquivo universal .love, o Windows portátil e tenta compilar um APK de teste. Confira os resultados e os artefatos na aba Actions.
 
 Mouse ou toque para escolher, deslizar ou rolar. No celular, mochila, equipamentos, status e diário abrem em painéis sobre a leitura. Apenas as falas do protagonista são azuis; os diálogos utilizam hífens, sem nomes como etiquetas. O jogo salva após ações; F5 salva e F9 carrega.
+
+## Livro vivo — ilustrações 2D (0.4.3)
+
+`ui/illustrations.lua` desenha dez famílias de ambientes com geometria 2D original, cores chapadas e pequenos movimentos localizados. Não usa imagens geradas, texturas externas, modelos 3D, shaders ou bloom. As 160 cenas estão mapeadas para esses ambientes; o despertar de Elizabeth, o portal e o salão dos reflexos recebem composições próprias. A arte da vela tem corpo de cera imóvel, pavio desenhado separadamente e chama cujo ponto inferior fica cerca de 2,5 pixels lógicos acima da cera. A chama oscila, sem deformar o corpo da vela.
+
+A água, nuvens, bandeiras, estrelas, runas e clima animam-se em um relógio visual independente da simulação. Cenas externas consideram o horário e o clima; a neve do arco de inverno é localizada. A faixa de arte ocupa no máximo 164 pixels lógicos de altura e reduz proporcionalmente em telas estreitas. Ela não é desenhada quando está fora da região rolável. Toque ou clique sobre a ilustração para pausar/retomar (ou pressione F6). O relógio visual pausa também quando o app perde foco, abre a conjuração ou exibe um painel móvel.
+
+A narrativa, escolhas e arquivos de save permanecem os mesmos. Não há animações de corpo de personagens nesta etapa; elas exigem ilustrações e partes próprias para preservar o estilo. O teste de renderização valida os ambientes em três resoluções, quatro climas e múltiplas fases; também exporta uma folha de contato PNG na aba Actions.
 
 ## Campanha 0.4.2 — aventura e personagens
 
