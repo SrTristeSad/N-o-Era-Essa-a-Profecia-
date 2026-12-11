@@ -108,6 +108,44 @@ local function runeRing(x,y,t,rx,ry,active)
   end
  end
 end
+-- Objetos com componentes separados, não personagens improvisados em 3D.
+local function sword(x,y,t)
+ local lean=sin(t*1.8)*.035
+ lg.push(); lg.translate(x,y); lg.rotate(lean)
+ poly(P.stone2,0,-40,-5,-30,-4,13,4,13,5,-30)
+ poly(P.paper,0,-40,0,13,4,13,5,-30)
+ line(P.ink,.85,0,-40,-5,-30,-4,13,4,13,5,-30,0,-40)
+ rect(P.gold,-13,12,26,4)
+ rect(P.wood,-3,16,6,17)
+ for i=0,3 do line(P.ink,.7,-3,18+i*4,3,20+i*4) end
+ circle(P.gold,0,35,4)
+ local a=t*1.2
+ line(P.water,1,0,-27,0,-16)
+ circle(P.water2,0,-12,1.7+sin(a)*.3)
+ lg.pop()
+end
+local function portal(x,y,t,stable)
+ -- Silhueta plana, pequena fresta de luz. Sem bloom nem reflexos volumétricos.
+ local bw=stable and 52 or 26+sin(t*2)*5
+ ellipse(P.shadow,x,y,64,7)
+ poly(P.dark,x-bw,y,x-bw,y-50,x-bw*.85,y-71,x-bw*.45,y-84,x+bw*.45,y-84,x+bw*.85,y-71,x+bw,y-50,x+bw,y)
+ poly(P.water,x-bw+4,y-4,x-bw+4,y-49,x-bw*.80,y-68,x-bw*.43,y-80,x+bw*.43,y-80,x+bw*.80,y-68,x+bw-4,y-49,x+bw-4,y-4)
+ if stable then
+  -- Uma janela de quarto reconhecível atrás do limiar.
+  rect(P.stone2,x-30,y-60,60,43)
+  rect(P.dark,x-14,y-53,28,24)
+  rect(P.water2,x-11,y-50,22,18)
+  line(P.shadow,1,x,y-50,x,y-32)
+  rect(P.wood,x-25,y-21,35,6)
+ else
+  line(P.water2,1.2,x-bw*.7,y-35,x+bw*.5,y-36+sin(t*3)*3)
+ end
+ for i=1,5 do
+  local py=y-7-mod(t*13+i*19,70)
+  local px=x+(i%2==0 and -1 or 1)*(bw+3+sin(t*1.5+i)*2)
+  color(P.water2,.75); lg.rectangle("fill",px,py,1.5,3)
+ end
+end
 local function hall(t,s,id)
  rect(P.stone2,0,0,W,H)
  rect(P.shadow,0,0,W,9)
@@ -132,8 +170,24 @@ local function hall(t,s,id)
  for _,yy in ipairs({116,136,159}) do line(P.shadow,.6,0,yy,W,yy) end
  if id=="start" or id=="debt_6" or id=="after_5" then
   runeRing(240,133,t,103,23,true)
+  if id=="debt_6" or id=="after_5" then portal(240,131,t,id=="after_5") end
   stand(106,86,t,1); stand(374,86,t,2)
   V.candle(154,123,t,3); V.candle(326,123,t,4)
+ elseif id=="debt_4" then
+  rect(P.wood,196,113,88,10); rect(P.wood,205,123,6,22); rect(P.wood,269,123,6,22)
+  rect(P.dark,211,19,58,94); outline(P.gold,211,19,58,94,1.4)
+  sword(240,67,t)
+  line(P.water2,.8,215,23,215,109)
+  V.candle(185,90,t,1); V.candle(295,90,t,2)
+ elseif id=="mirror_2" or id=="mirror_3" then
+  ellipse(P.wood,240,66,38,53); ellipse(P.water2,240,66,32,47)
+  for i=1,3 do
+   local a=t*.85+i*2*pi/3
+   local px,py=240+cos(a)*19,66+sin(a)*28
+   circle(P.water,px,7,1.3); circle(P.paper,px,py,1)
+  end
+  runeRing(240,138,t,65,13,true)
+  stand(130,86,t,1); stand(350,86,t,2)
  else
   rect(P.wood,183,84,114,17); rect(P.wood,191,100,7,29); rect(P.wood,282,100,7,29)
   rect(P.paper,200,78,80,13)
@@ -288,6 +342,34 @@ local function exteriorWeather(t,s,snow)
    local y=90+mod(i*11+t*3,65)
    line(P.leaf,1.4,x,y,x+3,y+sin(t*4+i)*1.4)
   end
+ end
+end
+local function demonHall(t,s,id)
+ rect(P.dark,0,0,W,H)
+ rect({.43,.40,.46},0,108,W,56)
+ for _,xx in ipairs({20,101,359,440}) do
+  rect(P.ink,xx,0,19,113)
+  rect(P.purple,xx+3,8,4,98)
+  rect(P.shadow,xx-4,104,27,9)
+ end
+ arch(194,9,92,102,{.26,.29,.37})
+ for i=0,2 do
+  local x=206+i*34
+  rect(P.ink,x,34,15,47)
+  rect(s.flags and s.flags.war_resolved and P.water or P.shadow,x+3,38,9,39)
+ end
+ flag(70,19,t,P.purple,45); flag(389,19,t,P.purple,45)
+ rect(P.wood,150,109,180,12)
+ rect(P.wood,161,121,8,34); rect(P.wood,311,121,8,34)
+ poly(P.paper,167,102,207,96,241,102,283,96,313,102,309,112,167,112)
+ line(P.red,.9,176,103,210,106,245,101,289,106)
+ V.candle(166,86,t,1); V.candle(316,86,t,3)
+ for _,xx in ipairs({133,347}) do
+  local sway=sin(t*2.2+xx)*2
+  rect(P.stone,xx-4,88,8,30)
+  poly(P.ink,xx-10,85,xx+10,85,xx+5,90,xx-5,90)
+  poly(P.purple,xx-5,83,xx-6,75,xx+sway,63,xx+5,75,xx+5,83)
+  poly(P.cream,xx-2,81,xx+sway*.3,72,xx+2,81)
  end
 end
 local function town(t,s,id)
@@ -445,10 +527,10 @@ local exact={
  talk="tavern",tavern="tavern",tavern_talk="tavern",tavern_end="tavern",tavern_profit="tavern",
  archive="archive",ledger_room="archive",clue_room="archive",map_room="archive",deduction="archive",deduction_fail="archive",
  forest="road",victory="road",road="road",road_saved="road",
- border="village",demoncourt="hall",dragon="cave",dragon_test="village",
+ border="village",demoncourt="demonHall",dragon="cave",dragon_test="village",
  ruins="cave",vault="cave",puzzle1="cave",puzzle2="cave",puzzle3="cave",puzzle_fail="cave",
  council="hall",war="battle",peace="hall",demon_end="battle",epilogue="town",
- strategy="village",strategy_report="battle",strategy_win="road",seraphina_talk="hall",
+ strategy="village",strategy_report="battle",strategy_win="road",seraphina_talk="demonHall",
  mosaic_open="observatory",chronicle_proof="archive",seals_open="cave",cargo_clear="road",relief_done="village",
  after_3="tavern",after_5="hall",after_6="tavern",after_7="road"
 }
@@ -456,9 +538,9 @@ local prefixes={
  {"debt_","hall"},{"arena_","battle"},{"ghost_","tavern"},{"cargo_","road"},{"sewer_","road"},
  {"winter_","road"},{"mine_","cave"},{"stars_","observatory"},{"smug_","archive"},{"relief_","village"},
  {"chronicle_","archive"},{"temple_","cave"},{"mirror_","hall"},{"source_","cave"},{"after_","village"},
- {"lilith_","tavern"},{"morgana_","hall"},{"azura_","cave"},{"eleonora_","hall"},{"seraphina_","hall"}
+ {"lilith_","tavern"},{"morgana_","hall"},{"azura_","cave"},{"eleonora_","hall"},{"seraphina_","demonHall"}
 }
-local painters={hall=hall,town=town,tavern=tavern,archive=archive,road=road,village=village,cave=cave,observatory=observatory,battle=battlefield}
+local painters={hall=hall,demonHall=demonHall,town=town,tavern=tavern,archive=archive,road=road,village=village,cave=cave,observatory=observatory,battle=battlefield}
 function V.kind(id)
  if exact[id] then return exact[id] end
  for _,p in ipairs(prefixes) do if id:sub(1,#p[1])==p[1] then return p[2] end end
