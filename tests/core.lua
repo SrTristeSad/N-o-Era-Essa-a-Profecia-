@@ -1,80 +1,77 @@
 local G=require("core.game")
 local S=require("core.save")
-local s=G.new()
-assert(G.choose(s,1) and s.gold==20)
-assert(G.choose(s,1) and s.bag.sword==1)
-assert(not G.choose(s,1))
-assert(G.use(s,"sword") and s.gear.weapon=="sword")
-assert(G.stats(s)==11)
-assert(G.use(s,"clothes"))
-assert(G.choose(s,2))
-assert(G.choose(s,2) and s.gold==17)
-assert(G.use(s,"bread"))
-assert(G.choose(s,6))
-assert(G.choose(s,1))
-while s.combat do assert(G.fight(s,"attack",function() return 6 end)) end
-assert(s.scene=="victory" and s.xp==30)
-local copy=S.unpack(S.pack(s))
-assert(copy.gold==s.gold and copy.gear.weapon=="sword")
-assert(not S.unpack("broken"))
-print("Core tests OK")
--- Todas as transições e referências devem existir.
 local W=require("data.world")
-local count=0
+local P,M=G.puzzles,G.magic
+local function clone(s) return assert(S.unpack(S.pack(s))) end
+local function act(s,fragment,destination)
+ local previous=s.scene
+ for i,c in ipairs(assert(W.scenes[previous]).choices) do
+  if (not fragment or c.label:find(fragment,1,true)) and (not destination or c.to==destination) and G.available(s,c) then
+   assert(G.visible(s,c),previous..": ação executável está oculta")
+   assert(G.choose(s,i),previous..": "..c.label); return c
+  end
+ end
+ error(previous..": ação não encontrada/disponível: "..tostring(fragment).." -> "..tostring(destination))
+end
+local function go(s,destination,fragment) return act(s,fragment,destination) end
+local function canGo(s,destination)
+ for _,c in ipairs(W.scenes[s.scene].choices) do if c.to==destination and G.available(s,c) then return true end end
+ return false
+end
+local function intro(index)
+ local s=G.new("Teste")
+ assert(G.choose(s,index))
+ go(s,"debt_4"); go(s,"debt_5")
+ assert(s.bag.sword==1 and s.flags.sword)
+ go(s,"debt_6"); go(s,"debt_7"); go(s,"castle")
+ assert(s.flags.briefed and s.flags.permit and s.storyRevision==4)
+ assert(G.use(s,"sword") and G.stats(s)==11)
+ assert(G.use(s,"clothes"))
+ return s
+end
+for i=1,3 do local s=intro(i); assert(s.scene=="castle") end
+
+-- Estrutura e referências de toda a campanha.
+local count,words=0,0
 for id,scene in pairs(W.scenes) do
  count=count+1
- assert(scene.text or scene.blocks,id.." sem narrativa")
- for _,b in ipairs(scene.blocks or {}) do
-  assert(not b.speaker or W.speakers[b.speaker],id.." interlocutor desconhecido")
- end
- for _,choice in ipairs(scene.choices) do
-  for _,field in ipairs({"to","win","flee"}) do
-   assert(not choice[field] or W.scenes[choice[field]],id.." destino inválido")
+ assert(scene.blocks and #scene.blocks>0,id.." sem narrativa")
+ assert(#scene.choices>0,id.." sem saída")
+ local function checkBlocks(blocks)
+  for _,b in ipairs(blocks) do
+   assert(type(b.text)=="string" and #b.text>0,id.." bloco vazio")
+   assert(not b.speaker or W.speakers[b.speaker],id.." interlocutor desconhecido")
   end
+ end
+ checkBlocks(scene.blocks)
+ for _,b in ipairs(scene.blocks) do for _ in b.text:gmatch("%S+") do words=words+1 end end
+ for _,alt in ipairs(scene.alternatives or {}) do checkBlocks(alt.blocks) end
+ if scene.puzzle then assert(P.defs[scene.puzzle],id.." enigma inválido") end
+ for _,choice in ipairs(scene.choices) do
+  for _,field in ipairs({"to","win","flee"}) do assert(not choice[field] or W.scenes[choice[field]],id.." destino inválido: "..tostring(choice[field])) end
   assert(not choice.enemy or W.enemies[choice.enemy],id.." inimigo desconhecido")
   assert(not choice.item or W.items[choice.item],id.." item desconhecido")
+  assert(not choice.consume or W.items[choice.consume],id.." consumo desconhecido")
+  assert(not choice.to or choice.to~="epilogue" or id=="after_5" or choice.set and choice.set.war_resolved or choice.requires and choice.requires.war_resolved==true,id.." acesso prematuro ao epílogo")
  end
 end
-assert(count>=150)
-local sim=G.new("Teste")
-G.simulation.ensure(sim)
-sim.flags.tavern_owner=true
-G.time(sim,1440)
-assert(sim.world.day==2 and sim.world.threat==5 and sim.world.tavernProfit>0)
-local before=sim.world.threat
-sim.flags.war_resolved=true
-G.time(sim,1440)
-assert(sim.world.threat==before)
-sim.scene="tavern_profit"
-local profit=sim.world.tavernProfit
-assert(G.choose(sim,1) and sim.gold==profit and sim.world.tavernProfit==0)
-local p=G.new("Investigador")
-p.scene="puzzle1"
-assert(G.choose(p,2) and p.scene=="puzzle_fail")
-assert(G.choose(p,1) and p.scene=="puzzle1")
-assert(G.choose(p,1) and p.scene=="puzzle2")
-assert(G.choose(p,2) and p.scene=="puzzle3")
-assert(G.choose(p,3) and p.scene=="vault" and p.flags.puzzle_solved)
-local xp,level=p.xp,p.level
-p.scene="puzzle3"
-assert(G.choose(p,3) and p.xp==xp and p.level==level)
-local t=G.new("Tático")
-t.scene="road"
-assert(G.choose(t,1))
-assert(t.combat.id=="bandit" and G.intent(t)=="attack")
-local hp=t.hp
-assert(G.fight(t,"guard") and hp-t.hp<=3)
-assert(G.intent(t)=="guard")
-local mana=t.mana
-assert(G.cast(t,"bolt",.7) and t.mana==mana-5)
-assert(G.intent(t)=="heavy")
-assert(G.fight(t,"flee") and not t.flags.bandit and t.scene=="town")
-local restored=S.unpack(S.pack(sim))
-assert(restored.world.day==sim.world.day and restored.name=="Teste")
-print(count.." cenas verificadas; simulação, enigmas e combate OK")
+assert(count==150,"Total de cenas: "..count)
+local seen,stack={},{"start"}
+while #stack>0 do
+ local id=table.remove(stack)
+ if not seen[id] then
+  seen[id]=true; local scene=assert(W.scenes[id])
+  if scene.puzzle then stack[#stack+1]=P.defs[scene.puzzle].win end
+  for _,choice in ipairs(scene.choices) do
+   for _,k in ipairs({"to","win","flee"}) do if choice[k] then stack[#stack+1]=choice[k] end end
+   if choice.enemy and not choice.win then stack[#stack+1]="victory" end
+  end
+ end
+end
+for id in pairs(W.scenes) do assert(seen[id],"Cena inacessível no grafo: "..id) end
+print(count.." cenas, "..words.." palavras nas cenas principais; referências válidas.")
 
--- Testes dos seis tabuleiros e dos efeitos de magia.
-local P,M=G.puzzles,G.magic
+-- Resolve todos os seis mecanismos e verifica que a recompensa não pode ser duplicada.
 local puzzles={
  cargo={scene="cargo_2",solution={1,2,1,1,2}},
  relief={scene="relief_2",solution={2,2,2,1,2,1}},
@@ -98,40 +95,130 @@ for id,case in pairs(puzzles) do
  state.scene=case.scene
  assert(G.puzzleAction(state,"check") and xp==state.xp and level==state.level)
 end
--- Ações reais nas peças, não apenas injeção da solução.
 local p2=G.new("Peças"); p2.scene="stars_2"
 assert(not G.puzzleAction(p2,"tile",1))
-assert(G.puzzleAction(p2,"tile",8))
-assert(G.puzzleAction(p2,"tile",9))
+assert(G.puzzleAction(p2,"tile",8)); assert(G.puzzleAction(p2,"tile",9))
 assert(G.puzzleAction(p2,"check") and p2.scene=="mosaic_open")
 local p3=G.new(); p3.scene="chronicle_2"
-assert(G.puzzleAction(p3,"tile",1)); assert(G.puzzleAction(p3,"tile",3))
-assert(G.puzzleAction(p3,"tile",2)); assert(G.puzzleAction(p3,"tile",4))
+for _,i in ipairs({1,3,2,4}) do assert(G.puzzleAction(p3,"tile",i)) end
 assert(G.puzzleAction(p3,"check") and p3.scene=="chronicle_proof")
-local m=M.new("bolt",6,function() return 5 end)
-for i=1,#m.notes do local n=M.current(m); M.update(m,n.at-m.time); assert(M.tap(m,n.x,n.y)) end
-assert(m.done and m.perfect==4 and M.result(m)==1)
+
+-- Caminho principal sem ouro inicial, sem inventar pistas ou alterar flags manualmente.
+local s=intro(2)
+go(s,"armory"); go(s,"armory","Aceitar o escudo"); go(s,"armory","Aceitar o casaco")
+assert(G.use(s,"shield")); assert(G.use(s,"coat")); go(s,"castle")
+go(s,"crown")
+assert(not canGo(s,"royal_trial"),"Julgamento disponível antes da investigação")
+go(s,"town","Investigar por conta própria")
+go(s,"archive"); go(s,"ledger_room"); go(s,"archive","Guardar uma cópia")
+go(s,"map_room"); go(s,"archive","Copiar a rota")
+go(s,"clue_room"); go(s,"archive","Registrar a inscrição")
+go(s,"town"); go(s,"road")
+go(s,"road_saved","Mostrar a rota")
+assert(not canGo(s,"border"),"Travessia sem carta")
+go(s,"road_saved","Aceitar a carta")
+go(s,"border","Cruzar a serra")
+assert(s.flags.letter and s.flags.crossed)
+assert(not canGo(s,"demoncourt"))
+go(s,"border","Entregar a carta")
+go(s,"demoncourt","Pedir audiência")
+assert(not canGo(s,"council") and not canGo(s,"war"))
+go(s,"seraphina_talk"); go(s,"ruins")
+go(s,"puzzle1"); go(s,"puzzle_fail","fogo"); go(s,"puzzle1")
+go(s,"puzzle2","água"); go(s,"puzzle3","fogo"); go(s,"vault","vento")
+go(s,"vault","Guardar a cópia")
+go(s,"source_1"); go(s,"source_3"); go(s,"source_4")
+go(s,"source_5","Mostrar o selo")
+go(s,"source_2")
+local board,def=P.get(s,"conduit")
+for i,target in ipairs(puzzles.conduit.solution) do
+ local n=0
+ while board.tiles[i]~=target and n<4 do assert(G.puzzleAction(s,"tile",i)); n=n+1 end
+ assert(board.tiles[i]==target,"Peça sem rotação válida: "..i)
+end
+assert(P.solved(def,board)); assert(G.puzzleAction(s,"check") and s.scene=="source_6")
+go(s,"source_7","Registrar o plano")
+assert(s.flags.conduit_solved and s.flags.source_plan and s.flags.source_seen)
+assert(s.flags.letter and s.flags.seal and s.flags.heard_seraphina)
+local ready=clone(s)
+print("Prólogo, cidade, fronteira, audiência, ruínas e reparo concluídos em sequência.")
+
+-- Fim diplomático: fatos sustentados, conduto reparado, tratado e escolha pessoal.
+local peace=clone(ready)
+go(peace,"council"); go(peace,"deduction"); go(peace,"deduction_fail","todo sacerdote")
+go(peace,"deduction"); go(peace,"peace","Demonstrar")
+go(peace,"epilogue","Assinar")
+assert(peace.flags.war_resolved and peace.flags.ending=="peace")
+go(peace,"after_5"); go(peace,"after_7","Atravessar")
+assert(peace.flags.life_returned and not canGo(peace,"town"))
+act(peace,"Começar uma nova aventura")
+assert(peace.scene=="start" and peace.name=="Teste" and not peace.flags.war_resolved)
+
+-- Fim militar: a conquista não substitui o reparo e o novo acordo.
+local demon=clone(ready)
+go(demon,"border"); go(demon,"demoncourt"); go(demon,"war")
+act(demon,"Ajudar Seraphina a tomar")
+assert(demon.combat and demon.combat.id=="inquisitor")
+for i=1,4 do
+ if demon.combat then assert(G.cast(demon,"bolt",1)) end
+end
+assert(demon.scene=="demon_end" and demon.flags.final_inquisitor and demon.hp>0)
+go(demon,"epilogue","Aceitar o novo governo")
+assert(demon.flags.ending=="demons")
+go(demon,"border"); go(demon,"demoncourt","Visitar Seraphina")
+assert(not canGo(demon,"war") and not canGo(demon,"council"))
+assert(G.blocks(demon,W.scenes.demoncourt)~=W.scenes.demoncourt.blocks)
+
+-- Fim da reforma humana: precisa de prova adicional e testemunho.
+local crown=clone(ready)
+go(crown,"castle"); go(crown,"town"); go(crown,"rumors"); go(crown,"witness")
+go(crown,"town","Pedir uma cópia"); go(crown,"archive")
+go(crown,"chronicle_1"); go(crown,"chronicle_2")
+for _,i in ipairs({1,3,2,4}) do assert(G.puzzleAction(crown,"tile",i)) end
+assert(G.puzzleAction(crown,"check") and crown.scene=="chronicle_proof")
+go(crown,"chronicle_5","Certificar"); go(crown,"chronicle_6")
+go(crown,"chronicle_7"); go(crown,"crown")
+go(crown,"royal_trial"); go(crown,"royal_reform","Apresentar a testemunha")
+go(crown,"epilogue","Concluir a reforma")
+assert(crown.flags.ending=="crown" and crown.flags.trial_proved)
+print("Três desfechos distintos alcançados por escolhas reais; retorno ao mundo original testado.")
+
+-- Economia, progressão, combate, ritmo e persistência.
+local sim=G.new("Simulação"); local world=G.simulation.ensure(sim)
+local before=world.threat
+sim.flags.tavern_owner=true
+G.time(sim,1440)
+assert(world.day==2 and world.threat==before+5 and world.tavernProfit>0)
+local threat=world.threat
+sim.flags.war_resolved=true
+G.time(sim,1440)
+assert(world.threat<threat)
+sim.scene="tavern_profit"
+local profit=world.tavernProfit
+act(sim,"Retirar")
+assert(sim.gold==profit and world.tavernProfit==0)
+assert(clone(sim).world.day==world.day and clone(sim).name=="Simulação")
+assert(not S.unpack("broken"))
+local battle=intro(1); battle.scene="forest"; act(battle,"Afastar o slime")
+while battle.combat do assert(G.fight(battle,"attack",function() return 6 end)) end
+assert(battle.scene=="victory" and battle.flags.slime_cleared)
+local t=G.new("Tático"); t.scene="road"; act(t,"Confrontar")
+assert(G.intent(t)=="attack"); local hp=t.hp
+assert(G.fight(t,"guard") and hp-t.hp<=3 and G.intent(t)=="guard")
+local mana=t.mana
+assert(G.cast(t,"bolt",.7) and t.mana==mana-5 and G.intent(t)=="heavy")
+assert(G.fight(t,"flee") and not t.flags.bandit and t.scene=="town")
+local training=G.new("Treino"); training.scene="arena_4"; act(training,"Aceitar o duelo")
+training.hp=1; assert(G.fight(training,"guard"))
+assert(training.hp==1 and not training.combat and training.scene=="guild")
+local ritual=M.new("bolt",6,function() return 5 end)
+for i=1,#ritual.notes do local n=M.current(ritual); M.update(ritual,n.at-ritual.time); assert(M.tap(ritual,n.x,n.y)) end
+assert(ritual.done and ritual.perfect==4 and M.result(ritual)==1)
 local miss=M.new("bolt",6); M.update(miss,100)
 assert(miss.done and miss.miss==4 and M.result(miss)==0)
-local mage=G.new(); mage.scene="forest"; assert(G.choose(mage,1))
-local eHp=mage.combat.hp; local oldMana=mage.mana
-assert(G.cast(mage,"bolt",0) and mage.combat.hp==eHp and mage.mana==oldMana-5)
-assert(not G.cast(mage,"flame",1))
-assert(G.cast(mage,"bolt",1))
-assert(not mage.combat or mage.combat.hp<eHp)
--- Grafo narrativo: todas as cenas devem ser acessíveis pelo grafo,
--- ignorando condições de jogo para a checagem estrutural.
-local seen={}; local stack={"start"}
-while #stack>0 do
- local id=table.remove(stack)
- if not seen[id] then
-  seen[id]=true; local scene=assert(W.scenes[id])
-  if scene.puzzle then stack[#stack+1]=P.defs[scene.puzzle].win end
-  for _,choice in ipairs(scene.choices) do
-   for _,k in ipairs({"to","win","flee"}) do if choice[k] then stack[#stack+1]=choice[k] end end
-   if choice.enemy and not choice.win then stack[#stack+1]="victory" end
-  end
- end
-end
-for id in pairs(W.scenes) do assert(seen[id],"Cena inacessível: "..id) end
-print("150 cenas; seis tabuleiros, magia, navegação e saves: testes concluídos.")
+local mage=G.new(); mage.scene="forest"; act(mage,"Afastar o slime")
+local enemyHP=mage.combat.hp; local mana0=mage.mana
+assert(G.cast(mage,"bolt",0) and mage.combat.hp==enemyHP and mage.mana==mana0-5)
+assert(not G.cast(mage,"flame",1)); assert(G.cast(mage,"bolt",1))
+assert(not mage.combat or mage.combat.hp<enemyHP)
+print("Simulação, saves, seis enigmas, combate e magia: testes concluídos.")
