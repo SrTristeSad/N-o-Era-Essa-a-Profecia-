@@ -231,6 +231,44 @@ go(se,"demoncourt"); assert(not canGo(se,"seraphina_evening"))
 print("Cinco encontros pessoais alcançados; amizade, retorno e persistência verificados.")
 
 
+-- Continuidade literária: a cena reage ao caminho usado e não repete eventos.
+local function containsText(state,fragment)
+ for _,block in ipairs(G.blocks(state,W.scenes[state.scene])) do
+  if block.text:find(fragment,1,true) then return true end
+ end
+ return false
+end
+local visitor=intro(2)
+go(visitor,"town"); go(visitor,"tavern")
+assert(not visitor.flags.tavern_known and containsText(visitor,"Cara nova"))
+go(visitor,"town"); go(visitor,"tavern")
+assert(visitor.flags.tavern_known and not containsText(visitor,"Cara nova"))
+assert(containsText(visitor,"Voltou."))
+go(visitor,"ghost_1"); go(visitor,"ghost_3","Perguntar")
+assert(containsText(visitor,"Lilith sobe com você"))
+go(visitor,"ghost_5","Procurar")
+go(visitor,"ghost_6","Devolver")
+go(visitor,"ghost_7","Encerrar a visita")
+assert(visitor.flags.ghost_done and not visitor.flags.engineer_note and not visitor.flags.ghost_reward)
+go(visitor,"tavern")
+assert(not canGo(visitor,"ghost_1"))
+assert(containsText(visitor,"quarto sete"))
+local other=intro(3)
+go(other,"town"); go(other,"tavern"); go(other,"ghost_1"); go(other,"ghost_2")
+go(other,"ghost_3","Levar o caderno")
+assert(other.flags.ghost_recipe and containsText(other,"caderno que você trouxe"))
+local returned=clone(ready)
+returned.scene="border"; assert(containsText(returned,"Mostrei sua carta"))
+returned.scene="source_4"; assert(containsText(returned,"reconhece a autorização"))
+local completed=clone(demon)
+completed.scene="border"
+assert(not containsText(completed,"Mostrei sua carta"))
+local farewell=clone(crown); go(farewell,"after_5"); go(farewell,"after_7","Atravessar")
+assert(containsText(farewell,"a deixa sobre a mesa") and #W.scenes.after_7.variants==0)
+assert(not canGo(farewell,"town"))
+assert(clone(visitor).flags.tavern_known and clone(visitor).flags.ghost_done)
+print("Continuidade: revisitas, dois caminhos do quarto sete, portal e consequências persistentes verificados.")
+
 -- Economia, progressão, combate, ritmo e persistência.
 local sim=G.new("Simulação"); local world=G.simulation.ensure(sim)
 local before=world.threat
