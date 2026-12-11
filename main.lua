@@ -3,6 +3,7 @@ local S=require("core.save")
 local W=require("data.world")
 local s,fonts,notice,selected
 local mobilePanel=false
+local sheetSection=nil
 local sheetY=1
 local sheetTarget=1
 local sheetHandle=nil
@@ -198,14 +199,15 @@ function love.load()
 end
 local function openPanel(name)
  if mobilePanel==name then mobilePanel=false; sheetTarget=1
- else mobilePanel=name; sheetTarget=0; offsets.info=0; selected=nil end
+ else mobilePanel=name; sheetSection=name; sheetTarget=0; offsets.info=0; selected=nil end
 end
 local function closePanel() mobilePanel=false; sheetTarget=1; selected=nil end
 function love.update(dt)
  sheetY=sheetY+(sheetTarget-sheetY)*math.min(1,dt*15)
+ if not mobilePanel and sheetY>.995 then sheetY=1; sheetSection=nil end
 end
 local function miniMeter(label,value,max,x,y,w,tint)
- txt(label.." "..math.floor(value).."/"..max,x,y,w,fonts.tiny)
+ txt(label.." "..math.floor(value/max*100).."%",x,y,w,fonts.tiny)
  fill(x,y+18,w-5,4,C.rule,2)
  fill(x,y+18,(w-5)*math.max(0,math.min(1,value/max)),4,tint,2)
 end
@@ -240,7 +242,7 @@ function love.draw()
   txt(notice,12,bottom+5,w-24,fonts.tiny,C.muted)
  else
   story(0,top,w,bottom-top)
-  if mobilePanel then
+  if sheetSection then
    hits={}; regions={}
    local height=math.min(bottom-top-8,math.floor(h*.72))
    local sy=bottom-height*(1-sheetY)
@@ -250,18 +252,38 @@ function love.draw()
     fill(0,sy,w,visible,C.panel,10)
     sheetHandle={x=0,y=sy,w=w,h=44}
     fill(w/2-20,sy+5,40,4,C.muted,2)
-    txt(mobilePanel,16,sy+16,w-72,fonts.heading)
+    txt(sheetSection,16,sy+16,w-72,fonts.heading)
     link("×",w-46,sy+9,36,closePanel,true,nil,fonts.heading)
-    info(0,sy+44,w,visible-44,mobilePanel)
+    info(0,sy+44,w,visible-44,sheetSection)
    end
   end
   fill(0,bottom,w,58,C.paper); rule(0,bottom,w)
-  local labels={"Status","Mochila","Equipamentos","Diário"}
+  local labels={"Status","Mochila","Equip.","Diário"}
+  local sections={"Status","Mochila","Equipamentos","Diário"}
   for i,name in ipairs(labels) do
-   local key=name; local bw=w/4; local x=(i-1)*bw
+   local key=sections[i]; local bw=w/4; local x=(i-1)*bw
    if mobilePanel==key then fill(x+5,bottom+3,bw-10,3,C.accent,2) end
    love.graphics.setFont(fonts.tiny); color(mobilePanel==key and C.accent or C.muted)
-   love.graphics.printf(name,x+2,bottom+23,bw-4,"center")
+   local cx=x+bw/2; local cy=bottom+17
+   love.graphics.setLineWidth(1.6)
+   if i==1 then
+    love.graphics.circle("line",cx,cy-4,4)
+    love.graphics.arc("line","open",cx,cy+9,8,math.pi,2*math.pi)
+   elseif i==2 then
+    love.graphics.rectangle("line",cx-7,cy-6,14,14,3,3)
+    love.graphics.rectangle("line",cx-3,cy-9,6,3,1,1)
+    love.graphics.line(cx-5,cy+2,cx+5,cy+2)
+   elseif i==3 then
+    love.graphics.line(cx-7,cy-7,cx+7,cy+7)
+    love.graphics.line(cx+7,cy-7,cx-7,cy+7)
+    love.graphics.line(cx-6,cy+2,cx-2,cy+6)
+    love.graphics.line(cx+2,cy+6,cx+6,cy+2)
+   else
+    love.graphics.rectangle("line",cx-7,cy-8,14,16,2,2)
+    love.graphics.line(cx-3,cy-3,cx+4,cy-3)
+    love.graphics.line(cx-3,cy+1,cx+4,cy+1)
+   end
+   love.graphics.printf(name,x+2,bottom+34,bw-4,"center")
    hit(x,bottom,bw,58,function() openPanel(key) end,nil)
   end
  end
