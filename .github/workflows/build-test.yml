@@ -21,12 +21,12 @@ jobs:
       - name: Empacotar o jogo
         run: |
           mkdir -p dist
-          zip -q -r dist/Profecia-0.4.2.love main.lua conf.lua core data/world.lua data/story_*.lua ui
-          unzip -t dist/Profecia-0.4.2.love
+          zip -q -r dist/Profecia-0.4.3.love main.lua conf.lua core data/world.lua data/story_*.lua ui
+          unzip -t dist/Profecia-0.4.3.love
       - uses: actions/upload-artifact@v4
         with:
           name: Profecia-LOVE-universal
-          path: dist/Profecia-0.4.2.love
+          path: dist/Profecia-0.4.3.love
           if-no-files-found: error
       - name: Montar Windows portatil x64
         run: |
@@ -36,7 +36,7 @@ jobs:
           test -n "$exe"
           mkdir -p dist/Windows
           cp -a "$(dirname "$exe")/." dist/Windows/
-          cat "$exe" dist/Profecia-0.4.2.love > dist/Windows/Profecia.exe
+          cat "$exe" dist/Profecia-0.4.3.love > dist/Windows/Profecia.exe
           rm -f dist/Windows/love.exe dist/Windows/lovec.exe
           printf 'Extraia todos os arquivos e abra Profecia.exe.\r\nNao precisa instalar o LOVE.\r\n' > dist/Windows/LEIA-ME.txt
       - uses: actions/upload-artifact@v4
@@ -71,7 +71,7 @@ jobs:
           cp -a "$GITHUB_WORKSPACE/data/world.lua" "$GITHUB_WORKSPACE"/data/story_*.lua app/src/embed/assets/data/
           sed -i '/^app.name_byte_array=/d; /^app.name=/d' gradle.properties
           printf '\napp.name=Nao Era Essa a Profecia!\n' >> gradle.properties
-          sed -i 's/^app.application_id=.*/app.application_id=br.com.srtriste.profecia/;s/^app.orientation=.*/app.orientation=portrait/;s/^app.version_code=.*/app.version_code=6/;s/^app.version_name=.*/app.version_name=0.4.2/' gradle.properties
+          sed -i 's/^app.application_id=.*/app.application_id=br.com.srtriste.profecia/;s/^app.orientation=.*/app.orientation=portrait/;s/^app.version_code=.*/app.version_code=7/;s/^app.version_name=.*/app.version_name=0.4.3/' gradle.properties
       - name: Compilar APK assinado para teste
         working-directory: ${{ runner.temp }}/love-android
         run: |
@@ -80,10 +80,10 @@ jobs:
           apk="$(find app/build/outputs/apk/embedNoRecord/debug -name '*.apk' -print -quit)"
           test -n "$apk"
           mkdir -p "$GITHUB_WORKSPACE/dist"
-          cp "$apk" "$GITHUB_WORKSPACE/dist/Profecia-0.4.2-Android.apk"
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify "$GITHUB_WORKSPACE/dist/Profecia-0.4.2-Android.apk"
+          cp "$apk" "$GITHUB_WORKSPACE/dist/Profecia-0.4.3-Android.apk"
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify "$GITHUB_WORKSPACE/dist/Profecia-0.4.3-Android.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: Profecia-Android-APK
-          path: dist/Profecia-0.4.2-Android.apk
+          path: dist/Profecia-0.4.3-Android.apk
           if-no-files-found: error
