@@ -1,7 +1,11 @@
 local W=require("data.world")
 local Sim=require("core.simulation")
+local P=require("core.puzzles")
+local M=require("core.magic")
 local G={}
 G.simulation=Sim
+G.puzzles=P
+G.magic=M
 local function clamp(x,a,b) return math.max(a,math.min(b,x)) end
 function G.new(name)
  return {version=1,name=name or "",scene="start",minutes=480,hp=100,maxhp=100,mana=20,food=85,energy=90,gold=0,level=1,xp=0,str=5,int=6,cha=7,luck=2,bag={bread=1,clothes=1},gear={},relations={},flags={},log={},combat=false}
@@ -32,7 +36,10 @@ function G.reason(s,c)
  if c.once and s.flags[c.once] then return "Já realizado" end
  if s.gold<G.cost(s,c) then return "Ouro insuficiente" end
  if c.consume and (s.bag[c.consume] or 0)<1 then return "Falta "..W.items[c.consume].name end
- for k,v in pairs(c.requires or {}) do if s.flags[k]~=v then return "Investigue mais pistas" end end
+ for k,v in pairs(c.requires or {}) do
+  local actual=s.flags[k]; if actual==nil then actual=false end
+  if actual~=v then return "Investigue mais pistas" end
+ end
  if c.minInt and s.int<c.minInt then return "Inteligência insuficiente" end
  if c.period and Sim.period(s)~=c.period then return "Disponível: "..c.period end
  if c.collect and (Sim.ensure(s).tavernProfit or 0)==0 then return "Sem lucros acumulados" end
@@ -70,6 +77,22 @@ function G.choose(s,index)
  w.visits[s.scene]=(w.visits[s.scene] or 0)+1
  return true
 end
+function G.puzzleAction(s,action,index)
+ local scene=W.scenes[s.scene]
+ if s.hp<=0 or s.combat or not scene or not scene.puzzle then return false end
+ local id=scene.puzzle
+ local ok,solved=P.act(s,id,action,index)
+ if not ok then return false end
+ if action=="check" then
+  G.time(s,5)
+  if solved and s.hp>0 then
+   local d=P.defs[id]
+   if not s.flags[d.flag] then G.gainXP(s,d.xp); s.flags[d.flag]=true; G.note(s,"Enigma resolvido: "..d.title) end
+   s.scene=d.win
+  end
+ end
+ return true,solved
+end
 function G.use(s,id)
  local i=W.items[id]
  if not i or (s.bag[id] or 0)<1 or s.hp<=0 then return false end
@@ -99,8 +122,8 @@ function G.retaliate(s,guard)
  local intent=G.intent(s)
  if intent=="guard" then G.note(s,e.name.." assume posição defensiva.")
  else
-  local damage=math.max(1,e.attack+(intent=="heavy" and 7 or 0)-d)
-  if guard then damage=math.max(1,math.floor(damage*.3)) end
+  local damage=math.max(1,e.attack+(intent=="heavy" and 7 or intent=="magic" and 4 or 0)-(intent=="magic" and math.floor(d/2) or d))
+  if guard then damage=math.max(1,math.floor(damage*(type(guard)=="number" and guard or .3))) end
   s.hp=clamp(s.hp-damage,0,s.maxhp)
   G.note(s,e.name..": "..damage.." de dano recebido.")
  end
@@ -108,7 +131,7 @@ function G.retaliate(s,guard)
 end
 function G.canFight(s,action)
  if not s.combat or s.hp<=0 then return false end
- if action=="magic" then return s.mana>=5 end
+ if action=="magic" then return false end
  if action=="heavy" then return s.energy>=8 end
  return action=="attack" or action=="guard" or action=="focus" or action=="flee"
 end
@@ -126,21 +149,54 @@ function G.fight(s,action,rng)
   local a=G.stats(s); local defense=e.defense or 0
   local damage=a+rng(1,6)-math.floor((100-s.energy)/35)
   if action=="heavy" then damage=damage+7; s.energy=clamp(s.energy-8,0,100) end
-  if action=="magic" then
-   local weapon=s.gear.weapon and W.items[s.gear.weapon]
-   damage=s.int+5+(weapon and weapon.magic or 0)+rng(1,6); defense=0; s.mana=s.mana-5
-  end
+
   damage=math.max(1,damage-defense+(c.focus or 0)*4)
   c.focus=0
-  if G.intent(s)=="guard" and action~="magic" then damage=math.max(1,math.floor(damage*.45)) end
+  if G.intent(s)=="guard" then damage=math.max(1,math.floor(damage*.45)) end
   c.hp=c.hp-damage; G.note(s,"Você causou "..damage.." de dano.")
-  if c.hp<=0 then
-   G.gainXP(s,e.xp); s.gold=s.gold+e.gold
-   if c.once then s.flags[c.once]=true end
-   s.scene=c.win or "victory"; s.combat=false
-   G.note(s,"Vitória: "..e.gold.." ouro e "..e.xp.." XP.")
-  else G.retaliate(s) end
+  if c.hp<=0 then G.victory(s) else G.retaliate(s) end
  end
  G.time(s,5); return true
+end
+function G.victory(s)
+ local c=s.combat; local e=W.enemies[c.id]
+ G.gainXP(s,e.xp); s.gold=s.gold+e.gold
+ if c.once then s.flags[c.once]=true end
+ s.scene=c.win or "victory"; s.combat=false
+ G.note(s,"Vitória: "..e.gold.." ouro e "..e.xp.." XP.")
+end
+function G.canCast(s,id)
+ local d=M.spells[id]
+ if not d or not s.combat or s.hp<=0 then return false,"Indisponível" end
+ if d.level and s.level<d.level then return false,"Nível "..d.level end
+ if d.int and s.int<d.int then return false,"Inteligência "..d.int end
+ if s.mana<d.cost then return false,"Mana insuficiente" end
+ return true
+end
+function G.cast(s,id,quality)
+ if not G.canCast(s,id) or type(quality)~="number" or quality~=quality then return false end
+ quality=clamp(quality,0,1)
+ local d=M.spells[id]; local c=s.combat
+ s.mana=s.mana-d.cost
+ local result=math.floor(quality*100+.5).."%"
+ if quality==0 then G.note(s,d.name..": falhou; mana consumida."); G.retaliate(s)
+ elseif d.kind=="guard" then
+  G.retaliate(s,1-quality*.9); G.note(s,d.name..": "..result.." de precisão.")
+ elseif d.kind=="heal" then
+  local hp=math.floor((d.power+s.int)*quality)
+  s.hp=clamp(s.hp+hp,0,s.maxhp); G.retaliate(s)
+  G.note(s,d.name..": +"..hp.." vida antes da reação.")
+ else
+  local bonus=0
+  for _,item in pairs(s.gear) do bonus=bonus+(W.items[item].magic or 0) end
+  local damage=math.max(1,math.floor((d.power+s.int+bonus+(c.focus or 0)*4)*quality+.5))
+  c.focus=0; c.hp=c.hp-damage
+  G.note(s,d.name..": "..damage.." de dano · "..result..".")
+  if c.hp<=0 then G.victory(s)
+  elseif d.kind=="freeze" and quality>=.65 then c.turn=(c.turn or 1)+1; G.note(s,"O inimigo perdeu a reação, congelado.")
+  else G.retaliate(s) end
+ end
+ G.time(s,5)
+ return true
 end
 return G
