@@ -149,9 +149,13 @@ return function(W)
   C("Voltar ao castelo","castle")
  })
  S("mirror_2","Um adversário feito de luz",{
-  "A superfície do espelho escurece. Uma figura atravessa o vidro e para diante de você. Tem seu rosto, suas roupas e uma expressão que você não se lembra de ter feito.",
-  "Quando ergue a mão, o reflexo prepara um círculo de luz. O mago observa de trás de uma coluna.",
-  {"mage","Não se distraia com o rosto. Veja o que as mãos estão fazendo."}
+  "A superfície do espelho escurece. Uma figura atravessa o vidro e fica diante de você. Tem seu rosto, suas roupas e uma expressão de confiança que você nunca viu em si mesmo.",
+  "Elizabeth vibra na bainha.",
+  {"elizabeth","Ah, não. Dois de você."},
+  "O reflexo ergue as mãos. Três círculos de luz aparecem no ar e se fecham sobre a palma dele.",
+  "O mago desaparece atrás de uma coluna.",
+  {"mage","Não se distraia com o rosto! Observe as runas!"},
+  "Uma faísca atinge o chão entre vocês. A imagem assume posição de combate."
  },{
   {label="Enfrentar o reflexo",enemy="mirror",win="mirror_4",flee="castle",once="mirror_duel"},
   C("Rever as técnicas","mirror_3"),
@@ -210,12 +214,12 @@ return function(W)
  })
  -- O mecanismo físico é a condição comum de todos os finais políticos.
  S("source_1","A fonte sob a serra",{
-  "O ar da escadaria fica úmido. A cada degrau, o ruído da água aumenta. Quando a passagem se abre, você encontra um reservatório tão grande que a luz das paredes não alcança o outro lado.",
-  "Dois ramais saem da mesma comporta. Um pulsa com energia azul; o outro termina numa placa de metal aparafusada sobre a abertura.",
-  "Uma engenheira segura um diagrama enquanto um homem de chifres tenta iluminar a parte inferior da máquina.",
-  {"engineer","Não toque na válvula! A pressão está presa do outro lado."},
-  "Ela vê a marca em seu pulso. Depois olha para um encaixe gravado na parede.",
-  {"engineer","Como conseguiu isso?"}
+  "A escadaria termina diante de uma caverna tão profunda que as luzes das paredes parecem estrelas distantes. Colunas de cristal atravessam o reservatório. Sob a água, uma estrutura enorme pulsa a cada batida da sua marca.",
+  "Você se aproxima da balaustrada. Dois rios de energia deveriam sair da mesma fonte. Um deles brilha como o céu de Valdória. O outro termina numa placa de metal negra, cercada de rachaduras luminosas.",
+  "Uma engenheira humana segura um diagrama enquanto um homem de chifres ilumina a máquina. A placa vibra. Uma descarga percorre o teto.",
+  {"engineer","Não toque na válvula! A pressão está presa do outro lado!"},
+  "Ela percebe a luz em seu pulso e deixa o diagrama cair.",
+  {"engineer","Espere... onde conseguiu essa marca?"}
  },{
   C("Consultar os engenheiros","source_3",{set={source_seen=true}}),
   C("Negociar a entrada na sala de manutenção","source_4",{set={source_seen=true}}),
@@ -242,11 +246,14 @@ return function(W)
   C("Voltar à sala principal","source_1")
  })
  S("source_4","A autorização do templo",{
-  "O comandante bloqueia a escada que leva ao quadro de manutenção. Dois guardas permanecem junto à porta.",
-  {"commander","Ordens do inquisidor. Ninguém altera a distribuição."},
-  "A engenheira mostra o diagrama, mas ele afasta a folha sem ler.",
-  {"engineer","Se a pressão continuar subindo, perderemos os dois ramais."},
-  "Ele olha para o reservatório. Depois para os soldados que esperam uma ordem sua."
+  "O comandante espera no alto da escada. O selo do templo brilha na armadura. Dois guardas cruzam lanças diante da sala de manutenção.",
+  {"commander","Ordens do inquisidor. Ninguém altera o fluxo."},
+  "Uma descarga ilumina a caverna. A engenheira aponta para as rachaduras que se espalham pela placa de metal.",
+  {"engineer","Se isso ceder, não vai restar fluxo para alterar! Nem aqui, nem em Valdória!"},
+  "O comandante olha para os soldados. Um deles já se afastou da balaustrada.",
+  "Elizabeth fala tão baixo que apenas você consegue ouvir.",
+  {"elizabeth","Ele tem uma ordem. Nós temos uma montanha inteira prestes a desabar sobre essa ordem."},
+  "O comandante estende a mão, esperando que você apresente o que trouxe."
  },{
   C("Mostrar o selo e a carta da fronteira","source_5",{requires={seal=true,letter=true},set={source_access=true,source_seen=true}}),
   C("Apresentar a orientação do mago","source_5",{requires={mage_support=true},set={source_access=true,source_seen=true}}),
@@ -265,11 +272,14 @@ return function(W)
   C("Retornar à sala principal","source_1")
  })
  S("source_6","A prova de que a rede pode funcionar",{
-  "O último encaixe se fecha. A água atravessa o conduto, primeiro em fios estreitos, depois num fluxo constante. A engenheira corre até o medidor. O homem de chifres observa a agulha subir.",
-  {"technician","Chegou. Está chegando do outro lado."},
-  "Ele ri, leva as mãos à cabeça e torna a olhar o medidor, como se não acreditasse.",
-  "Você sente a marca em seu pulso aquecer. Pouco depois, um mensageiro entrega uma carta do mago: o círculo de invocação voltou a reagir ao fluxo da estação.",
-  "Por alguns segundos, você se esquece de todas as outras pessoas na sala."
+  "O último encaixe se fecha. Por um segundo, nada acontece.",
+  "Então uma coluna de luz atravessa o reservatório. As runas da caverna acendem em círculos, primeiro junto aos pés dos engenheiros, depois até as torres do teto. A água retorna ao ramal que permanecia escuro.",
+  "O engenheiro da fronteira corre até o medidor.",
+  {"technician","Chegou! Está chegando!"},
+  "Ele ri, abraça a colega por um instante e torna a olhar para a agulha. Lá no alto, a pedra da montanha vibra como um sino.",
+  "Você sente a marca aquecer. Mais tarde, um mensageiro traz uma carta do mago: o círculo de Valdória voltou a responder.",
+  "Elizabeth lê a última linha em voz baixa.",
+  {"elizabeth","Parece que a sua porta está começando a abrir."}
  },{
   C("Registrar o plano técnico compartilhado","source_7",{requires={conduit_solved=true},set={source_plan=true,source_seen=true},once="source_plan_public",faction={demons=6}}),
   C("Conferir as próximas decisões","source_7",{requires={conduit_solved=true},set={source_plan=true,source_seen=true}}),
@@ -312,10 +322,12 @@ return function(W)
   C("Voltar à cidade","town")
  })
  S("after_3","Uma mesa sem coroas",{
-  "Lilith junta duas mesas no meio da taverna. Morgana aparece sem a armadura, tão diferente que você demora a reconhecê-la. Azura chega pouco depois, abaixando a cabeça para não acertar os chifres no batente.",
-  "Uma carta de Seraphina repousa sobre o balcão. Eleonora enviou outra, prometendo aparecer quando a audiência terminasse.",
+  "Lilith junta duas mesas no meio da taverna. Morgana chega sem a armadura. Azura entra de lado para não destruir o batente e, pela primeira vez, ninguém exige que ela ajude a descarregar uma carroça.",
+  "Uma carta de Seraphina repousa sobre o balcão. Eleonora enviou outra, prometendo aparecer depois das audiências.",
   {"lilith","Hoje ninguém discute a estação enquanto eu estiver servindo comida."},
-  "Elizabeth protesta. Lilith põe uma caneca vazia diante da espada."
+  "Elizabeth começa a protestar. Lilith coloca uma caneca vazia diante da espada.",
+  {"lilith","Você não bebe. Mas é de longe a cliente que mais fala."},
+  "Morgana ergue a taça. Azura faz o mesmo. Por alguns segundos, os gritos da guerra parecem pertencer a outra vida."
  },{
   C("Brindar com os companheiros","after_5",{once="after_toast",relation={lilith=2,morgana=2,azura=2},minutes=60}),
   C("Conversar com Lilith sobre o futuro","tavern_talk"),
@@ -333,12 +345,14 @@ return function(W)
   C("Voltar à assembleia","after_1")
  })
  S("after_5","A escolha que era sua desde o início",{
-  "As velas voltam a cercar o círculo de mármore. Desta vez, não há sacerdotes ao redor. O mago espera perto da janela, segurando o mesmo livro que tinha nas mãos quando você acordou.",
-  "Ele gira um cristal. Entre os símbolos, surge uma imagem. Você reconhece o teto do seu quarto. O coração dispara; a visão não desaparece.",
-  {"mage","Agora está estável. Se quiser atravessar, consigo manter aberto."},
-  "Você se aproxima até sentir o calor do círculo. Elizabeth permanece quieta por um longo momento.",
-  {"elizabeth","Se for... bem, não me deixe em cima de uma prateleira torta."},
-  "Você olha para o portal. Atrás de si, ouve os ruídos da cidade que aprendeu a conhecer."
+  "As mesmas velas cercam o círculo de mármore. Desta vez, o salão está vazio. O mago abre o livro, gira um cristal e observa as runas se acenderem.",
+  "A imagem surge no centro. É o seu quarto. Não um desenho, não uma lembrança. Você reconhece a posição da janela, os objetos que deixou onde estavam. Quase consegue ouvir o silêncio do outro lado.",
+  {"mage","O caminho está estável. Desta vez, só atravessa se quiser."},
+  "Você se aproxima. A luz toca suas mãos. Elizabeth permanece quieta, até que a bainha começa a vibrar.",
+  {"elizabeth","Eu preparei um discurso enorme. Era muito bonito."},
+  "Ela faz uma pausa.",
+  {"elizabeth","Mas acho que vou esquecer tudo. Se for embora, não me deixe numa prateleira torta, está bem?"},
+  "O mago se afasta para lhe dar espaço. Do corredor, chegam as vozes da guarda, o sino da praça e o vento passando pelas janelas. Você olha para o portal e, depois, para Eldória."
  },{
   C("Construir uma vida em Eldória","after_6",{set={life_home=true}}),
   C("Continuar viajando por Eldória","after_7",{set={life_travel=true,life_returned=false}}),
