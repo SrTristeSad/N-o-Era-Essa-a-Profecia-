@@ -92,12 +92,12 @@ return function(W)
   {"seraphina","Se veio discutir outra guerra, encontrará apenas uma rainha ocupada com relatórios de abastecimento."}
  })
  R("border",{war_resolved=true},{
-  "As casas da aldeia voltaram a receber energia. Os poços ainda precisam de reparos e as famílias continuam decidindo se retornam ao norte. A curandeira mantém os registros de distribuição abertos aos moradores.",
+  "Na rua principal, trabalhadores substituem as pedras partidas do reservatório. A curandeira confere os registros de distribuição enquanto duas famílias amarram seus pertences para voltar ao norte.",
   "Uma criança encosta uma pedra azul na parede. A luz acende, e ela corre para chamar a mãe."
  })
  R("town",{war_resolved=true},{
   "A praça de Valdória recupera parte do movimento. As bancas recebem novas mercadorias e os canais brilham com o fornecimento restaurado. Alguns preços ainda refletem os meses de escassez.",
-  "A guilda oferece trabalho, Lilith administra o Chifre Dourado e a administração da cidade acompanha as obras."
+  "Um grupo de aprendizes descarrega sacos diante da guilda. Da taverna, alguém grita pedindo que tragam mais pão."
  })
  R("archive",{war_resolved=true},{
   "O arquivo real conserva as cópias do acordo e os documentos que explicam a crise. O arquivista permite consultas e mantém um inventário público das ordens de transporte.",
@@ -128,6 +128,86 @@ return function(W)
  R("after_7",{life_returned=true},{
   "Você atravessa o portal. O brilho da estação se transforma na luz familiar do seu quarto. A marca desaparece do seu pulso e a voz de Elizabeth se cala. Pela primeira vez desde o ritual, você reconhece o silêncio de casa."
  })
+ -- Revisão literária: o texto não deve atribuir ao personagem uma ação que ele não escolheu.
+ local function choicesTo(id,to,fn)
+  for _,choice in ipairs(W.scenes[id].choices) do
+   if choice.to==to then fn(choice) end
+  end
+ end
+ local function remember(choice,flag)
+  choice.set=choice.set or {}; choice.set[flag]=true
+ end
+ -- O encontro inicial de Lilith acontece uma vez; o trabalho, as refeições e as
+ -- visitas seguintes não repetem a apresentação da espada.
+ for _,choice in ipairs(W.scenes.tavern.choices) do remember(choice,"tavern_known") end
+ R("tavern",{tavern_known=true,ghost_done=false,war_resolved=false},{
+  "Lilith recolhe uma caneca vazia quando você entra. Reconhece sua presença e aponta uma cadeira perto do balcão.",
+  {"lilith","Voltou. Vou começar a cobrar aluguel daquele lugar."},
+  "Um cliente pede outra rodada. Ela pega a caneca dele e volta a atender o salão."
+ })
+ -- A curandeira e a mercadora não precisam voltar a pedir a mesma carta.
+ R("border",{letter_delivered=true,war_resolved=false},{
+  "A curandeira está junto à porta do posto. Acena para você e chama um ajudante que transporta baldes entre as casas.",
+  {"healer","Mostrei sua carta à emissária. Se precisar falar com Seraphina, procure-a no palácio."},
+  "Ela retorna à mesa, onde duas pessoas aguardam atendimento."
+ })
+ R("road_saved",{letter=true},{
+  "A mercadora confere as cordas que prendem a carga. A carroça espera fora da estrada principal.",
+  {"merchant","Ainda temos de atravessar a serra. Quero entregar essas caixas antes que os frascos estraguem."}
+ })
+ -- Perguntar pelo hóspede sem ter visitado o quarto não traz o caderno às mãos.
+ R("ghost_3",{ghost_recipe=false},{
+  "Lilith sobe com você até o quarto sete. Ela apanha o caderno que ficou sobre a mesa e abre a capa.",
+  {"lilith","Era da Mara. Engenheira, do norte. Veio buscar peças para a estação e adoeceu no caminho."},
+  "Ela folheia as páginas até encontrar uma anotação na contracapa.",
+  {"lilith","O companheiro dela trabalha perto do mercado. Nunca consegui encontrá-lo."},
+  "Ela lê o endereço e devolve o caderno à mesa. A aliança continua ao lado dele."
+ })
+ R("ghost_3",{ghost_recipe=true},{
+  "Lilith reconhece o caderno que você trouxe. Abre a capa e passa o dedo sobre o nome escrito na primeira página.",
+  {"lilith","Mara. Engenheira, do norte. Veio buscar peças para a estação e adoeceu no caminho."},
+  "Ela encontra um endereço anotado na contracapa.",
+  {"lilith","O companheiro dela trabalhava perto do mercado. Procurei por ele, mas não consegui encontrá-lo."},
+  "Vocês retornam ao quarto para conferir a aliança. Lilith deixa o caderno sobre a mesa."
+ })
+ choicesTo("ghost_6","ghost_7",function(choice) remember(choice,"ghost_done") end)
+ V("ghost_7",{engineer_note=true},"Entre as anotações que você guardou, o desenho dos dois ramais mostra a placa que bloqueava uma das saídas.")
+ -- O retorno de uma tarefa não significa que o jogador aceitou sua recompensa.
+ for _,choice in ipairs(W.scenes.winter_7.choices) do remember(choice,"winter_reported") end
+ R("mine_7",{mine_coop=true},{
+  "Os trabalhadores prendem um quadro de cotas junto à entrada da mina. A mineira entrega ao supervisor o acordo que acabaram de aprovar.",
+  {"miner","Nenhum turno começa sem a nossa autorização."},
+  "Você dobra a cópia da ordem de extração. O selo do templo está gravado no rodapé."
+ })
+ R("source_4",{source_guard=true},{
+  "Os guardas desocuparam a escadaria. O comandante derrotado está sentado junto à parede, sob a vigilância dos próprios homens.",
+  "A engenheira passa com a caixa de ferramentas e faz um sinal para que você a acompanhe."
+ })
+ R("source_4",{source_access=true},{
+  "O guarda reconhece a autorização que você apresentou. Afasta a lança e permite que os engenheiros entrem na sala de manutenção.",
+  "O ruído da água ainda ecoa sob a escadaria."
+ })
+ -- Não apresentar o mesmo adversário como invicto depois de um treino vencido.
+ R("arena_4",{arena_duel=true},{
+  "Bóris está fora da arena, conversando com o árbitro. Quando percebe sua presença, ergue a mão em cumprimento.",
+  {"boris","Já me deu trabalho suficiente. Se quer a decisão do árbitro, vá falar com ele."}
+ })
+ R("mirror_2",{mirror_duel=true},{
+  "O espelho está apagado. O mago recolhe os cristais que sobraram do exercício e encontra sua folha de avaliação.",
+  {"mage","Já tenho o resultado do seu duelo. Venha ver."}
+ })
+ -- A partida pelo portal precisa mostrar a despedida, sem duplicar a cena
+ -- nem sugerir que Elizabeth atravessou junto do protagonista.
+ W.scenes.after_7.variants={}
+ R("after_7",{life_returned=true},{
+  "Antes de atravessar o círculo, você retira Elizabeth da cintura e a deixa sobre a mesa do mago.",
+  {"elizabeth","Até mais, {hero}."},
+  "Você entra no portal. O calor da luz dura apenas um instante. Quando abre os olhos, está diante da cama do seu quarto.",
+  "A marca azul desaparece do pulso. Você espera ouvir mais um comentário de Elizabeth, mas o quarto permanece em silêncio."
+ })
+ -- A paz não depende de ter conhecido Azura ou Lilith pessoalmente.
+ choicesTo("after_3","stars_5",function(choice) requireFlag(choice,"dragon_ally",true) end)
+
  -- Condições não devem apresentar opções de final antes de o jogador descobrir o assunto.
  -- Custos, atributos e horários ainda são mostrados como requisitos normais da simulação.
  for _,scene in pairs(W.scenes) do
