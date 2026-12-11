@@ -1,4 +1,4 @@
-# Não Era Essa a Profecia! — 0.4.1
+# Não Era Essa a Profecia! — 0.4.2
 
 RPG narrativo, simulador de vida e fantasia de humor irreverente, em Lua/LÖVE2D 11.5.
 
@@ -8,11 +8,13 @@ Instale o LÖVE (https://love2d.org), baixe este repositório e arraste a pasta 
 
 Mouse ou toque para escolher, deslizar ou rolar. No celular, mochila, equipamentos, status e diário abrem em painéis sobre a leitura. Apenas as falas do protagonista são azuis; os diálogos utilizam hífens, sem nomes como etiquetas. O jogo salva após ações; F5 salva e F9 carrega.
 
-## Campanha 0.4.1 — revisão literária
+## Campanha 0.4.2 — aventura e personagens
 
-150 cenas distintas, divididas em cinco atos interligados: a invocação, Valdória, a fronteira, a investigação da rede antiga e a escolha do destino de Eldória. A marca do protagonista, a espada Elizabeth, o portal de retorno e a crise da fonte possuem a mesma origem narrativa. As rotas de Eleonora, Seraphina e a negociação dependem de provas e ações anteriores. O jogador pode trabalhar, estudar, desenvolver relacionamentos, explorar, resolver enigmas e continuar vivendo em Eldória após o desfecho. O retorno pelo portal encerra a aventura.
+160 cenas distintas, divididas em cinco atos interligados: a invocação, Valdória, a fronteira, a investigação da rede antiga e a escolha do destino de Eldória. A marca do protagonista, a espada Elizabeth, o portal de retorno e a crise da fonte possuem a mesma origem narrativa. As rotas de Eleonora, Seraphina e a negociação dependem de provas e ações anteriores. O jogador pode trabalhar, estudar, desenvolver relacionamentos, explorar, resolver enigmas e continuar vivendo em Eldória após o desfecho. O retorno pelo portal encerra a aventura.
 
 A revisão 0.4.1 substitui a prosa das 150 cenas principais e revisa os textos de revisita. O protagonista reage com medo e confusão à invocação, e os diálogos, acontecimentos e observações revelam a trama. Instruções de jogo permanecem nos tabuleiros, escolhas e diário; as falas não mostram etiquetas com nomes. O personagem começa sem equipamento e recebe roupas e provisões durante a chegada. As cenas, escolhas principais e o formato de save da 0.4 permanecem compatíveis.
+
+Na revisão 0.4.2, 41 cenas da campanha foram aprofundadas e dez novas cenas opcionais de convivência com Lilith, Morgana, Azura, Eleonora e Seraphina foram integradas. O humor vem de situações e personalidades; o romance depende de escolhas voluntárias e não é necessário para resolver o conflito. Os acontecimentos mágicos, ruínas, confrontos e decisões finais ganharam maior dimensão épica.
 
 Os textos e as transições em uso estão em:
 
@@ -21,6 +23,7 @@ Os textos e as transições em uso estão em:
 - `data/story_city.lua`: 35 cenas de chegada e investigação local.
 - `data/story_frontier.lua`: 35 cenas de exploração, aliados e estratégia na fronteira.
 - `data/story_final.lua`: 35 cenas de investigação histórica, confronto e desfechos.
+- `data/story_character.lua`: dez cenas adicionais de encontros pessoais, com decisões de amizade, romance ou aproximação gradual.
 - `data/story_continuity.lua`: condições narrativas, retornos, locais revisitados e consequências cruzadas.
 - `data/world.lua`: catálogo e carregamento da campanha.
 
@@ -49,4 +52,4 @@ Turnos com ataque, golpe pesado, defesa, análise, recuo e consumíveis. O inimi
 
 ## Validação
 
-`lua tests/core.lua` verifica 150 cenas, destinos, seis tabuleiros, magia, saves, simulação, três caminhos completos desde o prólogo e a escolha de voltar para casa. O workflow Lua core também renderiza o jogo em três resoluções no LÖVE. Testes de interação em hardware Windows/Android continuam recomendados.
+`lua tests/core.lua` verifica 160 cenas, destinos, seis tabuleiros, magia, saves, simulação, três caminhos completos desde o prólogo e a escolha de voltar para casa. O workflow Lua core também renderiza o jogo em três resoluções no LÖVE. Testes de interação em hardware Windows/Android continuam recomendados.
