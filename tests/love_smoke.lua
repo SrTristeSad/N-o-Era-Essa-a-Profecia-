@@ -22,7 +22,7 @@ function love.load()
    end
    -- Todos os ambientes, quatro condições meteorológicas e vários instantes da animação.
    local state=G.new("Ilustração")
-   for _,scene in ipairs({"start","town","tavern","archive","forest","border","ruins","source_1","stars_2","war","winter_4","dragon","vault","mine_3","ghost_4"}) do
+   for _,scene in ipairs({"start","town","tavern","archive","forest","border","ruins","source_1","stars_2","war","winter_4","dragon","vault","mine_3","ghost_4","debt_4","debt_6","mirror_2","after_5","demoncourt"}) do
     state.scene=scene
     for _,condition in ipairs({"Céu limpo","Chuva","Neblina","Vento forte"}) do
      G.simulation.ensure(state).weather=condition
@@ -50,10 +50,35 @@ function love.load()
    assert(area.size>0)
    love.graphics.present()
   end
+  -- Exporta uma folha de contato do renderizador real para inspeção artística.
+  local canvas=love.graphics.newCanvas(1000,1166)
+  love.graphics.setCanvas(canvas); love.graphics.origin(); love.graphics.setScissor()
+  love.graphics.clear(.96,.92,.82,1)
+  local caption=love.graphics.newFont(15)
+  local entries={
+   {"start","Invocação"},{"debt_4","Elizabeth"},{"town","Valdória"},{"tavern","Chifre Dourado"},
+   {"archive","Arquivo"},{"forest","Canal"},{"winter_4","Serra"},{"border","Fronteira"},
+   {"demoncourt","Seraphina"},{"source_1","Fonte"},{"stars_2","Observatório"},{"after_5","Portal"}
+  }
+  local example=G.new("Prévia")
+  for i,entry in ipairs(entries) do
+   local x=12+((i-1)%2)*490
+   local y=10+math.floor((i-1)/2)*193
+   example.scene=entry[1]; example.minutes=480
+   if entry[1]=="tavern" then example.minutes=1260 end
+   love.graphics.setColor(.22,.23,.24); love.graphics.setFont(caption)
+   love.graphics.print(entry[2],x,y)
+   Illustration.draw(example,x,y+21,476,Illustration.height(476),1.35)
+  end
+  love.graphics.setCanvas()
+  local png=canvas:newImageData():encode("png")
+  local file=assert(io.open(love.filesystem.getSource().."/preview-2d.png","wb"))
+  file:write(png:getString()); file:close()
+  canvas:release()
   love.filesystem.remove(S.filename)
  end,debug.traceback)
  if not ok then io.stderr:write(err.."\n"); love.event.quit(1)
- else print("LÖVE: 3 resoluções, 160 cenas com arte, ambientes em múltiplos quadros e climas, leitura, enigmas e magia renderizados."); love.event.quit(0) end
+ else print("LÖVE: 3 resoluções, 160 cenas mapeadas, ambientes em múltiplos quadros e climas, leitura, enigmas e magia renderizados."); love.event.quit(0) end
 end
 function love.errorhandler(msg)
  io.stderr:write(tostring(msg).."\n")
