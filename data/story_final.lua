@@ -322,12 +322,12 @@ return function(W)
   C("Voltar à cidade","town")
  })
  S("after_3","Uma mesa sem coroas",{
-  "Lilith junta duas mesas no meio da taverna. Morgana chega sem a armadura. Azura entra de lado para não destruir o batente e, pela primeira vez, ninguém exige que ela ajude a descarregar uma carroça.",
+  "Lilith junta duas mesas no meio da taverna. Morgana chega sem a armadura. O salão está cheio de viajantes dos dois lados da serra.",
   "Uma carta de Seraphina repousa sobre o balcão. Eleonora enviou outra, prometendo aparecer depois das audiências.",
   {"lilith","Hoje ninguém discute a estação enquanto eu estiver servindo comida."},
   "Elizabeth começa a protestar. Lilith coloca uma caneca vazia diante da espada.",
   {"lilith","Você não bebe. Mas é de longe a cliente que mais fala."},
-  "Morgana ergue a taça. Azura faz o mesmo. Por alguns segundos, os gritos da guerra parecem pertencer a outra vida."
+  "Morgana ergue a taça. Os viajantes das mesas vizinhas fazem o mesmo. Por alguns segundos, os gritos da guerra parecem pertencer a outra vida."
  },{
   C("Brindar com os companheiros","after_5",{once="after_toast",relation={lilith=2,morgana=2,azura=2},minutes=60}),
   C("Conversar com Lilith sobre o futuro","tavern_talk"),
@@ -384,6 +384,7 @@ return function(W)
  })
  V("after_7",{life_returned=true},"A luz do portal envolve você. Ao abrir os olhos, reconhece o quarto de onde partiu. A marca em seu pulso se apaga. A voz de Elizabeth, pela primeira vez, fica em silêncio. Você voltou para casa. Fim da aventura.")
  V("after_7",{life_returned=false},"Elizabeth pede que você compre um mapa maior. A próxima viagem não precisa de uma coroação nem de um discurso. Basta escolher a estrada.")
+ V("after_3",{dragon_ally=true},"Azura surge na porta, entra de lado para não destruir o batente e reclama que ninguém reservou espaço para a sua cauda. Lilith arrasta mais duas cadeiras.")
  -- Provas e alianças conquistadas em outros atos abrem soluções adicionais.
  A("royal_trial",C("Expor a ordem de extração e o desvio de remédios","royal_reform",{requires={mine_order=true,smug_proof=true,chronicle_evidence=true,seal=true,source_seen=true,heard_seraphina=true,war_resolved=false},set={trial_proved=true}}))
  A("council",C("Apresentar o plano técnico e o testemunho de Azura","peace",{requires={source_plan=true,conduit_solved=true,dragon_testimony=true,chronicle_evidence=true,war_resolved=false},set={peace_basis="witness",peace_ready=true}}))
