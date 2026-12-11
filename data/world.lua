@@ -73,5 +73,6 @@ require("data.story_main")(W)
 require("data.story_city")(W)
 require("data.story_frontier")(W)
 require("data.story_final")(W)
+require("data.story_character")(W)
 require("data.story_continuity")(W)
 return W
