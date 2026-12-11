@@ -21,7 +21,7 @@ return function(W)
  S("chronicle_3","A carta que cita outra carta",{
   "O arquivista lê uma carta e separa o trecho que menciona a assinatura do tratado. Depois encontra o relatório escrito logo após a retirada dos primeiros carregamentos.",
   {"archivist","Aqui. A escassez veio depois. E esta ordem de mobilização foi escrita quando as aldeias já estavam pedindo ajuda."},
-  "Ele coloca os três documentos lado a lado. As datas incompletas ainda deixam os acontecimentos ligados uns aos outros."
+  "Ele coloca os três documentos lado a lado e marca as referências com tiras de papel."
  },{
   C("Levar as relações ao quadro","chronicle_2",{set={chronicle_hint=true}}),
   C("Voltar ao arquivo","archive")
@@ -41,14 +41,14 @@ return function(W)
   "Uma assinatura chama sua atenção. O arquivista consulta a lista de governantes, volta ao papel e procura uma lupa.",
   {"archivist","Ela já estava morta quando escreveram esta ordem."},
   "Ele vira a folha. No verso, a tinta quase apagada conserva o nome do escritório do tesoureiro.",
-  "Você reconhece o selo que aparece nos comprovantes da fronteira."
+  "O arquivista aproxima a lamparina. O selo do tesoureiro ainda é visível no canto inferior."
  },{
   C("Pedir que o arquivista certifique a cópia","chronicle_6",{set={forged_order=true}}),
   C("Investigar a capela","temple_1",{requires={chronicle_evidence=true}}),
   C("Retornar ao arquivo","archive")
  })
  S("chronicle_6","Uma prova que pode sobreviver",{
-  "Dois escribas chegam depois do anoitecer. Um deles compara as assinaturas; o outro confere a data da morte da rainha. Ambos pedem que o documento permaneça sobre a mesa.",
+  "Depois de algum tempo, dois escribas chegam à sala. Um deles compara as assinaturas; o outro confere a data da morte da rainha. Ambos pedem que o documento permaneça sobre a mesa.",
   {"archivist","Preciso de três cópias."},
   "Um dos homens levanta a cabeça.",
   {"archivist","Uma aqui. Uma na guilda. Outra do outro lado da serra. Não quero que uma única visita dos guardas faça desaparecer tudo isto."},
@@ -79,12 +79,12 @@ return function(W)
  })
  S("temple_2","A fechadura dos quatro selos",{
   "Quatro selos repousam num trilho: uma chave, um sol, uma lua e uma coroa. A superfície está desgastada pelos dedos de quem os movia antes de a capela ser fechada.",
-  "Você experimenta uma das peças. Ela corre pelo trilho e bate suavemente contra a seguinte.",
+  "Ao tocar uma das peças, você percebe que ela está solta dentro do trilho.",
   "Do outro lado da porta, não se ouve nada."
  },{C("Consultar o mural","temple_3"),C("Voltar à capela","temple_1")},"seals")
  S("temple_3","A liturgia da contabilidade",{
   "A luz da lamparina revela uma chave desenhada no começo do mural. Depois dela, o sol aparece no horizonte. A lua ocupa a terceira figura, e a última mostra uma coroa.",
-  "Alguém rabiscou na margem uma pequena reclamação sobre o horário do tesoureiro.",
+  "Junto à última figura, alguém gravou uma reclamação sobre o horário do tesoureiro.",
   {"elizabeth","Mil anos e ainda não inventaram uma chave comum."}
  },{
   C("Retornar à fechadura","temple_2",{set={seal_hint=true}}),
@@ -92,7 +92,7 @@ return function(W)
  })
  S("seals_open","Os livros do tesoureiro",{
   "A fechadura cede. Um cheiro de papel úmido sai pela fresta. Você entra numa sala baixa, cercada de caixas e livros empilhados.",
-  "Na primeira gaveta há recibos de pagamento a mercenários. Na segunda, cópias de remessas para Valdória. Um dos números corresponde ao comprovante que a mercadora carregava.",
+  "Na primeira gaveta há recibos de pagamento a mercenários. Na segunda, cópias de remessas para Valdória. Entre as remessas, há nomes de aldeias da fronteira e datas posteriores ao encerramento da guerra.",
   "Sobre a mesa repousa um grimório de prata, aberto na página de um diagrama da estação.",
   "Passos ecoam do outro lado da porta."
  },{
@@ -117,7 +117,7 @@ return function(W)
   "O arquimago se apoia na mesa e observa as cópias. Seu manto ainda traz o selo do templo.",
   {"archmage","Recebi ordens de guardar os registros. O inquisidor mandou retirar os recibos das remessas recentes."},
   "Ele aponta para uma assinatura.",
-  {"archmage","Esse homem trabalha no escritório dele. Eu não estava lá quando desviaram a fonte pela primeira vez."},
+  {"archmage","Esse homem trabalha no escritório dele. Nasci muito depois do primeiro desvio da fonte. Só posso responder pelas ordens que recebi."},
   "Ele demora a continuar.",
   {"archmage","Se escrever meu nome, preciso que alguém me proteja quando descobrirem."}
  },{
@@ -126,10 +126,10 @@ return function(W)
   C("Voltar ao arquivo","archive")
  })
  S("temple_7","O fim do segredo",{
-  "O arquivista espalha os novos recibos junto aos documentos anteriores. O representante da guilda reconhece duas assinaturas e procura os contratos da estrada.",
-  {"archivist","São os mesmos homens. Veja as datas."},
-  "Ele prende os papéis com um cordão vermelho. A janela deixa entrar o primeiro clarão da manhã.",
-  "Sobre a mesa ainda resta um espaço vazio, reservado ao relatório dos engenheiros da fonte."
+  "No arquivo, o representante da guilda examina as anotações trazidas da capela e procura os contratos da estrada.",
+  {"archivist","Vamos conferir estas ordens com os registros das caravanas."},
+  "Ele reúne os papéis com um cordão vermelho e os coloca junto aos documentos da estação.",
+  "O arquivista afasta a lamparina para que você possa examinar os documentos mais uma vez."
  },{
   C("Voltar ao arquivo real","archive"),
   C("Levar as provas ao julgamento","royal_trial",{requires=final}),
@@ -149,7 +149,7 @@ return function(W)
   C("Voltar ao castelo","castle")
  })
  S("mirror_2","Um adversário feito de luz",{
-  "A superfície do espelho escurece. Uma figura atravessa o vidro e fica diante de você. Tem seu rosto, suas roupas e uma expressão de confiança que você nunca viu em si mesmo.",
+  "A superfície do espelho escurece. Uma figura atravessa o vidro e fica diante de você. Tem seu rosto, suas roupas e um sorriso confiante que você não se lembra de ter feito.",
   "Elizabeth vibra na bainha.",
   {"elizabeth","Ah, não. Dois de você."},
   "O reflexo ergue as mãos. Três círculos de luz aparecem no ar e se fecham sobre a palma dele.",
@@ -185,7 +185,7 @@ return function(W)
  })
  S("mirror_5","Um erro que pode ser estudado",{
   "O mago deixa a folha do combate sobre a mesa. Aponta dois momentos em que as runas do reflexo se acenderam antes do ataque.",
-  {"mage","Aqui teria sido um bom instante para erguer uma barreira. E aqui você gastou energia quando o golpe comum já bastaria."},
+  {"mage","Quando essas runas aparecem, uma barreira pode salvar sua pele. E, se um golpe comum bastar, não desperdice mana."},
   "Ele abre um manual cheio de anotações e marca as páginas com pequenos pedaços de tecido.",
   {"mage","Leve isto. Eu já decorei metade e perdi a outra metade."}
  },{
@@ -214,10 +214,10 @@ return function(W)
  })
  -- O mecanismo físico é a condição comum de todos os finais políticos.
  S("source_1","A fonte sob a serra",{
-  "A escadaria termina diante de uma caverna tão profunda que as luzes das paredes parecem estrelas distantes. Colunas de cristal atravessam o reservatório. Sob a água, uma estrutura enorme pulsa a cada batida da sua marca.",
+  "A escadaria termina diante de uma caverna tão profunda que as luzes das paredes parecem estrelas distantes. Colunas de cristal atravessam o reservatório. Sob a água, uma estrutura enorme emite pulsos de luz. A marca em seu pulso responde a cada um deles.",
   "Você se aproxima da balaustrada. Dois rios de energia deveriam sair da mesma fonte. Um deles brilha como o céu de Valdória. O outro termina numa placa de metal negra, cercada de rachaduras luminosas.",
-  "Uma engenheira humana segura um diagrama enquanto um homem de chifres ilumina a máquina. A placa vibra. Uma descarga percorre o teto.",
-  {"engineer","Não toque na válvula! A pressão está presa do outro lado!"},
+  "Uma engenheira segura um diagrama enquanto um homem de chifres aproxima uma lamparina da máquina. A placa vibra. Uma descarga percorre o teto.",
+  {"engineer","Fique longe da válvula! A pressão está subindo do outro lado!"},
   "Ela percebe a luz em seu pulso e deixa o diagrama cair.",
   {"engineer","Espere... onde conseguiu essa marca?"}
  },{
@@ -273,12 +273,12 @@ return function(W)
  })
  S("source_6","A prova de que a rede pode funcionar",{
   "O último encaixe se fecha. Por um segundo, nada acontece.",
-  "Então uma coluna de luz atravessa o reservatório. As runas da caverna acendem em círculos, primeiro junto aos pés dos engenheiros, depois até as torres do teto. A água retorna ao ramal que permanecia escuro.",
+  "Então uma coluna de luz atravessa o reservatório. As runas da caverna acendem em círculos, primeiro junto aos pés dos engenheiros, depois até as torres do teto. A água percorre o conduto restaurado e entra no reservatório de teste do ramal norte.",
   "O engenheiro da fronteira corre até o medidor.",
-  {"technician","Chegou! Está chegando!"},
+  {"technician","Olhe o medidor! O ramal do norte voltou a receber energia!"},
   "Ele ri, abraça a colega por um instante e torna a olhar para a agulha. Lá no alto, a pedra da montanha vibra como um sino.",
-  "Você sente a marca aquecer. Mais tarde, um mensageiro traz uma carta do mago: o círculo de Valdória voltou a responder.",
-  "Elizabeth lê a última linha em voz baixa.",
+  "Você sente a marca aquecer. O engenheiro nota a luz em seu pulso, anota os valores do teste e pede à colega que envie o resultado ao mago de Valdória.",
+  "Elizabeth vibra na bainha, com uma animação que não demonstrava desde a invocação.",
   {"elizabeth","Parece que a sua porta está começando a abrir."}
  },{
   C("Registrar o plano técnico compartilhado","source_7",{requires={conduit_solved=true},set={source_plan=true,source_seen=true},once="source_plan_public",faction={demons=6}}),
@@ -345,8 +345,8 @@ return function(W)
   C("Voltar à assembleia","after_1")
  })
  S("after_5","A escolha que era sua desde o início",{
-  "As mesmas velas cercam o círculo de mármore. Desta vez, o salão está vazio. O mago abre o livro, gira um cristal e observa as runas se acenderem.",
-  "A imagem surge no centro. É o seu quarto. Não um desenho, não uma lembrança. Você reconhece a posição da janela, os objetos que deixou onde estavam. Quase consegue ouvir o silêncio do outro lado.",
+  "As mesmas velas cercam o círculo de mármore. Desta vez, não há sacerdotes observando. O mago abre o livro, gira um cristal e observa as runas se acenderem.",
+  "A imagem surge no centro. É o seu quarto. Não um desenho, não uma lembrança. Você reconhece a posição da janela e os objetos que deixou sobre a mesa. Do outro lado do portal, nada se move.",
   {"mage","O caminho está estável. Desta vez, só atravessa se quiser."},
   "Você se aproxima. A luz toca suas mãos. Elizabeth permanece quieta, até que a bainha começa a vibrar.",
   {"elizabeth","Eu preparei um discurso enorme. Era muito bonito."},
@@ -361,8 +361,8 @@ return function(W)
  })
  S("after_6","Uma casa, não um pedestal",{
   "O quarto junto à praça tem uma cama, uma janela e uma pequena prateleira. Da rua, chegam as vozes dos vendedores abrindo as bancas.",
-  "Elizabeth observa a prateleira de onde está apoiada na parede.",
-  {"elizabeth","Poderia ser um pouco mais alta."},
+  "Elizabeth está apoiada contra a parede, ao lado da cama. Sua voz chama a atenção para a prateleira.",
+  {"elizabeth","Aquela prateleira poderia ser um pouco mais alta."},
   "Você abre a janela. A fumaça das primeiras fornadas sobe sobre os telhados. Não há sacerdotes esperando no corredor. A porta está destrancada."
  },{
   C("Descansar no quarto","after_6",{rest=true,minutes=480}),
