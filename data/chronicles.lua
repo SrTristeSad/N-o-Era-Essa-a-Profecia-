@@ -56,4 +56,45 @@ return function(W)
  S("after_5","A pergunta que ninguém fez","Eleonora pergunta o que você realmente quer agora que não precisa seguir a profecia. O título de herói abre portas, mas não escolhe uma casa, um trabalho ou uma companhia. A resposta pode mudar com o tempo.",{C("Construir uma vida em Valdória","after_6",{set={life_home=true}}),C("Continuar viajando","after_7",{set={life_travel=true}}),C("Pedir mais tempo","after_7")})
  S("after_6","Um lugar para voltar","O conselho oferece um pequeno quarto próximo à praça enquanto a reconstrução prossegue. Você pode voltar a trabalhar, fazer visitas ou sair em outra aventura. Elizabeth pede uma prateleira à altura da dignidade dela.",{C("Descansar no quarto","after_6",{rest=true,minutes=480,food=10}),C("Ir à praça","town"),C("Visitar Lilith","tavern")})
  S("after_7","O próximo capítulo","O mapa de Eldória está cheio de espaços que você ainda não visitou. As histórias de quem conheceu continuam mesmo quando você parte. Seu nome, {hero}, aparece no fim de uma crônica e no início de muitas outras.",{C("Recomeçar a explorar","town"),C("Visitar a fronteira","border"),C("Retornar ao castelo","castle")})
+ -- Consequências cruzadas: os arcos secundários alteram a campanha central.
+ local function V(id,requires,text)
+  local scene=W.scenes[id]; scene.variants=scene.variants or {}
+  table.insert(scene.variants,{requires=requires,text=text})
+ end
+ V("town",{sewer_done=true},"A praça está mais limpa desde a intervenção nos canais. O prefeito finalmente ordenou a manutenção das comportas.")
+ V("town",{arena_champ=true},"Um vendedor anuncia pequenas figuras do campeão do torneio. O rosto esculpido continua terrivelmente errado.")
+ V("tavern",{ghost_done=true},"A antiga receita do quarto sete virou a especialidade da casa. Lilith não cobra taxa de assombração.")
+ V("tavern",{tavern_owner=true},"Lilith deixa o livro-caixa aberto para você. A sociedade significa trabalho, não apenas uma cadeira reservada.")
+ V("castle",{debt_proof=true},"O escrivão reconhece {hero} e esconde discretamente o formulário de cobrança.")
+ V("border",{winter_aid=true},"A estação do norte envia notícias de novas caravanas acolhidas. Algumas famílias já se mudaram para perto do abrigo.")
+ V("border",{mine_safe=true},"Os mineiros relatam menos acidentes desde que a máquina foi desligada.")
+ V("border",{smug_done=true},"Os voluntários anunciam a chegada dos remédios recuperados.")
+ V("border",{relief_station=true},"O posto de distribuição mantém uma lista pública de suprimentos.")
+ V("road",{bridge_fund=true},"As tábuas novas da ponte diminuem o tempo da travessia.")
+ V("dragon",{star_map=true},"Azura pendurou uma cópia do mapa estelar perto de seu tesouro.")
+ V("council",{chronicle_evidence=true},"Os escribas colocam a cronologia certificada sobre a mesa. O inquisidor evita olhar para os documentos.")
+ V("council",{temple_payments=true},"Os comprovantes do templo dificultam a tentativa de negar os pagamentos a mercenários.")
+ V("council",{source_plan=true},"Os engenheiros apresentam o projeto de administração compartilhada da fonte.")
+ V("war",{protected=true},"Os relatórios indicam que parte dos refugiados já está fora da zona de confronto.")
+ V("war",{mage_support=true},"O professor do salão de reflexos enviou orientações sobre os conjuradores do templo.")
+ V("epilogue",{rebuild_shelter=true},"As primeiras verbas da reconstrução são destinadas aos abrigos.")
+ V("epilogue",{rebuild_road=true},"As estradas recebem os primeiros reparos do acordo de reconstrução.")
+ V("epilogue",{rebuild_source=true},"A equipe conjunta prioriza a manutenção da fonte.")
+ V("epilogue",{life_home=true},"Seu quarto em Valdória permanece reservado.")
+ V("epilogue",{life_travel=true},"O mapa da próxima viagem espera sobre sua mesa.")
+ table.insert(W.scenes.royal_trial.choices,C("Expor os pagamentos do templo","royal_reform",{requires={temple_payments=true,chronicle_evidence=true}}))
+ table.insert(W.scenes.council.choices,C("Apresentar o plano técnico e os testemunhos","peace",{requires={source_plan=true,dragon_testimony=true,chronicle_evidence=true},set={public_proof=true}}))
+ table.insert(W.scenes.council.choices,C("Convocar os escribas e o arquimago","peace",{requires={public_archive=true,temple_witness=true,smug_proof=true},set={public_proof=true}}))
+ table.insert(W.scenes.war.choices,C("Negociar a defesa e distribuição de suprimentos","peace",{requires={relief_station=true,protected=true,source_plan=true}}))
+ table.insert(W.scenes.strategy.choices,C("Usar a estação de refugiados do norte","strategy_report",{requires={winter_aid=true},set={evac=true},once="winter_strategy",minutes=60}))
+ table.insert(W.scenes.after_1.choices,C("Voltar para seu quarto","after_6",{requires={life_home=true}}))
+ -- Não reabrir a guerra depois de um desfecho consolidado.
+ for _,id in ipairs({"demoncourt","crown","war","council","royal_trial","royal_reform"}) do
+  for _,choice in ipairs(W.scenes[id].choices) do
+   if choice.to=="war" or choice.to=="council" or choice.to=="peace" or choice.to=="demon_end" or choice.win=="demon_end" or choice.win=="peace" or choice.to=="royal_reform" or choice.win=="royal_reform" then
+    choice.requires=choice.requires or {}; choice.requires.war_resolved=false
+   end
+  end
+  table.insert(W.scenes[id].choices,C("Acompanhar a reconstrução","epilogue",{requires={war_resolved=true}}))
+ end
 end
