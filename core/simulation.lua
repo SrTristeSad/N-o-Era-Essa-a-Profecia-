@@ -13,6 +13,7 @@ function M.advance(s,old,notify)
    w.threat=math.min(100,w.threat+5)
    w.prosperity=math.max(10,w.prosperity-2)
   end
+  if s.flags.tavern_owner then w.tavernProfit=(w.tavernProfit or 0)+math.max(1,math.floor(w.prosperity/10)) end
   local msg="Dia "..d..": "..w.weather..". "
   if s.flags.war_resolved then msg=msg.."As rotas estão sendo reconstruídas."
   elseif w.threat>=65 then msg=msg.."Refugiados chegam a Valdória."
