@@ -120,9 +120,9 @@ return function(W)
   C("Retornar à aldeia","border")
  })
  S("mine_5","O cristal de pagamento",{
-  "A mineira coloca um cristal lapidado pela metade sobre uma caixa. O supervisor confere o recibo e concorda que a peça faz parte do pagamento combinado.",
-  {"miner","O artesão da aldeia consegue transformar isso num foco. Ou pode vender. Foi retirado antes da ordem de aumentar a produção."},
-  "Ela sopra o pó da superfície. A pedra brilha por um instante na sua mão."
+  "Com a escavadeira parada, os trabalhadores recolhem as ferramentas sob a supervisão da mineira. Ela separa um cristal lapidado pela metade, mostra o recibo ao supervisor e coloca a peça sobre uma caixa.",
+  {"miner","Aceite pelo trabalho. O artesão da aldeia consegue transformar isso num foco, se preferir. Foi retirado antes da ordem de aumentar a produção."},
+  "Ela sopra o pó da superfície. A pedra brilha por um instante sobre a caixa."
  },{
   C("Lapidar o foco mágico","mine_6",{item="crystal",once="mine_reward",minutes=60}),
   C("Vender a peça","mine_6",{gold=22,once="mine_reward"}),
@@ -139,9 +139,9 @@ return function(W)
   C("Retornar à aldeia","border")
  })
  S("mine_7","O primeiro turno seguro",{
-  "Na entrada da mina, os trabalhadores marcam as cotas do turno num quadro. A mineira confere o número e entrega uma cópia ao supervisor.",
-  "Uma placa nova foi colocada junto ao túnel: nenhum turno começa sem a autorização da equipe de segurança.",
-  "Você dobra a ordem de extração. O selo na folha é o mesmo que viu nos recibos do templo."
+  "Na entrada da mina, a mineira afixa o registro de produção. Os trabalhadores se reúnem diante dele para discutir o próximo turno.",
+  "O supervisor observa o quadro. Ninguém volta ao túnel enquanto as condições de segurança não forem conferidas.",
+  "Você dobra a cópia da ordem de extração. O selo do templo está gravado no rodapé."
  },{
   C("Voltar à aldeia","border"),
   C("Levar a ordem ao arquivo","archive",{requires={permit=true}}),
@@ -149,7 +149,7 @@ return function(W)
  })
  -- Azura guarda um registro independente da primeira guerra.
  S("stars_1","O observatório da dragonesa",{
-  "Azura abre as asas e salta sobre o trecho destruído da escadaria. O vento quase arranca sua roupa. Ela pousa do outro lado e vira a cabeça.",
+  "Azura abre as asas e salta sobre o trecho destruído da escadaria. O vento agita sua túnica e levanta poeira junto aos degraus. Ela pousa do outro lado e vira a cabeça.",
   {"azura","Ah. Você não tem asas."},
   "Ela aponta um caminho lateral. Depois espera, com a paciência de quem já viu montanhas inteiras mudarem de forma.",
   "Você alcança o topo. Uma torre circular parece furar as nuvens. No teto, lentes de cristal giram lentamente, mesmo sem ninguém para operá-las.",
@@ -162,7 +162,7 @@ return function(W)
   C("Voltar à caverna","dragon")
  })
  S("stars_2","O piso do observatório",{
-  "O piso diante da porta é composto de oito placas de pedra. Entre elas, um espaço vazio deixa à mostra uma parte do trilho. Você empurra de leve uma das placas; ela desliza até encontrar a seguinte.",
+  "O piso diante da porta é composto de oito placas de pedra. Entre elas, um espaço vazio deixa à mostra uma parte do trilho. Uma das placas está junto ao espaço vazio. Ao tocá-la, você sente que ela pode deslizar pelo trilho.",
   "Azura recolhe a cauda e se senta perto da escada.",
   {"azura","Vou ficar aqui. A última coisa de que precisamos é que eu esmague outra peça."}
  },{C("Ler as anotações da astrônoma","stars_3"),C("Voltar à entrada","stars_1")},"mosaic")
@@ -212,9 +212,9 @@ return function(W)
   C("Voltar ao observatório","stars_1")
  })
  S("stars_7","O que fica depois de uma estrela",{
-  "A última luz do dia desaparece atrás das montanhas. Azura recolhe os livros da mesa e guarda as taças.",
-  "Antes de sair, você observa mais uma vez o símbolo sem brasão projetado no mapa.",
-  {"azura","É curioso que os sacerdotes tenham esperado mil anos por um guerreiro. Aquilo não parece a marca de uma espada."},
+  "Azura recolhe os mapas e fecha o livro. Uma corrente de vento faz as folhas restantes tremerem.",
+  "Antes de guardar o mapa, ela aponta o desenho de uma mão sem brasão e compara o símbolo à marca em seu pulso.",
+  {"azura","Você disse que procuravam um guerreiro? Curioso. Esta marca não parece a de um guerreiro."},
   "Elizabeth vibra na bainha.",
   {"elizabeth","Finalmente alguém presta atenção."}
  },{
@@ -256,9 +256,9 @@ return function(W)
   C("Sair e buscar mais provas","smug_2")
  })
  S("smug_4","A porta fechada",{
-  "Um homem de capuz surge na porta do depósito. Runas acendem ao redor de sua mão. O intermediário se afasta para trás do balcão.",
+  "Um homem de capuz surge na porta do depósito. Runas se acendem ao redor de sua mão. O intermediário se afasta para trás do balcão.",
   {"broker","Não preciso de uma briga aqui dentro."},
-  "O homem de capuz olha para o papel que você carrega. A luz nas runas aumenta.",
+  "O homem de capuz olha para a mercadora, depois para as caixas abertas. A luz nas runas aumenta.",
   "A mercadora aperta o envelope contra o peito."
  },{
   {label="Enfrentar o contrabandista",enemy="smuggler",win="smug_6",flee="road_saved",once="smug_fight"},
@@ -277,7 +277,7 @@ return function(W)
   C("Voltar à estrada","road_saved")
  })
  S("smug_6","O estoque recuperado",{
-  "Os voluntários da guilda chegam com cestos vazios e começam a conferir os frascos. A mercadora entrega a lista ao responsável pelo transporte.",
+  "A mercadora manda chamar os carregadores da guilda. Quando eles chegam, começam a conferir os frascos e separar as caixas. A mercadora entrega a lista ao responsável pelo transporte.",
   "Num armário aberto, você encontra o livro de recibos. As folhas registram caixas destinadas às aldeias e pagamentos feitos por comerciantes de Valdória.",
   "Um voluntário chama da porta. As primeiras caixas estão prontas para sair."
  },{
@@ -312,8 +312,8 @@ return function(W)
  },{C("Consultar a capacidade","relief_3"),C("Voltar ao celeiro","relief_1")},"relief")
  S("relief_3","A capacidade da passagem",{
   "O intendente mede a largura da roda e aponta o desenho da passagem.",
-  {"quartermaster","Uma terceira carroça não passa. As duas pequenas, carregadas até o limite, conseguem atravessar."},
-  "Ele volta ao quadro. Ao longe, uma sombra enorme cruza o teto do celeiro quando Azura passa sobre a aldeia."
+  {"quartermaster","Só temos duas carroças disponíveis. A ponte suporta as duas pequenas, desde que nenhuma ultrapasse o limite."},
+  "Ele volta ao quadro e confere os pesos. Os cavalos esperam junto à entrada do celeiro."
  },{
   C("Organizar as caixas","relief_2",{set={relief_hint=true}}),
   C("Solicitar ajuda de Azura","relief_4",{requires={dragon_ally=true}}),
@@ -322,7 +322,7 @@ return function(W)
  S("relief_4","As asas sobre a passagem",{
   "Uma sombra cobre o celeiro. As pessoas erguem os olhos. Azura desce das nuvens e pousa longe dos telhados; o vento de suas asas arranca o chapéu do intendente e espalha palha pela rua.",
   {"azura","Onde querem as caixas?"},
-  "O intendente tenta recuperar o chapéu enquanto aponta para a estrada.",
+  "O intendente recupera o chapéu, depois aponta para a estrada.",
   "Ela examina a carga. Os moradores começam a se aproximar, e um carregador oferece cordas.",
   {"azura","Muito bem. Agora amarrem tudo. E, por favor, não confundam a minha cauda com uma alça."},
   "Você vê a dragonesa abrir as asas. O vento agita as bandeiras do celeiro, e os carregadores apertam as últimas cordas."
@@ -342,7 +342,7 @@ return function(W)
   C("Acompanhar a decisão do conselho","relief_6")
  })
  S("relief_6","O ponto de distribuição",{
-  "O conselho reúne os mapas da aldeia sobre uma mesa. A escola tem uma sala vazia; o posto possui armários e pessoas acostumadas a receber as entregas.",
+  "Na aldeia, o conselho reúne os mapas sobre uma mesa. O intendente aponta a sala vazia da escola e os armários do posto de socorro.",
   "Uma mulher aponta a rota que liga os dois prédios.",
   {"commander","Precisamos de um lugar onde os moradores encontrem a próxima reserva sem depender de quem estiver de guarda."},
   "O intendente anota os nomes dos responsáveis por cada local."
