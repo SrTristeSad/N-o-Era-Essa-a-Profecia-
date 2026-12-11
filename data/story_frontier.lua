@@ -32,9 +32,11 @@ return function(W)
   C("Voltar à aldeia e pedir ajuda","border")
  })
  S("winter_4","O animal faminto de calor",{
-  "Entre duas pedras, um lobo de dorso cristalino se aproxima. O brilho dos cristais de aquecimento se reflete em seus olhos. Ele não desvia o olhar quando você se coloca entre ele e a carroça.",
-  {"guide","Para trás! Levem os pequenos para a torre!"},
-  "O lobo baixa a cabeça. Elizabeth permanece quieta dentro da bainha enquanto você observa suas patas."
+  "Entre duas pedras, surge um lobo de dorso cristalino. É maior que os cavalos da caravana. A cada respiração, pequenas faíscas saem de sua boca e se apagam no frio.",
+  {"guide","Levem as crianças para a torre!"},
+  "Os carregadores recuam. O animal fixa o olhar na carroça dos cristais e abre as mandíbulas. Você vê a luz se acumular entre seus dentes.",
+  {"elizabeth","Ele quer o calor. Não deixe que alcance aquela carroça."},
+  "O vento sopra a neve solta sobre a trilha. O lobo baixa a cabeça, preparado para avançar."
  },{
   {label="Defender a caravana",enemy="wolf",win="winter_5",flee="border",once="winter_wolf"},
   C("Criar uma luz rúnica para desviar o lobo","winter_5",{minInt=8,energy=-5,minutes=15,set={wolf_safe=true}}),
@@ -94,10 +96,12 @@ return function(W)
   C("Voltar à entrada","mine_1")
  })
  S("mine_3","A máquina que diz não",{
-  "O golem ergue os braços diante da pilha de cristais. Um símbolo vermelho pulsa em seu peito. Quando uma ferramenta cai perto da entrada, a criatura nem se move.",
-  "O supervisor aperta os lábios.",
-  {"supervisor","Quebre essa coisa e voltaremos a trabalhar."},
-  "A mineira olha para a máquina em funcionamento, depois para a figura de pedra. O teto solta um punhado de poeira."
+  "Um estrondo faz o túnel estremecer. O golem se ergue até quase tocar o teto. Os braços são blocos de rocha unidos por fios de luz, e um círculo vermelho pulsa no lugar do peito.",
+  "O supervisor aponta para o guardião.",
+  {"supervisor","Quebre essa coisa! A produção precisa continuar."},
+  "A mineira agarra o braço dele.",
+  {"miner","Olhe para cima, seu idiota."},
+  "Uma rachadura atravessa a pedra acima da máquina. O golem estende os braços diante da passagem. A escavadeira continua rangendo, e ninguém se aproxima dos cristais."
  },{
   {label="Enfrentar o golem",enemy="golem",win="mine_5",flee="border",once="mine_golem"},
   C("Examinar o relatório de segurança","mine_2"),
@@ -145,11 +149,13 @@ return function(W)
  })
  -- Azura guarda um registro independente da primeira guerra.
  S("stars_1","O observatório da dragonesa",{
-  "Azura abre as asas para atravessar um trecho quebrado da escadaria. Depois percebe que você continua do outro lado.",
-  {"azura","Ah. Esqueci."},
-  "Ela indica um caminho lateral e espera que você suba. No alto, uma torre circular se ergue contra o céu.",
-  {"azura","Minha astrônoma guardava os mapas aqui. A porta está emperrada há séculos. E antes que pergunte: sim, eu poderia arrancá-la."},
-  "Ela dobra as garras, olhando para o mecanismo com desgosto."
+  "Azura abre as asas e salta sobre o trecho destruído da escadaria. O vento quase arranca sua roupa. Ela pousa do outro lado e vira a cabeça.",
+  {"azura","Ah. Você não tem asas."},
+  "Ela aponta um caminho lateral. Depois espera, com a paciência de quem já viu montanhas inteiras mudarem de forma.",
+  "Você alcança o topo. Uma torre circular parece furar as nuvens. No teto, lentes de cristal giram lentamente, mesmo sem ninguém para operá-las.",
+  {"azura","Minha astrônoma guardava os mapas aqui. A porta não abre desde que ela morreu."},
+  "Ela toca a pedra com uma garra.",
+  {"azura","Eu poderia arrancá-la. Mas, desta vez, gostaria que alguma coisa sobrevivesse ao meu bom humor."}
  },{
   C("Examinar o mosaico","stars_2"),
   C("Consultar as anotações","stars_3"),
@@ -170,10 +176,12 @@ return function(W)
   C("Voltar à caverna","dragon")
  })
  S("mosaic_open","O céu de mil anos atrás",{
-  "As placas se encaixam. Uma engrenagem gira sob o piso e a porta se abre. No centro da torre, as lentes projetam pontos de luz sobre uma mesa de pedra.",
-  "Azura passa o dedo entre duas linhas brilhantes. Uma segue para Valdória e a outra atravessa a serra.",
-  {"azura","É a estação antiga. E isso..."},
-  "Ela aponta o símbolo entre os ramais. Você ergue o pulso ao lado da projeção. Os desenhos coincidem."
+  "As placas se encaixam e uma engrenagem desperta sob o chão. A porta se abre para um salão escuro. As lentes no teto começam a girar.",
+  "Em seguida, as estrelas invadem a sala.",
+  "Pontos de luz pairam sobre sua cabeça, e constelações percorrem as paredes. Sob elas, a projeção de Eldória se estende da serra ao mar. Você reconhece Valdória e a linha que a liga ao norte.",
+  "Azura se aproxima da mesa. Seus olhos acompanham um símbolo no centro da rede.",
+  {"azura","A estação. E... a marca."},
+  "Você ergue o pulso. Os dois desenhos coincidem, e uma estrela que permanecia apagada começa a brilhar."
  },{
   C("Copiar as coordenadas","stars_5",{once="star_map",set={star_map=true,passage=true}}),
   C("Perguntar a Azura sobre a história da estação","stars_6"),
@@ -312,10 +320,12 @@ return function(W)
   C("Voltar ao posto de defesa","strategy")
  })
  S("relief_4","As asas sobre a passagem",{
-  "Azura pousa longe das casas. O vento de suas asas levanta poeira e arranca um chapéu da cabeça do intendente.",
-  {"azura","Onde querem que eu deixe as caixas?"},
-  "O homem aponta para o mapa do abrigo enquanto tenta recuperar o chapéu. Azura se abaixa para examiná-lo.",
-  {"azura","Certo. Alguém me ajuda a amarrar isso? Não tenho mais quatro mãos do que vocês."}
+  "Uma sombra cobre o celeiro. As pessoas erguem os olhos. Azura desce das nuvens e pousa longe dos telhados; o vento de suas asas arranca o chapéu do intendente e espalha palha pela rua.",
+  {"azura","Onde querem as caixas?"},
+  "O intendente tenta recuperar o chapéu enquanto aponta para a estrada.",
+  "Ela examina a carga. Os moradores começam a se aproximar, e um carregador oferece cordas.",
+  {"azura","Muito bem. Agora amarrem tudo. E, por favor, não confundam a minha cauda com uma alça."},
+  "Você vê a dragonesa abrir as asas. Por um instante, a sombra de seu corpo cobre a aldeia inteira."
  },{
   C("Enviar a carga com cobertura aérea","relief_done",{set={relief_air=true},minutes=60}),
   C("Manter a rota terrestre","relief_2"),
