@@ -24,9 +24,9 @@ return function(W)
  })
  S("castle","O castelo de Valdória",{
   "O vento atravessa as janelas altas do corredor. Lá embaixo, Valdória se estende até as muralhas. Torres sustentam cristais maiores que homens, e uma água azulada corre pelos canais suspensos. Sobre os telhados, um animal alado cruza a sombra do castelo. Você ainda para para observá-lo.",
-  "Um armeiro está de joelhos diante de Morgana, tentando soltar uma fivela de sua armadura. Ela o dispensa, arranca a correia com os dentes e aponta para o pátio.",
+  "No pátio, um armeiro apresenta a Morgana uma couraça nova. Ela examina o metal, bate com os nós dos dedos nas saliências decorativas e devolve a peça.",
   {"morgana","Pela terceira vez: a armadura é para proteger meu peito, não para anunciar que tenho um."},
-  "O armeiro recolhe a correia e volta para a oficina sem dizer nada. Da câmara de invocação, chega um estrondo.",
+  "O armeiro recolhe a couraça e volta para a oficina sem dizer nada. Da câmara de invocação, chega um estrondo.",
   {"mage","Não entrem! Está tudo sob controle!"},
   "Uma nuvem de fumaça roxa escapa pela porta."
  },{
@@ -40,10 +40,10 @@ return function(W)
  V("castle",{sword=true},"Elizabeth vibra na bainha, impaciente com a quantidade de escadas que a realeza considera necessária.")
  V("castle",{war_resolved=true},"As sentinelas já não recebem ordens de marcha. O salão foi transformado em centro de reconstrução.")
  S("town","Valdória: A cidade abaixo do castelo",{
-  "Descendo a ladeira, você quase é atropelado por uma carroça puxada por um lagarto do tamanho de um cavalo. O cocheiro xinga você. O lagarto também faz um som que parece um xingamento.",
+  "Na entrada da praça, uma carroça puxada por um lagarto do tamanho de um cavalo atravessa a rua. O cocheiro manda os pedestres saírem da frente. O lagarto solta um grunhido, como se concordasse com ele.",
   "Na praça, o aroma de pão quente disputa espaço com o de esterco. Um vendedor oferece talismãs contra traição conjugal; a mulher na banca ao lado garante que vende talismãs para que o marido nunca descubra.",
   {"elizabeth","Finalmente uma economia baseada em honestidade."},
-  "Perto da fonte, uma cliente reclama do preço da farinha. Depois de contar as moedas, pede à vendedora que retire metade da farinha do saco. Paga e vai embora. Acima delas, um cristal de iluminação pisca três vezes antes de voltar a brilhar."
+  "Perto da fonte, uma cliente reclama do preço da farinha. Depois de contar as moedas, pede à vendedora que retire metade da farinha do saco. Paga e vai embora. Sobre a banca, um cristal de iluminação pisca três vezes antes de voltar a brilhar."
  },{
   C("Visitar o Chifre Dourado","tavern"),
   C("Consultar a guilda de aventureiros","guild"),
@@ -55,11 +55,11 @@ return function(W)
   C("Voltar ao castelo","castle",{minutes=30})
  })
  S("talk","O mapa de Lilith",{
-  "Lilith espera o último carregador sair da taverna. Então fecha a porta e abre um mapa sobre o balcão. Com a unha, risca uma estrada que termina perto da serra.",
-  {"lilith","Aqui era a minha casa. Pelo mapa do palácio, não existe mais."},
+  "Lilith chama você para o depósito, longe dos clientes. Abre um mapa sobre uma caixa de madeira. Com a unha, risca uma estrada que termina perto da serra.",
+  {"lilith","Minha família mora aqui. Olhe este mapa do palácio. Nem o nome da aldeia aparece mais."},
   {"hero","O que aconteceu?"},
   {"lilith","Fecharam a passagem. Depois começaram a dizer que quem vinha de lá era um invasor."},
-  "Ela tira debaixo do balcão uma segunda folha, cheia de correções feitas à mão.",
+  "Ela desdobra uma segunda folha, cheia de correções feitas à mão.",
   {"lilith","Tem uma mercadora que ainda tenta atravessar. Se encontrar a mulher, pergunte se chegou alguma notícia do norte."}
  },{
   C("Pedir a rota e prometer investigar","town",{set={road_tip=true,lilith_map=true},once="lilith_map",relation={lilith=3}}),
@@ -67,7 +67,7 @@ return function(W)
  })
  S("forest","O canal exterior",{
   "Um homem de botas enlameadas enfia uma vassoura entre as grades da comporta. Alguma coisa puxa o cabo. Ele solta a ferramenta e dá dois passos para trás.",
-  "Um corpo transparente escorre sobre a margem. Dentro dele, uma pedra azul pulsa como um coração. O slime engole a vassoura, depois cresce até alcançar a altura do joelho de um adulto.",
+  "Uma massa transparente sobe pela margem. A vassoura desaparece dentro dela, junto de uma pedra azul que pulsa como um coração. A criatura incha até alcançar seus joelhos.",
   {"keeper","Já foram três! Três vassouras!"},
   {"elizabeth","Fique atento. A criatura está crescendo."},
   "O zelador ergue uma quarta vassoura. O slime se vira para ele.",
@@ -78,7 +78,7 @@ return function(W)
   C("Voltar à praça","town")
  })
  S("victory","O cristal no fundo da vala",{
-  "A criatura desaparece entre as raízes. Na lama, resta uma pedra azul que o ajudante recolhe com a ponta da bota.",
+  "A criatura desaparece entre as raízes. Na lama, resta uma pedra azul. O zelador a aproxima com a ponta da bota, abaixa-se e a recolhe.",
   {"keeper","Olha só. Eu conheço essa marca."},
   "Ele limpa a pedra na manga e aponta uma pequena inscrição.",
   {"keeper","Estação da serra. Essas coisas chegam nas carroças do norte. Ultimamente, chegam quebradas."},
@@ -91,7 +91,7 @@ return function(W)
  S("armory","A intendência de Morgana",{
   "Morgana abre o armário da guarda e põe um escudo no balcão. A peça tem um entalhe profundo bem no centro.",
   {"morgana","A última pessoa que usou isto sobreviveu a uma lança."},
-  "Ela passa a correia pelo braço, verifica a fivela e o coloca diante de você. O armeiro tenta oferecer uma couraça com músculos desenhados no metal.",
+  "Ela enfia o braço nas correias, verifica as fivelas e devolve o escudo ao balcão. O armeiro tenta oferecer uma couraça com músculos desenhados no metal.",
   {"morgana","Guarde essa porcaria. Ele vai precisar respirar."},
   "Ela pega um casaco de couro gasto.",
   {"morgana","Não quero que morra tentando parecer bonito. Primeiro aprenda a sobreviver. Depois pode fazer o que quiser com a sua aparência."},
@@ -109,7 +109,7 @@ return function(W)
   "Ela lhe mostra duas cartas. Uma descreve uma invasão demoníaca. A outra, escrita por uma curandeira, implora por cristais e remédios.",
   {"hero","As duas falam da mesma aldeia."},
   {"eleonora","Exatamente."},
-  "Eleonora fecha a mão sobre a escultura da serra.",
+  "Eleonora aponta para a estação, aos pés da escultura da serra.",
   {"eleonora","O mago acredita que sua marca veio daqui. Se encontrar a estação que a criou, talvez descubra uma maneira de voltar ao seu mundo. Eu preciso saber o que existe além desta fronteira. Antes que todos comecem a morrer por causa de um relatório."}
  },{
   C("Aceitar a investigação oficial","town",{once="crown_job",set={crown_job=true,road_tip=true,permit=true},faction={crown=10},gold=15}),
@@ -117,9 +117,9 @@ return function(W)
   C("Entregar as provas à rainha","royal_trial",{requires=final}),
   C("Voltar ao castelo","castle")
  })
- V("crown",{letter=true},"Você já tem em mãos um relato direto da fronteira. A rainha deixa de tratar a crise como um rumor.")
+ V("crown",{letter=true},"Ao ver a carta da curandeira, Eleonora pede ao escriba que a inclua entre os documentos da audiência.")
  S("guild","A guilda dos aventureiros",{
-  "Um aventureiro coberto de fuligem bate no balcão. Atrás dele, uma mulher segura um saco que mia.",
+  "Um aventureiro coberto de fuligem bate no balcão. Atrás dele, uma mulher tenta acalmar um gato dentro de um cesto.",
   {"guildmaster","Se o dragão não morreu, você não cumpriu o contrato."},
   "O homem protesta que o dragão fugiu com a esposa dele. O mestre da guilda muda de expressão.",
   {"guildmaster","Ah. Nesse caso, preencha o formulário de desaparecimento conjugal."},
@@ -141,7 +141,7 @@ return function(W)
   "Uma cliente volta para reclamar que atraiu três moscas e um burro. O homem finge não ouvi-la.",
   "Perto das sacas de farinha, outra mulher conta as moedas pela terceira vez.",
   {"merchant","O transporte encareceu de novo. Vá reclamar com quem fechou a estrada."},
-  "Ela devolve o saco maior e pega um menor. O vendedor embrulha o pão sem dizer mais nada."
+  "Ela devolve o saco maior e paga por um menor. O vendedor pesa a farinha em silêncio."
  },{
   C("Comprar pão","market",{price=3,item="bread"}),
   C("Comprar poção","market",{price=8,item="potion"}),
@@ -195,12 +195,12 @@ return function(W)
  })
  S("road","A estrada da fronteira",{
   "A estrada se estreita entre dois paredões. Uma carroça para tão bruscamente que as caixas batem umas nas outras. Homens de cota de malha cercam as rodas.",
-  "O capitão rasga a lona e espeta uma faca entre as tábuas da carga. No peito, carrega o selo do templo.",
+  "O capitão ergue a lona com a ponta de uma faca e abre uma das caixas. No peito, carrega o selo do templo.",
   {"guard","Oito moedas. Ou isto fica comigo."},
   "A mercadora aperta as rédeas. O cavalo se assusta quando o homem bate na carroça.",
   "Elizabeth fala quase num sussurro.",
   {"elizabeth","Ele está esperando que alguém lhe dê uma desculpa."},
-  "Quando o capitão olha para os subordinados, a mercadora ergue discretamente um envelope amassado.",
+  "Quando o capitão se afasta para revistar outra caixa, a mercadora acena para você e aponta um envelope amassado, guardado sob o assento.",
   {"merchant","Por favor. São remédios."}
  },{
   {label="Confrontar o capitão",enemy="bandit",win="road_saved",flee="town",once="bandit",requires={war_resolved=false}},
@@ -212,7 +212,7 @@ return function(W)
  V("road",{bandit=true},"O capitão já não comanda a barreira. A caravana aguarda sua autorização para prosseguir.")
  A("road",C("Retomar a viagem pela passagem liberada","road_saved",{requires={bandit=true}}))
  S("road_saved","A carta que não chegou",{
-  "Longe do alcance do capitão, a mercadora solta as rédeas e tira o envelope debaixo do assento. O papel está amassado e úmido.",
+  "A mercadora conduz a carroça para longe da barreira. Só depois de parar os cavalos ela tira o envelope debaixo do assento. O papel está amassado e úmido.",
   {"merchant","Uma curandeira escreveu isto. Disseram a ela que os remédios chegaram três semanas atrás."},
   "Ela mostra as caixas na carroça.",
   {"merchant","Estão aqui. Todas."},
@@ -225,7 +225,7 @@ return function(W)
   C("Voltar a Valdória","town",{minutes=60})
  })
  S("ruins","A estação enterrada",{
-  "A escadaria desaparece sob as raízes de uma árvore colossal. Entre elas, colunas de pedra sustentam um arco que nenhum mortal de seu mundo conseguiria erguer. As paredes estão cobertas pelos mesmos símbolos do círculo de invocação.",
+  "A escadaria desaparece sob as raízes de uma árvore colossal. Entre elas, colunas de pedra sustentam um arco mais alto que qualquer construção que você se lembra de ter visto em seu bairro. As paredes estão cobertas pelos mesmos símbolos do círculo de invocação.",
   "A marca em seu pulso acende. O brilho corre por uma inscrição, desperta outra, e uma linha azul avança para as profundezas do corredor.",
   {"elizabeth","Espere... Eu conheço este lugar."},
   "A espada fica estranhamente quieta.",
@@ -259,7 +259,7 @@ return function(W)
  })
  S("puzzle3","O último símbolo",{
   "A parede vibra. Uma luz amarela surge por trás da moldura, iluminando o último disco.",
-  "Elizabeth murmura alguma coisa que você não consegue ouvir acima do ruído crescente da água."
+  "A água começa a correr com mais força dentro da parede. Elizabeth se cala enquanto você examina o último disco."
  },{
   C("Girar para fogo","puzzle_fail"),
   C("Girar para água","puzzle_fail"),
@@ -276,9 +276,9 @@ return function(W)
   C("Voltar às ruínas","ruins")
  })
  S("vault","O selo do primeiro acordo",{
-  "Atrás da porta, não há tesouro. Há uma cidade inteira em miniatura.",
+  "No fundo da estação, você encontra uma sala ocupada por uma enorme maquete de pedra.",
   "Torres de cristal crescem de uma mesa de pedra. Quando sua marca se aproxima, pequenas luzes atravessam a maquete. Uma rede se estende da serra a Valdória e, do outro lado, às aldeias do norte. O teto reflete os caminhos como constelações.",
-  "No centro, uma placa de metal reúne sete brasões humanos e uma coroa de chifres. Você lê uma autorização de guerra. O prazo termina, segundo a última linha, quando os exércitos deixam o campo.",
+  "No centro, uma placa de metal reúne sete brasões humanos e uma coroa de chifres. A inscrição autoriza o desvio de energia durante a guerra. Na última linha, exige que o fluxo seja restabelecido após a retirada dos exércitos.",
   {"elizabeth","Eu estava aqui quando gravaram isso."},
   "Ela não faz nenhuma piada. A maquete ilumina uma figura de espada junto ao desenho de uma mão sem brasão. Você aproxima o pulso, e os dois símbolos coincidem.",
   {"hero","O que significa?"},
@@ -297,7 +297,7 @@ return function(W)
  S("border","A aldeia da fronteira",{
   "A trilha termina diante de uma aldeia cercada de pilares apagados. Um velho com chifres arrasta dois baldes. Perto da primeira casa, uma mulher envolve a filha numa manta e bate uma pedra azul contra outra. Nenhuma acende.",
   "Um animal de seis patas corre entre as casas. Você se prepara para tirar a espada da bainha, mas ele para diante de um menino e se deita para receber carinho.",
-  "A curandeira abre a porta do posto. Seu olhar para nas roupas de Valdória e na bolsa de viagem.",
+  "A porta do posto está aberta. Lá dentro, uma curandeira sentada junto à mesa ergue os olhos ao perceber suas roupas de Valdória.",
   {"healer","Você veio de Valdória?"},
   "Ela se levanta tão depressa que a cadeira cai. Mais pessoas se aproximam da janela, esperando a resposta."
  },{
@@ -329,8 +329,8 @@ return function(W)
   C("Voltar à aldeia","border")
  })
  S("dragon_test","O pedido de Azura",{
-  "Azura abre uma janela da caverna e aponta para a aldeia. Três carroças aguardam numa bifurcação da serra.",
-  {"azura","Uma leva água, outra comida e a terceira ouro. A passagem vai fechar ao anoitecer. Só uma chega a tempo."},
+  "Azura leva você até uma abertura na rocha, de onde se avista a estrada da aldeia. Três carroças aguardam perto da bifurcação. Um mensageiro acaba de subir da serra e entrega a ela um pedido de socorro.",
+  {"azura","Uma leva água, outra comida e a terceira ouro. O guarda me avisou que a passagem está cedendo. Só uma carroça pode atravessar antes que ele a interdite."},
   "Ela encosta o queixo na mão.",
   {"azura","As pessoas lá embaixo precisam de água desde ontem. Os comerciantes juram que o ouro é mais importante. O que você faria?"}
  },{
@@ -340,7 +340,7 @@ return function(W)
   C("Voltar à caverna","dragon")
  })
  S("demoncourt","A audiência de Seraphina",{
-  "O palácio de Seraphina foi escavado numa montanha escura. Chamas violetas queimam em colunas de obsidiana. Ao atravessar a última porta, você espera encontrar uma criatura monstruosa.",
+  "O palácio de Seraphina foi escavado numa montanha escura. Chamas violetas queimam em colunas de obsidiana. Ao atravessar a última porta, você aperta a correia da bainha. Lembra-se das acusações que circulavam em Valdória.",
   "Uma mulher de chifres negros está inclinada sobre um mapa. Tem uma coroa sobre a mesa e olheiras que nenhuma magia parece ter conseguido esconder. Ao lado, dois comandantes discutem quantos dias restam de reservas.",
   {"seraphina","Deixem-nos."},
   "Ela espera os oficiais saírem. Seus olhos param no símbolo de seu pulso. Por um instante, a rainha perde a expressão de indiferença.",
@@ -392,7 +392,7 @@ return function(W)
   C("Recuar para reunir aliados","border")
  })
  S("peace","A última cláusula",{
-  "A engenheira desenrola o diagrama sobre a mesa. Entre duas linhas de distribuição, uma pequena pedra azul brilha. Os dois comandantes olham para ela; depois, um para o outro.",
+  "A engenheira desenrola o diagrama sobre a mesa. Entre duas linhas de distribuição, uma pequena pedra azul brilha. As duas rainhas se inclinam sobre o desenho. Morgana observa a porta, onde os soldados aguardam.",
   {"eleonora","Se as cidades continuarem recebendo energia, retiro a guarda."},
   {"seraphina","E as aldeias terão acesso às válvulas. Não aceitarei outro acordo que possa ser escondido num armário."},
   "Eleonora olha para Morgana. A comandante inclina a cabeça. A rainha coloca a coroa sobre a mesa. Seraphina tira a sua e a deixa ao lado da primeira.",
@@ -464,17 +464,17 @@ return function(W)
   C("Deixar o homem em paz","town")
  })
  S("tavern","O Chifre Dourado",{
-  "A porta do Chifre Dourado range. Uma mulher adulta de chifres pequenos atravessa o salão com três canecas em cada mão. A cauda empurra uma cadeira para o lugar quando um cliente se levanta.",
+  "A porta do Chifre Dourado range. Uma mulher de chifres pequenos atravessa o salão equilibrando duas canecas em cada mão. A cauda empurra uma cadeira para o lugar quando um cliente se levanta.",
   {"lilith","Não, querido. A cerveja custa três moedas. O que você está imaginando custa vergonha na cara."},
-  "O cliente fica vermelho. Ela coloca a caneca no balcão e percebe você.",
+  "O cliente fica vermelho. Ela distribui as canecas entre os clientes, deixa a última no balcão e percebe você.",
   {"lilith","Cara nova. Quer uma cerveja?"},
   {"elizabeth","E a dama aqui não recebe nem um cumprimento?"},
   "Lilith encara a espada, depois o seu rosto.",
   {"lilith","Uma espada falante. Claro. Como se meus clientes já não falassem demais."},
-  "Lilith observa a bainha, depois o seu rosto.",
-  {"lilith","Duas bocas para alimentar e só uma carteira. Que situação triste."},
+  "Ela se inclina sobre o balcão.",
+  {"lilith","Duas vozes para me dar trabalho e só uma carteira. Que situação triste."},
   "Ela apoia os cotovelos no balcão, sorrindo.",
-  {"lilith","Se veio beber, sente. Se veio trabalhar, tire o casaco. Para qualquer outra intenção, comece comprando um jantar."}
+  {"lilith","Se veio beber, sente. Se veio trabalhar, arregace as mangas. Para qualquer outra intenção, comece comprando um jantar."}
  },{
   C("Trabalhar no salão (+12 ouro)","tavern",{gold=12,minutes=180,energy=-12}),
   C("Servir a clientela da noite (+18 ouro)","tavern",{period="Noite",gold=18,minutes=240,energy=-20}),
@@ -496,7 +496,7 @@ return function(W)
   "Ela ri, leva a taça aos lábios e olha para a janela. O sorriso enfraquece.",
   {"lilith","Faz três meses que não recebo uma carta dela. Meus irmãos estão lá no norte."},
   "Você observa a ponta da cauda dela bater distraidamente contra a cadeira. Lilith larga a taça.",
-  {"lilith","Desculpe. Convidei você para jantar, não para estragar a noite."},
+  {"lilith","Desculpe. Não queria estragar o jantar falando de problemas."},
   "Ela empurra o prato na sua direção, tentando recuperar o sorriso."
  },{
   C("Oferecer ajuda para localizar os parentes","winter_1",{requires={crossed=true},set={lilith_family=true},relation={lilith=3},once="lilith_family"}),
@@ -527,9 +527,9 @@ return function(W)
  S("royal_trial","O julgamento da coroa",{
   "O inquisidor entra na sala com dois sacerdotes. Morgana fecha as portas atrás dele. Nas galerias, nobres cochicham entre si, e o arquivista deposita as cópias sobre a mesa.",
   {"inquisitor","O acordo jamais foi formalmente encerrado. A coroa não pode condenar o templo por proteger seus interesses."},
-  "Eleonora toma o documento e procura a última cláusula. A lamparina ilumina a data. Ela compara o papel com as folhas de transporte.",
+  "Eleonora toma a cópia do acordo e procura a última cláusula. A lamparina ilumina as palavras que determinam o fim do desvio após a guerra.",
   {"eleonora","Protegê-los de quem? De pessoas que morriam de frio enquanto abastecíamos nossas festas?"},
-  "Um nobre começa a levantar a voz. Morgana bate a ponta da espada embainhada no chão. O salão se cala.",
+  "Um nobre começa a levantar a voz. Morgana bate a base da bainha contra o piso. O salão se cala.",
   "A rainha aponta o lugar reservado à testemunha.",
   {"eleonora","{hero}. Mostre-nos o que encontrou."}
  },{
@@ -603,9 +603,9 @@ return function(W)
  S("deduction","A contradição dos documentos",{
   "O inquisidor alisa o papel diante dele.",
   {"inquisitor","A retirada da energia sempre esteve autorizada pelo acordo."},
-  "O arquivista abre a cópia do selo na cláusula que fixa o prazo. Eleonora aproxima o livro de transporte. Seraphina acrescenta a carta da curandeira.",
+  "O arquivista coloca a cópia do selo sobre a mesa e aponta a cláusula que fixa o prazo. Eleonora aproxima as contas de transporte. Você coloca a carta da curandeira ao lado dos dois documentos.",
   {"inquisitor","E o que, exatamente, pretende provar com isso?"},
-  "Você olha para as datas. O mesmo número de registro aparece em remessas que ultrapassam o prazo."
+  "Você olha para as datas. As datas dos carregamentos avançam muito além do prazo gravado no selo."
  },{
   C("Demonstrar que a derivação continuou além do prazo e exigir auditoria","peace",{requires={ledger=true,seal=true,letter=true,war_resolved=false},set={public_proof=true,peace_basis="documents"},xp=35,xpOnce="deduction_reward"}),
   C("Afirmar que todo sacerdote participou do roubo original","deduction_fail"),
