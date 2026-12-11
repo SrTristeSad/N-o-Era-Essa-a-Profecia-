@@ -103,6 +103,7 @@ local function story(x,top,w,h)
  end
  paragraph("NÃO ERA ESSA A PROFECIA!",fonts.tiny,C.muted,18)
  paragraph(scene.title,fonts.title,C.ink,22)
+ if s.scene=="town" or s.scene=="market" or s.scene=="border" then paragraph(G.simulation.context(s),fonts.small,C.muted,18) end
  if scene.blocks then
   for _,block in ipairs(scene.blocks) do
    local speaker=block.speaker and W.speakers[block.speaker]
@@ -124,26 +125,35 @@ local function story(x,top,w,h)
   local e=W.enemies[s.combat.id]
   paragraph(e.name,fonts.heading)
   y=meter("Vida do inimigo",s.combat.hp,e.hp,x,y,w,{.65,.29,.26})
-  choice("Atacar",function() change(function() return G.fight(s,"attack") end,true) end)
-  choice("Fugir",function() change(function() return G.fight(s,"flee") end,true) end)
+  local intents={attack="Prepara um ataque.",heavy="Ergue a arma para um golpe pesado. Defender pode ser decisivo.",guard="Protege-se. Magia atravessa a guarda."}
+  paragraph("Turno "..(s.combat.turn or 1).." · "..intents[G.intent(s)],fonts.small,C.muted,14)
   if s.log[1] then paragraph(s.log[1],fonts.small,C.muted) end
+  local moves={{"attack","Ataque normal"},{"heavy","Golpe pesado (-8 energia)"},{"guard","Defender"},{"focus","Analisar e recuperar mana"},{"magic","Magia (-5 mana)"},{"flee","Recuar"}}
+  for _,m in ipairs(moves) do
+   local action=m[1]
+   choice(m[2],function() change(function() return G.fight(s,action) end,true) end,G.canFight(s,action))
+  end
  else
   paragraph("O que você faz?",fonts.heading,C.muted,8)
   for i,c in ipairs(scene.choices) do
    local index=i
    if not (c.once and s.flags[c.once]) then
-    choice(c.label,function() change(function() return G.choose(s,index) end,true) end,G.available(s,c))
+    local label=c.label
+    if c.price then label=label.." ("..G.cost(s,c).." ouro)" end
+    local reason=G.reason(s,c)
+    if reason then label=label.." · "..reason end
+    choice(label,function() change(function() return G.choose(s,index) end,true) end,not reason)
    end
   end
  end
  endRegion("story",y)
 end
 local function detail(i)
- if i.attack then return "Ataque +"..i.attack end
+ if i.attack then return "Ataque +"..i.attack..(i.magic and " · Magia +"..i.magic or "") end
  if i.defense then return "Defesa +"..i.defense end
  if i.food then return "Saciedade +"..i.food end
  if i.heal then return "Vida +"..i.heal end
- return ""
+ return "Item de investigação"
 end
 local function info(x,top,w,h,section)
  fill(x,top,w,h,C.panel)
@@ -170,9 +180,9 @@ local function info(x,top,w,h,section)
  end
  if not section or section=="Equipamentos" then
  heading("Equipamentos")
- for _,slot in ipairs({"weapon","body"}) do
+ for _,slot in ipairs({"weapon","body","offhand"}) do
   local key=slot; local id=s.gear[slot]
-  local label=(slot=="weapon" and "Arma" or "Corpo")..": "..(id and W.items[id].name or "Vazio")
+  local label=(slot=="weapon" and "Arma" or slot=="offhand" and "Mão secundária" or "Corpo")..": "..(id and W.items[id].name or "Vazio")
   if id then
    row(label,function() if selected=="gear:"..key then selected=nil else selected="gear:"..key end end)
    if selected=="gear:"..key then
@@ -192,7 +202,9 @@ local function info(x,top,w,h,section)
    row(i.name.."  ×"..n,function() if selected=="bag:"..key then selected=nil else selected="bag:"..key end end)
    if selected=="bag:"..key then
     line(detail(i),fonts.tiny,C.muted)
-    y=y+link(i.slot and "Equipar" or "Usar",x+8,y,w-8,function() change(function() return G.use(s,key) end); selected=nil end,s.hp>0 and not (s.combat and i.slot),"info")
+    if i.slot or i.food or i.heal then
+     y=y+link(i.slot and "Equipar" or "Usar",x+8,y,w-8,function() change(function() return G.use(s,key) end); selected=nil end,s.hp>0 and not (s.combat and i.slot),"info")
+    end
    end
   end
  end
@@ -204,6 +216,16 @@ local function info(x,top,w,h,section)
  end
  if not section or section=="Diário" then
  heading("Diário")
+ local world=G.simulation.ensure(s)
+ line("Tensão da guerra: "..world.threat.."% · Prosperidade: "..world.prosperity.."%",fonts.small,C.muted)
+ line("Coroa: "..world.factions.crown.." · Demônios: "..world.factions.demons.." · Guilda: "..world.factions.guild,fonts.small,C.muted)
+ for _,msg in ipairs(world.news) do line(msg,fonts.tiny,C.muted) end
+ heading("Pistas")
+ local clues={{"letter","Carta da fronteira"},{"ledger","Contas do templo"},{"clue","Ordem: água, fogo e vento"},{"passage","Passagem secreta"},{"seal","Selo dos sete reinos"}}
+ local found=false
+ for _,v in ipairs(clues) do if s.flags[v[1]] then line(v[2],fonts.small); found=true end end
+ if not found then line("Nenhuma pista registrada.",fonts.tiny,C.muted) end
+ heading("Eventos")
  if #s.log==0 then line("Sem registros.",fonts.small,C.muted) end
  for _,msg in ipairs(s.log) do line(msg,fonts.tiny,C.muted) end
  end
