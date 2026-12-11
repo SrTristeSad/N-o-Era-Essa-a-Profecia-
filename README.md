@@ -1,4 +1,4 @@
-# Não Era Essa a Profecia! — 0.4.3
+# Não Era Essa a Profecia! — 0.4.4
 
 RPG narrativo, simulador de vida e fantasia de humor irreverente, em Lua/LÖVE2D 11.5.
 
@@ -7,6 +7,10 @@ RPG narrativo, simulador de vida e fantasia de humor irreverente, em Lua/LÖVE2D
 Instale o LÖVE (https://love2d.org), baixe este repositório e arraste a pasta que contém `main.lua` sobre o executável do LÖVE, ou execute `love .` na raiz. O workflow **Pacotes de teste** gera o arquivo universal .love, o Windows portátil e tenta compilar um APK de teste. Confira os resultados e os artefatos na aba Actions.
 
 Mouse ou toque para escolher, deslizar ou rolar. No celular, mochila, equipamentos, status e diário abrem em painéis sobre a leitura. Apenas as falas do protagonista são azuis; os diálogos utilizam hífens, sem nomes como etiquetas. O jogo salva após ações; F5 salva e F9 carrega.
+
+## Revisão literária 0.4.4
+
+O prólogo aprovado foi preservado. A revisão corrige trechos da campanha e dos encontros pessoais, incluindo a posição dos objetos, a sequência de movimentos, referências a pistas opcionais e reações em visitas repetidas. Os dois caminhos da assombração do quarto sete reconhecem o caderno e a aliança; o encerramento da tarefa não depende de aceitar a recompensa. O portal apresenta uma única despedida. Permanecem as 160 cenas, os IDs, as regras, a arte e o formato de salvamento. Novas flags de continuidade são registradas durante as escolhas, sem reiniciar a campanha.
 
 ## Livro vivo — ilustrações 2D (0.4.3)
 
