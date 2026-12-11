@@ -3,12 +3,15 @@
 local G=require("core.game")
 local S=require("core.save")
 local Activity=require("ui.activities")
+local Illustration=require("ui.illustrations")
+local W=require("data.world")
 require("game_main")
 local loadGame,drawGame=love.load,love.draw
 function love.load()
  local ok,err=xpcall(function()
   love.filesystem.setIdentity("profecia-ci-smoke")
-  local scenes={"start","town","cargo_2","relief_2","source_2","stars_2","chronicle_2","temple_2"}
+  local scenes={"start","town","cargo_2","relief_2","source_2","stars_2","chronicle_2","temple_2","tavern","war","dragon","winter_4","forest","vault"}
+  for id in pairs(W.scenes) do assert(Illustration.kind(id),"Cena sem ilustração: "..id) end
   for _,size in ipairs({{320,420},{360,640},{1000,720}}) do
    assert(love.window.setMode(size[1],size[2],{resizable=true,vsync=0}))
    for _,scene in ipairs(scenes) do
@@ -16,6 +19,26 @@ function love.load()
     assert(S.write(state)); loadGame()
     love.graphics.origin(); love.graphics.clear(); drawGame()
     love.graphics.present()
+   end
+   -- Todos os ambientes, quatro condições meteorológicas e vários instantes da animação.
+   local state=G.new("Ilustração")
+   for _,scene in ipairs({"start","town","tavern","archive","forest","border","ruins","source_1","stars_2","war","winter_4","dragon","vault","mine_3","ghost_4"}) do
+    state.scene=scene
+    for _,condition in ipairs({"Céu limpo","Chuva","Neblina","Vento forte"}) do
+     G.simulation.ensure(state).weather=condition
+     for _,clock in ipairs({480,1260}) do
+      state.minutes=clock
+      for _,t in ipairs({0,.47,2.13,18.8}) do
+       local width=math.min(size[1]-32,480)
+       love.graphics.origin(); love.graphics.clear()
+       love.graphics.setScissor(9,20,size[1]-18,size[2]-40)
+       Illustration.draw(state,16,28,width,Illustration.height(width),t)
+       local x,y,w,h=love.graphics.getScissor()
+       assert(x==9 and y==20 and w==size[1]-18 and h==size[2]-40,"Recorte perdido")
+       love.graphics.setScissor()
+      end
+     end
+    end
    end
    local state=G.new("Teste"); state.scene="forest"; assert(G.choose(state,1))
    assert(S.write(state)); loadGame(); love.graphics.clear(); drawGame(); love.graphics.present()
@@ -30,7 +53,7 @@ function love.load()
   love.filesystem.remove(S.filename)
  end,debug.traceback)
  if not ok then io.stderr:write(err.."\n"); love.event.quit(1)
- else print("LÖVE: 3 resoluções, leitura, seis enigmas, combate e arena de magia renderizados."); love.event.quit(0) end
+ else print("LÖVE: 3 resoluções, 160 cenas com arte, ambientes em múltiplos quadros e climas, leitura, enigmas e magia renderizados."); love.event.quit(0) end
 end
 function love.errorhandler(msg)
  io.stderr:write(tostring(msg).."\n")
