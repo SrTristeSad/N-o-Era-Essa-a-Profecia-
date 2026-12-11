@@ -184,7 +184,7 @@ local function hall(t,s,id)
   for i=1,3 do
    local a=t*.85+i*2*pi/3
    local px,py=240+cos(a)*19,66+sin(a)*28
-   circle(P.water,px,7,1.3); circle(P.paper,px,py,1)
+   circle(P.water,px,py,7,1.3); circle(P.paper,px,py,1)
   end
   runeRing(240,138,t,65,13,true)
   stand(130,86,t,1); stand(350,86,t,2)
