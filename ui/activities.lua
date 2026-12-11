@@ -108,7 +108,7 @@ function U.magic(a,w,h,fonts)
   center(tostring(a.index),cx-rad,cy-fonts.heading:getHeight()/2,rad*2,fonts.heading,1,1,1)
  end
  love.graphics.setLineWidth(1)
- center(a.feedback=="" and "Prepare-se..." or a.feedback,0,y+size+9,w,fonts.heading,.94,.84,.57)
+ center(a.done and ("Precisão: "..math.floor(M.result(a)*100+.5).."%") or (a.feedback=="" and "Prepare-se..." or a.feedback),0,y+size+9,w,fonts.heading,.94,.84,.57)
  center("Perfeitos "..a.perfect.."  ·  Bons "..a.good.."  ·  Erros "..a.miss,0,y+size+35,w,fonts.small,.87,.89,.94)
  return {x=x,y=y,size=size}
 end
