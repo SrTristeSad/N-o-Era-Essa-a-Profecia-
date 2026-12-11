@@ -325,7 +325,7 @@ return function(W)
   "O intendente tenta recuperar o chapéu enquanto aponta para a estrada.",
   "Ela examina a carga. Os moradores começam a se aproximar, e um carregador oferece cordas.",
   {"azura","Muito bem. Agora amarrem tudo. E, por favor, não confundam a minha cauda com uma alça."},
-  "Você vê a dragonesa abrir as asas. Por um instante, a sombra de seu corpo cobre a aldeia inteira."
+  "Você vê a dragonesa abrir as asas. O vento agita as bandeiras do celeiro, e os carregadores apertam as últimas cordas."
  },{
   C("Enviar a carga com cobertura aérea","relief_done",{set={relief_air=true},minutes=60}),
   C("Manter a rota terrestre","relief_2"),
