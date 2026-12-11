@@ -122,6 +122,11 @@ local function story(x,top,w,h)
  elseif not s.combat then
   paragraph(scene.text or "",fonts.body,C.ink,30)
  end
+ if not s.combat then
+  for _,variant in ipairs(scene.variants or {}) do
+   if G.meets(s,variant.requires) then paragraph(variant.text,fonts.body,C.ink,17) end
+  end
+ end
  rule(x,y,w); y=y+17
  if s.hp<=0 then
   paragraph("Sua aventura terminou.",fonts.choice)
