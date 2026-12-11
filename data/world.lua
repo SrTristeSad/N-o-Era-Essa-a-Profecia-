@@ -1,58 +1,55 @@
-local W = {
+-- Catálogo compartilhado e ponto de entrada da campanha 0.4.
+local W={
  items={
   bread={name="Pão",food=30,price=3},
   sword={name="Espada Elizabeth",slot="weapon",attack=6},
   clothes={name="Roupas simples",slot="body",defense=2},
-  potion={name="Poção",heal=35,price=8}
+  potion={name="Poção",heal=35,price=8},
+  shield={name="Escudo de treino",slot="offhand",defense=4},
+  coat={name="Casaco de viagem",slot="body",defense=4},
+  staff={name="Cajado rúnico",slot="weapon",attack=3,magic=5},
+  letter={name="Carta da curandeira"},
+  ledger={name="Cópia das contas de transporte"},
+  seal={name="Selo do primeiro acordo"},
+  ring={name="Anel de âmbar",slot="offhand",defense=1,magic=2},
+  ink={name="Tinta das estrelas"},
+  amulet={name="Amuleto da parteira",slot="offhand",defense=3},
+  cloak={name="Manto dos viajantes",slot="body",defense=6},
+  crystal={name="Cristal da fronteira",slot="weapon",attack=5,magic=7},
+  tome={name="Grimório de prata",slot="weapon",attack=4,magic=9},
+  badge={name="Insígnia da reconstrução",slot="offhand",defense=5}
  },
- people={eleonora="Eleonora",morgana="Morgana",lilith="Lilith"},
+ people={eleonora="Eleonora",morgana="Morgana",lilith="Lilith",azura="Azura",seraphina="Seraphina"},
  speakers={
   hero={color={.19,.36,.64}},
-  eleonora={name="Eleonora",color={.57,.23,.39}},
-  morgana={name="Morgana",color={.32,.29,.53}},
-  mage={name="Mago",color={.48,.34,.16}},
-  elizabeth={name="Elizabeth",color={.13,.43,.34}},
-  lilith={name="Lilith",color={.63,.22,.30}}
+  eleonora={name="Eleonora"},
+  morgana={name="Morgana"},
+  mage={name="Mago"},
+  elizabeth={name="Elizabeth"},
+  lilith={name="Lilith"},
+  azura={name="Azura"},
+  seraphina={name="Seraphina"}
  },
- scenes={
-  start={title="A invocação deu merda",blocks={
-   {text="Você acorda em um círculo mágico, vestindo apenas uma cueca. A rainha Eleonora anuncia que você deve salvar o mundo. Morgana joga algumas roupas aos seus pés."},
-   {speaker="hero",text="Quanto vocês pagam?"},
-   {text="O mago fecha o livro da profecia, preocupado."}
-  },choices={
-   {label="Negociar uma recompensa",to="castle",gold=20,relation={eleonora=1}},
-   {label="Aceitar as roupas e provocar Morgana",to="castle",relation={morgana=-1}},
-   {label="Flertar com a rainha",to="castle",relation={eleonora=2}}
-  }},
-  castle={title="O castelo",blocks={
-   {text="Uma espada fala de dentro de um pedestal."},
-   {speaker="elizabeth",text="Finalmente alguém com coragem suficiente para me pegar!"},
-   {text="Você tem a impressão de que essa arma vai dar trabalho."}
-  },choices={
-   {label="Recolher Elizabeth",item="sword",once="sword",to="castle"},
-   {label="Ir à cidade",to="town",minutes=30}
-  }},
-  town={title="A cidade de Valdória",text="A praça fervilha de mercadores e aventureiros. Lilith, uma súcubo adulta, administra uma pequena taverna. Há trabalho, comida e rumores de monstros nos arredores.",choices={
-   {label="Trabalhar na taverna (+12 ouro)",gold=12,minutes=180,energy=-12,to="town"},
-   {label="Comprar pão",price=3,item="bread",to="town"},
-   {label="Comprar poção",price=8,item="potion",to="town"},
-   {label="Dormir na taverna (5 ouro)",cost=5,minutes=480,rest=true,to="town"},
-   {label="Conversar com Lilith",relation={lilith=1},minutes=30,to="talk"},
-   {label="Investigar a floresta",to="forest",minutes=60},
-   {label="Voltar ao castelo",to="castle",minutes=30}
-  }},
-  talk={title="Uma proposta comercial",blocks={
-   {speaker="lilith",text="Quero abrir a melhor taverna do reino. Você parece um investimento de alto risco."},
-   {speaker="hero",text="Isso foi um elogio?"},
-   {speaker="lilith",text="Ainda estou fazendo as contas."}
-  },choices={{label="Voltar à praça",to="town"}}},
-  forest={title="A floresta",text="Um slime bloqueia a estrada. Ele parece mais interessado na sua mochila do que na profecia.",choices={{label="Enfrentar o slime",enemy="slime"},{label="Voltar à cidade",to="town"}}},
-  victory={title="Uma vitória pegajosa",text="Você derrotou o slime. A glória é sua. A gosma também.",choices={{label="Voltar à cidade",to="town"},{label="Explorar novamente",to="forest"}}}
- },
- enemies={slime={name="Slime",hp=24,attack=5,xp=30,gold=8}}
+ scenes={},
+ enemies={
+  slime={name="Slime do canal",hp=24,attack=5,xp=30,gold=8,pattern={"attack","heavy"}},
+  bandit={name="Capitão mercenário",hp=43,attack=9,defense=2,xp=48,gold=18,pattern={"attack","guard","heavy"}},
+  sentinel={name="Sentinela de pedra",hp=58,attack=12,defense=4,xp=70,gold=22,pattern={"guard","heavy","attack"}},
+  inquisitor={name="Inquisidor do templo",hp=78,attack=15,defense=3,xp=100,gold=40,pattern={"heavy","magic","guard"}},
+  shade={name="Sombra do cartório",hp=46,attack=10,defense=1,xp=45,gold=14,pattern={"magic","guard","heavy"}},
+  ratking={name="Rato encantado",hp=37,attack=8,defense=1,xp=35,gold=10,pattern={"attack","heavy","guard"}},
+  wolf={name="Lobo de cristal",hp=48,attack=12,defense=2,xp=50,gold=12,pattern={"attack","heavy","attack","guard"}},
+  golem={name="Golem da mina",hp=72,attack=13,defense=5,xp=75,gold=20,pattern={"guard","heavy","magic"}},
+  smuggler={name="Contrabandista rúnico",hp=55,attack=11,defense=2,xp=55,gold=25,pattern={"magic","attack","guard"}},
+  archmage={name="Arquimago do templo",hp=96,attack=16,defense=3,xp=125,gold=44,pattern={"magic","guard","heavy","magic"}},
+  mirror={name="Reflexo encantado",hp=60,attack=13,defense=2,xp=65,gold=0,pattern={"guard","magic","heavy"},nonlethal=true},
+  duelist={name="Bóris",hp=40,attack=8,defense=2,xp=35,gold=0,pattern={"attack","guard","heavy"},nonlethal=true},
+  station_guard={name="Comandante da estação",hp=56,attack=11,defense=3,xp=55,gold=15,pattern={"guard","heavy","magic"}}
+ }
 }
-require("data.campaign")(W)
-require("data.valdoria")(W)
-require("data.frontier")(W)
-require("data.chronicles")(W)
+require("data.story_main")(W)
+require("data.story_city")(W)
+require("data.story_frontier")(W)
+require("data.story_final")(W)
+require("data.story_continuity")(W)
 return W
