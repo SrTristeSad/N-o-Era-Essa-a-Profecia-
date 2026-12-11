@@ -3,6 +3,9 @@ local S=require("core.save")
 local W=require("data.world")
 local s,fonts,notice,selected
 local mobilePanel=false
+local sheetY=1
+local sheetTarget=1
+local sheetHandle=nil
 local offsets={story=0,info=0}
 local limits={story=0,info=0}
 local regions,hits={},{}
@@ -82,7 +85,19 @@ local function story(x,top,w,h)
  end
  paragraph("NÃO ERA ESSA A PROFECIA!",fonts.tiny,C.muted,18)
  paragraph(scene.title,fonts.title,C.ink,22)
- paragraph(scene.text,fonts.body,C.ink,30)
+ if scene.blocks then
+  for _,block in ipairs(scene.blocks) do
+   local speaker=block.speaker and W.speakers[block.speaker]
+   if speaker then
+    paragraph(speaker.name,fonts.heading,speaker.color,3)
+    paragraph("- "..block.text,fonts.body,C.ink,17)
+   else
+    paragraph(block.text,fonts.body,C.ink,18)
+   end
+  end
+ else
+  paragraph(scene.text or "",fonts.body,C.ink,30)
+ end
  rule(x,y,w); y=y+17
  if s.hp<=0 then
   paragraph("Sua aventura terminou.",fonts.choice)
@@ -112,7 +127,7 @@ local function detail(i)
  if i.heal then return "Vida +"..i.heal end
  return ""
 end
-local function info(x,top,w,h)
+local function info(x,top,w,h,section)
  fill(x,top,w,h,C.panel)
  local y=beginRegion("info",x,top,w,h)+16
  x=x+18; w=w-36
@@ -125,6 +140,7 @@ local function info(x,top,w,h)
   y=y+link(label,x,y,w,fn,true,"info",fonts.small)
  end
  local a,d=G.stats(s)
+ if not section or section=="Status" then
  line("Alex  ·  Nível "..s.level,fonts.heading,C.ink,12)
  y=meter("Vida",s.hp,s.maxhp,x,y,w,{.66,.32,.29})
  y=meter("Mana",s.mana,20,x,y,w,{.33,.46,.65})
@@ -133,6 +149,8 @@ local function info(x,top,w,h)
  y=meter("Experiência",s.xp,s.level*50,x,y,w,{.57,.46,.65})
  line("Ouro: "..s.gold,fonts.small)
  line("Força "..s.str.."   Inteligência "..s.int.."\nCarisma "..s.cha.."   Sorte "..s.luck.."\nAtaque "..a.."   Defesa "..d,fonts.small)
+ end
+ if not section or section=="Equipamentos" then
  heading("Equipamentos")
  for _,slot in ipairs({"weapon","body"}) do
   local key=slot; local id=s.gear[slot]
@@ -145,6 +163,8 @@ local function info(x,top,w,h)
    end
   else line(label,fonts.small,C.muted) end
  end
+ end
+ if not section or section=="Mochila" then
  heading("Mochila")
  local count=0
  for _,id in ipairs(sortedKeys(W.items)) do
@@ -159,11 +179,16 @@ local function info(x,top,w,h)
   end
  end
  if count==0 then line("Vazia",fonts.small,C.muted) end
+ end
+ if not section or section=="Status" then
  heading("Relacionamentos")
  for _,id in ipairs(sortedKeys(W.people)) do line(W.people[id]..": "..(s.relations[id] or 0),fonts.small,C.muted) end
+ end
+ if not section or section=="Diário" then
  heading("Diário")
  if #s.log==0 then line("Sem registros.",fonts.small,C.muted) end
  for _,msg in ipairs(s.log) do line(msg,fonts.tiny,C.muted) end
+ end
  endRegion("info",y)
 end
 function love.load()
@@ -171,19 +196,38 @@ function love.load()
  fonts.body:setLineHeight(1.48)
  s=S.read() or G.new(); notice=""; love.graphics.setBackgroundColor(C.paper)
 end
+local function openPanel(name)
+ if mobilePanel==name then mobilePanel=false; sheetTarget=1
+ else mobilePanel=name; sheetTarget=0; offsets.info=0; selected=nil end
+end
+local function closePanel() mobilePanel=false; sheetTarget=1; selected=nil end
+function love.update(dt)
+ sheetY=sheetY+(sheetTarget-sheetY)*math.min(1,dt*15)
+end
+local function miniMeter(label,value,max,x,y,w,tint)
+ txt(label.." "..math.floor(value).."/"..max,x,y,w,fonts.tiny)
+ fill(x,y+18,w-5,4,C.rule,2)
+ fill(x,y+18,(w-5)*math.max(0,math.min(1,value/max)),4,tint,2)
+end
 function love.draw()
  local w,h=love.graphics.getDimensions()
  local desktop=w>=840
- local top,bottom=70,h-25
- hits={}; regions={}
+ local top,bottom=desktop and 70 or 76, h-(desktop and 25 or 58)
+ hits={}; regions={}; sheetHandle=nil
  local day=math.floor(s.minutes/1440)+1
  local clock=string.format("%02d:%02d",math.floor(s.minutes/60)%24,s.minutes%60)
  fill(0,0,w,top,C.paper)
- txt("Dia "..day.."  ·  "..clock,16,10,w-32,fonts.small,C.muted)
- txt("Vida "..math.floor(s.hp).."/"..s.maxhp.."   ·   Ouro "..s.gold,16,33,w-32,fonts.small)
- if not desktop then
-  local label=mobilePanel and "Fechar ×" or "Personagem ›"
-  link(label,w-130,6,118,function() mobilePanel=not mobilePanel end,true,nil)
+ txt("Dia "..day.."  ·  "..clock,14,9,w*.55,fonts.small,C.muted)
+ love.graphics.setFont(fonts.small); color(C.accent)
+ love.graphics.printf("Ouro: "..s.gold,w*.55,9,w*.45-14,"right")
+ if desktop then
+  txt("Vida "..math.floor(s.hp).."/"..s.maxhp,14,35,w-28,fonts.small)
+ else
+  local bw=(w-28)/4
+  miniMeter("Vida",s.hp,s.maxhp,14,37,bw,{.66,.32,.29})
+  miniMeter("Mana",s.mana,20,14+bw,37,bw,{.33,.46,.65})
+  miniMeter("Fome",s.food,100,14+bw*2,37,bw,{.65,.49,.25})
+  miniMeter("Energia",s.energy,100,14+bw*3,37,bw,{.38,.53,.34})
  end
  rule(0,top-1,w)
  if desktop then
@@ -192,13 +236,35 @@ function love.draw()
   story((w-side-sw)/2,top,sw,bottom-top)
   info(w-side,top,side,bottom-top)
   fill(w-side,top,1,bottom-top,C.rule)
- elseif mobilePanel then
-  info(0,top,w,bottom-top)
+  fill(0,bottom,w,25,C.paper); rule(0,bottom,w)
+  txt(notice,12,bottom+5,w-24,fonts.tiny,C.muted)
  else
   story(0,top,w,bottom-top)
+  if mobilePanel then
+   hits={}; regions={}
+   local height=math.min(bottom-top-8,math.floor(h*.72))
+   local sy=bottom-height*(1-sheetY)
+   local visible=bottom-sy
+   if visible>44 then
+    love.graphics.setColor(0,0,0,.20); love.graphics.rectangle("fill",0,top,w,bottom-top)
+    fill(0,sy,w,visible,C.panel,10)
+    sheetHandle={x=0,y=sy,w=w,h=44}
+    fill(w/2-20,sy+5,40,4,C.muted,2)
+    txt(mobilePanel,16,sy+16,w-72,fonts.heading)
+    link("×",w-46,sy+9,36,closePanel,true,nil,fonts.heading)
+    info(0,sy+44,w,visible-44,mobilePanel)
+   end
+  end
+  fill(0,bottom,w,58,C.paper); rule(0,bottom,w)
+  local labels={"Status","Mochila","Equipamentos","Diário"}
+  for i,name in ipairs(labels) do
+   local key=name; local bw=w/4; local x=(i-1)*bw
+   if mobilePanel==key then fill(x+5,bottom+3,bw-10,3,C.accent,2) end
+   love.graphics.setFont(fonts.tiny); color(mobilePanel==key and C.accent or C.muted)
+   love.graphics.printf(name,x+2,bottom+23,bw-4,"center")
+   hit(x,bottom,bw,58,function() openPanel(key) end,nil)
+  end
  end
- fill(0,bottom,w,25,C.paper); rule(0,bottom,w)
- txt(notice,12,bottom+5,w-24,fonts.tiny,C.muted)
 end
 local function regionAt(x,y)
  for name,r in pairs(regions) do if inside(x,y,r) then return name end end
@@ -212,11 +278,12 @@ end
 local function move(name,dy)
  if name then offsets[name]=math.max(0,math.min(limits[name],offsets[name]+dy)) end
 end
-local function begin(x,y) return {x=x,y=y,region=regionAt(x,y),drag=false} end
+local function begin(x,y) return {x=x,y=y,region=regionAt(x,y),drag=false,handle=sheetHandle and inside(x,y,sheetHandle)} end
 local function motion(p,x,y,dy)
  if not p then return end
  if math.abs(x-p.x)>8 or math.abs(y-p.y)>8 then p.drag=true end
- if p.drag then move(p.region,-dy) end
+ if p.drag and p.handle and y-p.y>35 then closePanel()
+ elseif p.drag and not p.handle then move(p.region,-dy) end
 end
 local down
 function love.mousepressed(x,y,b,touch) if b==1 and not touch then down=begin(x,y) end end
@@ -236,6 +303,6 @@ end
 function love.keypressed(k)
  if k=="f5" then save()
  elseif k=="f9" then local v=S.read(); if v then s=v; selected=nil; offsets={story=0,info=0}; notice="Progresso carregado" end
- elseif k=="escape" then mobilePanel=false; selected=nil end
+ elseif k=="escape" then closePanel() end
 end
 function love.resize() offsets={story=0,info=0} end
