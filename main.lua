@@ -279,8 +279,11 @@ function love.update(dt)
  if magicState then
   if focused and visible then G.magic.update(magicState,dt) end
   if magicState.done then
-   local a=magicState; magicState=nil; magicRect=nil
-   change(function() return G.cast(s,a.id,G.magic.result(a)) end,true)
+   if focused and visible then magicState.finishDelay=(magicState.finishDelay or 0)+dt end
+   if (magicState.finishDelay or 0)>=.8 then
+    local a=magicState; magicState=nil; magicRect=nil
+    change(function() return G.cast(s,a.id,G.magic.result(a)) end,true)
+   end
   end
  end
  sheetY=sheetY+(sheetTarget-sheetY)*math.min(1,dt*15)
