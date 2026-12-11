@@ -223,7 +223,7 @@ return function(W)
   "O homem senta devagar. Suas mãos continuam sujas de serragem."
  },{
   C("Devolver o caderno e a aliança","ghost_6",{set={ghost_returned=true}}),
-  C("Voltar ao quarto para buscar o caderno","ghost_2"),
+  C("Levar os pertences de volta ao quarto","ghost_2"),
   C("Retornar à taverna","tavern")
  })
  S("ghost_6","A mensagem entregue",{
@@ -239,14 +239,14 @@ return function(W)
   C("Encerrar a visita","ghost_7")
  })
  S("ghost_7","Um quarto novamente habitável",{
-  "Lilith abre a janela do quarto sete. O sol entra e ilumina o chão. Ela arranca a placa de interditado da porta.",
+  "Lilith abre a janela do quarto sete. O ar fresco entra no quarto, balançando a cortina. Ela arranca a placa de interditado da porta.",
   {"lilith","Não acredito que finalmente vou poder cobrar por este quarto."},
   "Ela dobra a placa e encosta na parede.",
   {"lilith","Mas hoje fica por minha conta, se quiser descansar."},
   "Ela recolhe a chave do quarto e volta ao balcão."
  },{
   C("Aceitar o descanso","tavern",{rest=true,minutes=480,once="ghost_rest"}),
-  C("Levar a pista ao arquivo","archive",{requires={permit=true}}),
+  C("Levar a pista ao arquivo","archive",{requires={permit=true,engineer_note=true}}),
   C("Voltar ao salão","tavern")
  })
  -- A caravana liga a primeira pista à realidade da fronteira.
