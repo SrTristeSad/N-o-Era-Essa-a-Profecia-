@@ -65,27 +65,27 @@ return function(W)
  A("border",C("Visitar Seraphina","demoncourt",{requires={war_resolved=true}}))
  for _,id in ipairs({"forest","road","war","source_4","strategy_report","temple_5","mine_3","smug_4","winter_4"}) do gateScene(id,"war_resolved",false) end
  R("forest",{slime_cleared=true},{
-  "A comporta está desimpedida. O ajudante do moinho mostra o cristal recuperado e agradece pela intervenção. O fluxo local está estável, embora a rede principal ainda dependa da estação sob a serra.",
-  "Não há motivo para enfrentar a criatura novamente."
+  "A roda do moinho gira sem interrupção. O ajudante acena de cima da ponte e ergue o cristal recuperado.",
+  "No lugar onde o slime estava, agora corre um fio de água limpa."
  })
  R("road",{road_deal=true},{
-  "A mercadora guarda o comprovante do pedágio e mantém a caravana perto da passagem. A cobrança permitiu viajar, mas os documentos ainda podem explicar por que a carga demorou tanto."
+  "A mercadora acena de cima da carroça. O comprovante do pedágio continua amassado entre seus dedos."
  })
  R("road",{road_bypass=true},{
   "A mercadora reconhece a trilha de manutenção que você indicou. Os carregadores aguardam longe da barreira do templo, prontos para seguir."
  })
  R("road",{bandit=true},{
-  "O antigo capitão não controla mais a barreira. A mercadora e os carregadores organizaram a passagem. A carta da curandeira ainda identifica o destino da próxima viagem."
+  "Os carregadores retiraram a barreira da estrada. A mercadora espera perto dos cavalos, com a bolsa de cartas no colo."
  })
  R("road",{war_resolved=true},{
   "A estrada foi reaberta pelo acordo que encerrou o conflito. Os viajantes apresentam registros de transporte aos responsáveis pela manutenção, e nenhuma tropa do templo exige pedágio."
  })
  R("crown",{war_resolved=true},{
-  "Eleonora recebe relatórios da reconstrução. O mapa militar foi substituído por uma lista de obras e inspeções da fonte.",
+  "Eleonora inclina a lamparina sobre um mapa cheio de marcas de reparos. O antigo quadro de tropas está encostado de frente para a parede.",
   {"eleonora","A crise terminou. Agora precisamos fazer o acordo funcionar quando ninguém mais estiver prestando atenção."}
  })
  R("demoncourt",{heard_seraphina=true},{
-  "Seraphina consulta os relatórios das aldeias e espera as informações que você conseguiu verificar. Ela prefere discutir a estação e os termos de distribuição, em vez de repetir o relato da primeira audiência."
+  "Seraphina ergue os olhos do mapa quando você entra. Afasta uma pilha de cartas e indica a cadeira diante dela."
  })
  R("demoncourt",{war_resolved=true},{
   "Seraphina acompanha a distribuição de energia para as aldeias e a situação dos antigos postos militares. Ela reconhece que a reconstrução levará mais tempo que a disputa pela estação.",
@@ -93,7 +93,7 @@ return function(W)
  })
  R("border",{war_resolved=true},{
   "As casas da aldeia voltaram a receber energia. Os poços ainda precisam de reparos e as famílias continuam decidindo se retornam ao norte. A curandeira mantém os registros de distribuição abertos aos moradores.",
-  "Agora é possível viajar, trabalhar e visitar a região sem repetir a evacuação que encerrou o conflito."
+  "Uma criança encosta uma pedra azul na parede. A luz acende, e ela corre para chamar a mãe."
  })
  R("town",{war_resolved=true},{
   "A praça de Valdória recupera parte do movimento. As bancas recebem novas mercadorias e os canais brilham com o fornecimento restaurado. Alguns preços ainda refletem os meses de escassez.",
@@ -101,17 +101,17 @@ return function(W)
  })
  R("archive",{war_resolved=true},{
   "O arquivo real conserva as cópias do acordo e os documentos que explicam a crise. O arquivista permite consultas e mantém um inventário público das ordens de transporte.",
-  "A antiga disputa agora faz parte de uma história que pode ser examinada, não reencenada."
+  "O arquivista retira um livro recém-encadernado da prensa. Na primeira página, os selos das duas coroas secam lado a lado."
  })
  R("vault",{seal=true},{
-  "A sala de registros conserva o acordo original. Você já possui uma cópia do selo e conhece a função da sua marca. Os engenheiros usam os diagramas antigos para comparar a rede atual com a construção inicial."
+  "A placa do acordo original permanece no centro da sala. Dois engenheiros comparam seus diagramas à pequena rede de cristal que repousa sobre a mesa."
  })
  R("source_1",{conduit_solved=true},{
-  "O conduto reparado permanece alinhado. Os engenheiros monitoram o reservatório auxiliar e a distribuição, de acordo com as condições autorizadas.",
-  "Não há necessidade de desmontar novamente o circuito."
+  "Os encaixes do conduto brilham em sequência. A engenheira observa o medidor e faz um sinal de aprovação ao colega.",
+  "A água corre sem o antigo ruído de metal vibrando."
  })
  R("dragon",{dragon_ally=true},{
-  "Azura o recebe perto da mesa onde costuma guardar mapas. Já não precisa testar suas prioridades: a ajuda à aldeia demonstrou por que você veio à montanha.",
+  "Azura afasta alguns livros e empurra uma cadeira na sua direção. Há uma carta de agradecimento da aldeia entre os mapas.",
   {"azura","Hoje prefiro uma conversa sem generais. Mas, se trouxe um mapa interessante, deixe-o sobre a mesa."}
  })
  R("dragon",{war_resolved=true},{
@@ -119,11 +119,11 @@ return function(W)
   {"azura","Um encontro agora seria apenas um encontro. Sem discursos sobre profecias, por favor."}
  })
  R("tavern",{ghost_done=true},{
-  "Lilith limpa o balcão enquanto os clientes conversam. O quarto sete está aberto e o desenho da antiga engenheira foi preservado. A taverna possui trabalho, refeições e quartos para viajantes."
+  "Lilith limpa o balcão enquanto os clientes conversam. Da escada, um hóspede do quarto sete pede outra manta. Ela olha para você e sorri."
  })
  R("tavern",{war_resolved=true},{
   "O Chifre Dourado recebe viajantes dos dois lados da serra. Lilith confere as entregas de ingredientes e reclama que a paz não tornou as canecas capazes de se lavar sozinhas.",
-  "Há trabalho, refeições e uma mesa onde as conversas já não precisam começar com a guerra."
+  "Ela coloca uma caneca diante de um viajante de chifres e outra diante de um comerciante de Valdória. Os dois discutem o preço da cerveja."
  })
  R("after_7",{life_returned=true},{
   "Você atravessa o portal. O brilho da estação se transforma na luz familiar do seu quarto. A marca desaparece do seu pulso e a voz de Elizabeth se cala. Pela primeira vez desde o ritual, você reconhece o silêncio de casa."
