@@ -1,0 +1,83 @@
+name: Pacotes de teste
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'main.lua'
+      - 'conf.lua'
+      - 'core/**'
+      - 'data/**'
+      - 'ui/**'
+      - '.github/workflows/build-test.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    name: Windows e LOVE universal
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Empacotar o jogo
+        run: |
+          mkdir -p dist
+          zip -q -r dist/Profecia-0.3.love main.lua conf.lua core data ui
+          unzip -t dist/Profecia-0.3.love
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Profecia-LOVE-universal
+          path: dist/Profecia-0.3.love
+          if-no-files-found: error
+      - name: Montar Windows portatil x64
+        run: |
+          curl -fL --retry 3 https://github.com/love2d/love/releases/download/11.5/love-11.5-win64.zip -o /tmp/love-win64.zip
+          unzip -q /tmp/love-win64.zip -d /tmp/love-win64
+          exe="$(find /tmp/love-win64 -name love.exe -print -quit)"
+          test -n "$exe"
+          mkdir -p dist/Windows
+          cp -a "$(dirname "$exe")/." dist/Windows/
+          cat "$exe" dist/Profecia-0.3.love > dist/Windows/Profecia.exe
+          rm -f dist/Windows/love.exe dist/Windows/lovec.exe
+          printf 'Extraia todos os arquivos e abra Profecia.exe.\r\nNao precisa instalar o LOVE.\r\n' > dist/Windows/LEIA-ME.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Profecia-Windows-x64
+          path: dist/Windows/
+          if-no-files-found: error
+  android:
+    name: Android APK de teste
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Preparar SDK e NDK
+        run: |
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;25.2.9519653"
+      - name: Preparar LOVE Android 11.5a
+        run: |
+          git clone --branch 11.5a --depth 1 --recurse-submodules --shallow-submodules https://github.com/love2d/love-android.git "$RUNNER_TEMP/love-android"
+          cd "$RUNNER_TEMP/love-android"
+          mkdir -p app/src/embed/assets
+          cp -a "$GITHUB_WORKSPACE/main.lua" "$GITHUB_WORKSPACE/conf.lua" "$GITHUB_WORKSPACE/core" "$GITHUB_WORKSPACE/data" "$GITHUB_WORKSPACE/ui" app/src/embed/assets/
+          sed -i '/^app.name_byte_array=/d; /^app.name=/d' gradle.properties
+          printf '\napp.name=Nao Era Essa a Profecia!\n' >> gradle.properties
+          sed -i 's/^app.application_id=.*/app.application_id=br.com.srtriste.profecia/;s/^app.orientation=.*/app.orientation=portrait/;s/^app.version_code=.*/app.version_code=3/;s/^app.version_name=.*/app.version_name=0.3/' gradle.properties
+      - name: Compilar APK assinado para teste
+        working-directory: ${{ runner.temp }}/love-android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleEmbedNoRecordDebug
+          apk="$(find app/build/outputs/apk -name '*.apk' -print -quit)"
+          test -n "$apk"
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          cp "$apk" "$GITHUB_WORKSPACE/dist/Profecia-0.3-Android.apk"
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify "$GITHUB_WORKSPACE/dist/Profecia-0.3-Android.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Profecia-Android-APK
+          path: dist/Profecia-0.3-Android.apk
+          if-no-files-found: error
