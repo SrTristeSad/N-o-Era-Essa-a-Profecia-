@@ -3,6 +3,9 @@ local G=require("core.game")
 local S=require("core.save")
 local W=require("data.world")
 local Activity=require("ui.activities")
+local Illustration=require("ui.illustrations")
+local artTime=0
+local artPaused=false
 local magicState,magicRect
 local spellMenu=false
 local focused,visible=true,true
@@ -107,7 +110,15 @@ local function story(x,top,w,h)
   y=y+link("›  "..label,x,y,w,fn,ok~=false,"story",fonts.choice)+3
  end
  paragraph("NÃO ERA ESSA A PROFECIA!",fonts.tiny,C.muted,18)
- paragraph(scene.title,fonts.title,C.ink,22)
+ paragraph(scene.title,fonts.title,C.ink,16)
+ if not s.combat and s.hp>0 and Illustration.kind(s.scene) then
+  local aw=math.min(w,480)
+  local ah=Illustration.height(aw)
+  if y+ah>top and y<top+h then
+   Illustration.draw(s,x+(w-aw)/2,y,aw,ah,artTime)
+  end
+  y=y+ah+20
+ end
  if s.scene=="town" or s.scene=="market" or s.scene=="border" then paragraph(G.simulation.context(s),fonts.small,C.muted,18) end
  local narrative=G.blocks(s,scene)
  if not s.combat and narrative then
@@ -280,6 +291,10 @@ local function openPanel(name)
 end
 local function closePanel() mobilePanel=false; sheetTarget=1; selected=nil end
 function love.update(dt)
+ -- Relógio exclusivamente visual: ler ou pausar não altera a simulação.
+ if focused and visible and not naming and not magicState and not sheetSection and not artPaused then
+  artTime=artTime+math.min(dt,.05)
+ end
  if magicState then
   if focused and visible then G.magic.update(magicState,dt) end
   if magicState.done then
@@ -457,6 +472,7 @@ function love.keypressed(k)
  end
  if magicState then return end
  if k=="f5" then save()
+ elseif k=="f6" then artPaused=not artPaused; notice=artPaused and "Ilustrações pausadas" or "Ilustrações animadas"
  elseif k=="f9" then local v=S.read(); if v then s=v; selected=nil; offsets={story=0,info=0}; notice="Progresso carregado"; if not s.name or s.name=="" then requestName() end end
  elseif k=="escape" then closePanel() end
 end
