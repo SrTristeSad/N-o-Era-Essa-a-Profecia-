@@ -11,7 +11,7 @@ return function(W)
   "Ela observa o mago, que mantém os olhos baixos.",
   {"eleonora","Imaginei que não. Venha. Não precisamos continuar essa conversa no chão."},
   "A cavaleira indica a porta de uma sala menor. Sobre uma cadeira, um criado deixa uma muda de roupa e uma bolsa com algumas moedas."
- },{C("Vestir as roupas e pegar a bolsa","debt_4",{set={intro_funded=true},gold=20,once="intro_funded"})})
+ },{C("Vestir as roupas e pegar a bolsa","debt_4",{starterKit=true,set={intro_funded=true},gold=20,once="intro_funded"})})
  S("debt_2","O erro do mago",{
   "Você ergue a mão quando o mago se aproxima. Ele para tão depressa que quase deixa o livro cair.",
   {"hero","Não chega perto de mim."},
@@ -21,7 +21,7 @@ return function(W)
   "O mago engole em seco. Vira o livro para mostrar uma linha de símbolos que você não reconhece.",
   {"mage","A profecia falava de alguém que não pertencesse às sete coroas. Nós pensamos que..."},
   "Ele não termina a frase. A cavaleira traz roupas e as coloca ao alcance da sua mão, sem tentar tocá-lo."
- },{C("Pegar as roupas e seguir a cavaleira","debt_4",{relation={morgana=1}})})
+ },{C("Pegar as roupas e seguir a cavaleira","debt_4",{starterKit=true,relation={morgana=1}})})
  S("debt_3","O direito de ir embora",{
   "Você corre para a porta. Um guarda atravessa a lança na sua frente. O metal brilha a poucos centímetros do peito.",
   {"eleonora","Abra a passagem!"},
@@ -31,14 +31,17 @@ return function(W)
   "A cavaleira se aproxima devagar, com um manto dobrado nos braços.",
   {"morgana","Eu sei. Mas venha para dentro. Está frio, e você está tremendo."},
   "Ela deixa o manto sobre o parapeito e espera."
- },{C("Pegar o manto e voltar para dentro","debt_4",{relation={eleonora=1}})})
+ },{C("Pegar o manto e voltar para dentro","debt_4",{starterKit=true,relation={eleonora=1}})})
  S("debt_4","A espada que acordou",{
-  "Na sala ao lado, há uma vitrine coberta de poeira. Enquanto o mago procura outra pilha de pergaminhos, a ardência no seu pulso recomeça.",
+  "Na sala ao lado, você termina de vestir a túnica e a calça que trouxeram. A cavaleira deixa um saco de provisões junto à cadeira. O mago espera até você se acomodar.",
+  {"mage","Desculpe. Fomos nós que trouxemos você para cá."},
+  {"hero","Então me leva de volta."},
+  "Ele abre a boca, fecha novamente e procura o livro sobre a mesa. A ardência no seu pulso recomeça. Uma vitrine coberta de poeira estala atrás dele.",
   "Uma espada treme dentro da vitrine.",
   {"elizabeth","Finalmente!"},
   "Você recua tão depressa que bate a perna na cadeira.",
   {"hero","Quem falou isso?"},
-  {"elizabeth","Eu. Aqui. Atrás do vidro."},
+  {"elizabeth","Eu. Aqui. Atrás do vidro. Meu nome é Elizabeth, a propósito."},
   "O mago olha para a arma, depois para você. Abre a vitrine com uma chave que trazia no pescoço.",
   {"mage","Ela não fala desde antes de meu avô nascer."},
   {"elizabeth","E, aparentemente, os netos dele continuam incompetentes."},
@@ -347,7 +350,7 @@ return function(W)
   "O zelador gira a roda da comporta. A água começa a baixar, revelando pedaços de madeira e as pedras do túnel.",
   "Ele limpa uma placa de manutenção presa à parede.",
   {"keeper","Estação da serra. Veja a ordem aqui embaixo."},
-  "O número da remessa corresponde àquele que aparece nos cristais do moinho. Você observa o zelador copiá-lo em um pedaço de papel."
+  "O número da estação aparece abaixo da assinatura do templo. Você observa o zelador copiá-lo em um pedaço de papel."
  },{
   C("Copiar o registro e ajudar na limpeza","sewer_6",{set={sewer_clean=true,sewer_water=true,canal_clue=true,road_tip=true},minutes=60,energy=-8}),
   C("Registrar a estação e subir","sewer_6",{set={sewer_water=true,canal_clue=true,road_tip=true}})
