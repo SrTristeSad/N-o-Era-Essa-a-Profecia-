@@ -101,7 +101,7 @@ return function(W)
  S("arena_1","O torneio de outono",{
   "Um homem de barba curta termina de amarrar as luvas. Acima da entrada da arena, uma faixa anuncia o torneio de outono.",
   {"boris","É esse o estrangeiro de quem tanto falam?"},
-  "Ele olha para sua espada, para suas botas e volta a olhar para a espada.",
+  "Ele examina a bainha presa à sua cintura e suas roupas de viagem.",
   {"boris","Espero que saiba usá-la."},
   "Um treinador, sentado junto aos escudos de madeira, ri e chama você com um gesto."
  },{
@@ -125,7 +125,7 @@ return function(W)
   {"boris","Quanto quer para perder?"},
   "Você demora a entender. Ele mostra um papel com apostas anotadas e aponta um nome entre os funcionários da guilda.",
   {"boris","Tenho gente em casa que depende desse dinheiro. Ninguém precisa sair machucado."},
-  "Na arena, um rapaz comemora a vitória de uma competidora. Bóris dobra o papel e espera sua resposta."
+  "Na arena, um rapaz comemora a vitória de uma competidora. Bóris estende o papel na sua direção e espera sua resposta."
  },{
   C("Levar o contrato ao árbitro","arena_5",{set={arena_honest=true},once="arena_report",faction={guild=5}}),
   C("Recusar a oferta e lutar","arena_4"),
@@ -134,7 +134,7 @@ return function(W)
  S("arena_4","O círculo de combate",{
   "A arena ferve de vozes. Um vendedor passa pelas arquibancadas oferecendo amuletos contra impotência e ferimentos graves, nessa ordem. Bóris caminha até o centro, com uma lâmina de treino e um escudo gasto.",
   {"referee","Ao primeiro pedido de rendição, param. Entenderam?"},
-  "Bóris bate a arma contra o escudo. Os tambores se calam. Você observa Bóris erguer o escudo e firmar os pés na areia.",
+  "Bóris bate a arma contra o escudo. Os tambores se calam. Ele ergue a lâmina e firma os pés na areia.",
   {"elizabeth","Não se preocupe. Se você perder, pelo menos ninguém vai dizer que não se esforçou."},
   "Você olha para a areia, para Bóris e para o árbitro. Agora o grito das arquibancadas parece bem distante."
  },{
@@ -155,7 +155,7 @@ return function(W)
  S("arena_6","A bandeira branca",{
   "Bóris deixa a espada cair na areia e ergue a mão. O árbitro entra entre vocês. Os gritos da arquibancada quase abafam a declaração do vencedor.",
   "Você tenta recuperar o fôlego. Elizabeth vibra na cintura.",
-  {"elizabeth","Acene. Não assim! Parece que está espantando mosquitos."},
+  {"elizabeth","Acene! Antes que pensem que você está prestes a desmaiar."},
   {"hero","Eu estou tentando não cair."},
   "Bóris estende a mão para cumprimentá-lo. O árbitro traz a bolsa do prêmio."
  },{
@@ -183,7 +183,7 @@ return function(W)
  })
  S("ghost_2","O desenho no espelho",{
   "O quarto cheira a madeira fechada. A cama permanece feita. Na mesa, um caderno de capa escura repousa sob uma aliança.",
-  "Você se aproxima do espelho. Uma mancha de vapor cresce no vidro, embora o ar esteja frio. Linhas aparecem dentro dela. Parecem tubos, com uma saída dividida em duas.",
+  "Você se aproxima do espelho. Uma mancha esbranquiçada se espalha pelo vidro, sem que ninguém tenha soprado sobre ele. Linhas aparecem dentro dela. Parecem tubos, com uma saída dividida em duas.",
   "Algo se move perto da janela. Quando você vira a cabeça, vê o contorno de uma mulher."
  },{
   C("Examinar a imagem e falar com ela","ghost_4"),
@@ -202,11 +202,11 @@ return function(W)
   C("Deixar a investigação para depois","tavern")
  })
  S("ghost_4","A memória de Mara",{
-  "O espelho escurece, embora a lamparina continue acesa. A mulher surge atrás de seu reflexo. Tenta tocar o desenho de dois ramais, mas seus dedos atravessam o vidro.",
+  "O espelho escurece, embora a lamparina continue acesa. A imagem da mulher aparece ao lado do seu reflexo. Ela aponta para o desenho dos dois ramais; os dedos desaparecem dentro da superfície do espelho.",
   {"mara","Fecharam a segunda saída."},
   "A voz chega tão baixa que você precisa aproximar o rosto. A imagem se estende na direção do caderno e da aliança.",
   {"mara","Ele está me esperando?"},
-  "Você pergunta quem colocou a placa de metal. A mulher balança a cabeça.",
+  "No desenho, uma placa de metal bloqueia um dos tubos. Você pergunta quem a instalou. A mulher balança a cabeça.",
   {"mara","Não vi. Escrevi ao supervisor. Nunca recebi resposta."},
   "A imagem começa a se desfazer. Ela volta a procurar a aliança.",
   {"mara","Por favor. Diga a ele que tentei voltar."},
@@ -217,7 +217,7 @@ return function(W)
   C("Sair do quarto","tavern")
  })
  S("ghost_5","O endereço no caderno",{
-  "O endereço leva a uma oficina perto do mercado. O artesão larga o martelo quando ouve o nome de Mara.",
+  "Com o caderno e a aliança embrulhados num pano, você segue o endereço anotado entre as páginas até uma oficina perto do mercado. O artesão larga o martelo quando ouve o nome de Mara.",
   {"artisan","Você a encontrou?"},
   "Ele procura em seu rosto alguma resposta que não quer escutar. Você mostra a página do caderno, onde o nome dele aparece ao lado de um desenho de aliança.",
   "O homem senta devagar. Suas mãos continuam sujas de serragem."
@@ -243,7 +243,7 @@ return function(W)
   {"lilith","Não acredito que finalmente vou poder cobrar por este quarto."},
   "Ela dobra a placa e encosta na parede.",
   {"lilith","Mas hoje fica por minha conta, se quiser descansar."},
-  "No caderno copiado, as duas saídas do conduto continuam desenhadas lado a lado."
+  "Ela recolhe a chave do quarto e volta ao balcão."
  },{
   C("Aceitar o descanso","tavern",{rest=true,minutes=480,once="ghost_rest"}),
   C("Levar a pista ao arquivo","archive",{requires={permit=true}}),
@@ -267,7 +267,7 @@ return function(W)
   {"guard","Não vou abrir a trava enquanto esses pratos estiverem fora de equilíbrio."}
  },{C("Pedir a rota alternativa","cargo_3"),C("Voltar à caravana","cargo_1")},"cargo")
  S("cargo_3","O guarda da manutenção",{
-  "O guarda mostra o trecho da ponte onde faltam duas tábuas. Abaixo delas, o rio bate contra as pedras.",
+  "O guarda aponta duas tábuas partidas na passagem principal. Abaixo da ponte, o rio bate contra as pedras.",
   {"guard","Se quiser subir pela trilha, preciso chamar dois homens e repartir as caixas. Oito moedas pagam o trabalho."},
   "Ele volta a olhar para a balança.",
   {"guard","Ou podemos esperar que alguém resolva aquela coisa. Por mim, tanto faz. Só não quero recolher ninguém lá embaixo."}
@@ -277,7 +277,7 @@ return function(W)
   C("Retornar à estrada","road_saved")
  })
  S("cargo_clear","A travessia da caravana",{
-  "A carroça atravessa a serra lentamente. Quando os cavalos alcançam o outro lado, a mercadora se inclina sobre as rédeas e respira fundo.",
+  "Depois de reunir a carga do outro lado da passagem, a mercadora retoma a viagem. Quando os cavalos alcançam o posto, ela afrouxa as rédeas e respira fundo.",
   "Uma mulher de avental espera junto à estrada. Ao ver os símbolos nas caixas, começa a chamar outras pessoas.",
   {"merchant","É o posto de que falei. Finalmente."},
   "Ela procura o envelope dentro da bolsa."
@@ -288,7 +288,7 @@ return function(W)
   C("Voltar à estrada","road_saved")
  })
  S("cargo_5","O posto de socorro",{
-  "A curandeira confere os rótulos das caixas. Ao abrir a última, encontra uma folha presa entre dois frascos. Ela procura um documento no armário e coloca ambos lado a lado.",
+  "No posto, a curandeira confere os rótulos das caixas que os carregadores acabam de descarregar. Na última, encontra uma folha presa entre dois frascos. Ela procura um documento no armário e coloca ambos lado a lado.",
   {"healer","O mesmo número. Aqui diz que eu recebi isso há três semanas."},
   "Ela aponta as prateleiras quase vazias.",
   {"healer","Tive de dividir os últimos frascos entre quatro casas."},
@@ -380,7 +380,7 @@ return function(W)
  })
  S("sewer_7","O retorno à praça",{
   "Na saída dos canais, você vê os moradores retirando móveis que já podem voltar aos porões. Um dos trabalhadores acena para o zelador.",
-  "Elizabeth espera até você alcançar a rua.",
+  "Quando você alcança a rua, Elizabeth rompe o silêncio.",
   {"elizabeth","Não me leve ao castelo cheirando desse jeito."},
   "Você também gostaria de não entrar no castelo cheirando desse jeito."
  },{
