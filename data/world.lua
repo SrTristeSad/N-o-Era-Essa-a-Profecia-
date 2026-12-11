@@ -34,8 +34,8 @@ local W = {
   }},
   town={title="A cidade de Valdória",text="A praça fervilha de mercadores e aventureiros. Lilith, uma súcubo adulta, administra uma pequena taverna. Há trabalho, comida e rumores de monstros nos arredores.",choices={
    {label="Trabalhar na taverna (+12 ouro)",gold=12,minutes=180,energy=-12,to="town"},
-   {label="Comprar pão (3 ouro)",cost=3,item="bread",to="town"},
-   {label="Comprar poção (8 ouro)",cost=8,item="potion",to="town"},
+   {label="Comprar pão",price=3,item="bread",to="town"},
+   {label="Comprar poção",price=8,item="potion",to="town"},
    {label="Dormir na taverna (5 ouro)",cost=5,minutes=480,rest=true,to="town"},
    {label="Conversar com Lilith",relation={lilith=1},minutes=30,to="talk"},
    {label="Investigar a floresta",to="forest",minutes=60},
