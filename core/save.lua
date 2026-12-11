@@ -20,9 +20,17 @@ function S.unpack(raw)
  local ok,v,p=pcall(decode,raw,1,0)
  if ok and p==#raw+1 and type(v)=="table" and v.version==1 then return v end
 end
-function S.write(s) return love.filesystem.write("save.dat",S.pack(s)) end
+-- A história 0.4 possui progressão diferente. O arquivo anterior permanece intacto.
+S.filename="save-v04.dat"
+function S.write(s) return love.filesystem.write(S.filename,S.pack(s)) end
 function S.read()
+ local raw=love.filesystem.read(S.filename)
+ if raw then local state=S.unpack(raw); if state and state.storyRevision==4 then return state end end
+end
+function S.previousName()
  local raw=love.filesystem.read("save.dat")
- if raw then return S.unpack(raw) end
+ if not raw then return nil end
+ local previous=S.unpack(raw)
+ if previous and type(previous.name)=="string" and #previous.name<=96 then return previous.name end
 end
 return S
