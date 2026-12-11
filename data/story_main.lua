@@ -8,17 +8,17 @@ return function(W)
  local truth={letter=true,seal=true,heard_seraphina=true}
  local final={letter=true,seal=true,heard_seraphina=true,source_seen=true,war_resolved=false}
  S("start","Prólogo: O chão frio",{
-  "O primeiro som é um estalo, seguido de um zumbido tão alto que você leva as mãos aos ouvidos. Quando abre os olhos, encontra o chão a poucos centímetros do rosto. A pedra está gelada. Não é o chão do seu quarto.",
-  "Você se senta depressa. Dezenas de velas iluminam uma sala enorme. Homens e mulheres vestidos com túnicas estão parados em volta de um círculo desenhado no mármore. Um deles segura um livro aberto. Outro se afasta, assustado.",
+  "Um estalo o desperta. Você está deitado de lado, com a bochecha encostada no mármore gelado. Um zumbido agudo faz você tapar os ouvidos. A última coisa de que se lembra é de ter adormecido na própria cama.",
+  "Quando o ruído diminui, você se apoia nas mãos e se senta. Dezenas de velas iluminam um salão de teto alto. Homens e mulheres de túnica cercam um círculo desenhado no chão. Um deles segura um livro aberto e dá um passo para trás ao vê-lo acordar.",
   {"hero","Onde eu tô?"},
-  "Ninguém responde de imediato. Você procura o celular por instinto. Só então percebe que está de cueca. Encolhe as pernas, tenta cobrir o corpo e olha para a porta. Dois homens armados estão diante dela.",
-  {"mage","Majestade... alguma coisa está errada."},
-  "Uma mulher com uma coroa desce os degraus do trono. A cavaleira ao lado dela leva a mão ao punho da espada quando você tenta se levantar.",
-  {"eleonora","Morgana. Abaixe a arma. Está assustado."},
-  "Você sente uma ardência no pulso. Um desenho luminoso aparece sob a pele. Esfrega o braço, mas a luz não desaparece. O coração bate ainda mais rápido.",
+  "Ninguém responde. Você procura o celular no chão, sem encontrá-lo. Ao olhar para o próprio corpo, percebe que ainda está usando apenas a cueca com que se deitou. Puxa os joelhos contra o peito e procura uma saída. Dois guardas armados estão diante da porta.",
+  {"mage","Majestade... não era ele que deveria aparecer."},
+  "Uma mulher de coroa desce os degraus do trono. Você começa a se levantar, mas para quando a cavaleira ao lado dela leva a mão ao punho da espada.",
+  {"eleonora","Morgana, deixe a espada na bainha. Não vê que ele está assustado?"},
+  "Uma ardência no pulso chama sua atenção. Linhas azuis aparecem sob a pele e se unem num símbolo que você nunca viu. Você esfrega o braço, mas a marca continua brilhando.",
   {"hero","O que vocês fizeram comigo?"}
  },{
-  C("Perguntar onde estou","debt_1",{set={intro_deal=true},relation={eleonora=1}}),
+  C("Insistir para que me digam onde estou","debt_1",{set={intro_deal=true},relation={eleonora=1}}),
   C("Mandar que se afastem","debt_2",{set={intro_question=true}}),
   C("Tentar sair da sala","debt_3",{set={intro_refuse=true},relation={morgana=1}})
  })
@@ -26,7 +26,7 @@ return function(W)
   "O vento atravessa as janelas altas do corredor. Lá embaixo, Valdória se estende até as muralhas. Torres sustentam cristais maiores que homens, e uma água azulada corre pelos canais suspensos. Sobre os telhados, um animal alado cruza a sombra do castelo. Você ainda para para observá-lo.",
   "Um armeiro está de joelhos diante de Morgana, tentando soltar uma fivela de sua armadura. Ela o dispensa, arranca a correia com os dentes e aponta para o pátio.",
   {"morgana","Pela terceira vez: a armadura é para proteger meu peito, não para anunciar que tenho um."},
-  "O homem recolhe a peça de metal sem erguer os olhos. Da câmara de invocação, chega um estrondo.",
+  "O armeiro recolhe a correia e volta para a oficina sem dizer nada. Da câmara de invocação, chega um estrondo.",
   {"mage","Não entrem! Está tudo sob controle!"},
   "Uma nuvem de fumaça roxa escapa pela porta."
  },{
@@ -43,7 +43,7 @@ return function(W)
   "Descendo a ladeira, você quase é atropelado por uma carroça puxada por um lagarto do tamanho de um cavalo. O cocheiro xinga você. O lagarto também faz um som que parece um xingamento.",
   "Na praça, o aroma de pão quente disputa espaço com o de esterco. Um vendedor oferece talismãs contra traição conjugal; a mulher na banca ao lado garante que vende talismãs para que o marido nunca descubra.",
   {"elizabeth","Finalmente uma economia baseada em honestidade."},
-  "Perto da fonte, duas mulheres discutem o preço da farinha. Uma conta as últimas moedas, devolve metade do saco e sai sem olhar para ninguém. Acima delas, um cristal de iluminação pisca três vezes antes de voltar a brilhar."
+  "Perto da fonte, uma cliente reclama do preço da farinha. Depois de contar as moedas, pede à vendedora que retire metade da farinha do saco. Paga e vai embora. Acima delas, um cristal de iluminação pisca três vezes antes de voltar a brilhar."
  },{
   C("Visitar o Chifre Dourado","tavern"),
   C("Consultar a guilda de aventureiros","guild"),
@@ -66,7 +66,7 @@ return function(W)
   C("Agradecer e voltar ao salão","tavern")
  })
  S("forest","O canal exterior",{
-  "O homem de botas enlameadas enfia uma vassoura na comporta. Alguma coisa puxa o cabo. Ele solta a ferramenta e dá dois passos para trás.",
+  "Um homem de botas enlameadas enfia uma vassoura entre as grades da comporta. Alguma coisa puxa o cabo. Ele solta a ferramenta e dá dois passos para trás.",
   "Um corpo transparente escorre sobre a margem. Dentro dele, uma pedra azul pulsa como um coração. O slime engole a vassoura, depois cresce até alcançar a altura do joelho de um adulto.",
   {"keeper","Já foram três! Três vassouras!"},
   {"elizabeth","Fique atento. A criatura está crescendo."},
