@@ -35,7 +35,7 @@ for id,scene in pairs(W.scenes) do
   assert(not choice.item or W.items[choice.item],id.." item desconhecido")
  end
 end
-assert(count>=30)
+assert(count>=150)
 local sim=G.new("Teste")
 G.simulation.ensure(sim)
 sim.flags.tavern_owner=true
@@ -66,9 +66,72 @@ local hp=t.hp
 assert(G.fight(t,"guard") and hp-t.hp<=3)
 assert(G.intent(t)=="guard")
 local mana=t.mana
-assert(G.fight(t,"magic",function() return 6 end) and t.mana==mana-5)
+assert(G.cast(t,"bolt",.7) and t.mana==mana-5)
 assert(G.intent(t)=="heavy")
 assert(G.fight(t,"flee") and not t.flags.bandit and t.scene=="town")
 local restored=S.unpack(S.pack(sim))
 assert(restored.world.day==sim.world.day and restored.name=="Teste")
 print(count.." cenas verificadas; simulação, enigmas e combate OK")
+
+-- Testes dos seis tabuleiros e dos efeitos de magia.
+local P,M=G.puzzles,G.magic
+local puzzles={
+ cargo={scene="cargo_2",solution={1,2,1,1,2}},
+ relief={scene="relief_2",solution={2,2,2,1,2,1}},
+ conduit={scene="source_2",solution={10,10,12,6,10,9,3,10,10}},
+ mosaic={scene="stars_2",solution={1,2,3,4,5,6,7,8,0}},
+ chronicle={scene="chronicle_2",solution={"Tratado","Retirada","Escassez","Mobilização"}},
+ seals={scene="temple_2",solution={"Chave","Sol","Lua","Coroa"}}
+}
+for id,case in pairs(puzzles) do
+ local state=G.new("Teste"); state.scene=case.scene
+ local board,def=P.get(state,id)
+ assert(W.scenes[def.win] and W.scenes[state.scene].puzzle==id)
+ assert(not P.solved(def,board),id.." começa resolvido")
+ local ok,solved=G.puzzleAction(state,"check")
+ assert(ok and not solved and state.scene==case.scene)
+ board.tiles=case.solution
+ assert(P.solved(def,board),id.." sem solução")
+ assert(G.puzzleAction(state,"check"))
+ assert(state.scene==def.win and state.flags[def.flag])
+ local xp,level=state.xp,state.level
+ state.scene=case.scene
+ assert(G.puzzleAction(state,"check") and xp==state.xp and level==state.level)
+end
+-- Ações reais nas peças, não apenas injeção da solução.
+local p2=G.new("Peças"); p2.scene="stars_2"
+assert(not G.puzzleAction(p2,"tile",1))
+assert(G.puzzleAction(p2,"tile",8))
+assert(G.puzzleAction(p2,"tile",9))
+assert(G.puzzleAction(p2,"check") and p2.scene=="mosaic_open")
+local p3=G.new(); p3.scene="chronicle_2"
+assert(G.puzzleAction(p3,"tile",1)); assert(G.puzzleAction(p3,"tile",3))
+assert(G.puzzleAction(p3,"tile",2)); assert(G.puzzleAction(p3,"tile",4))
+assert(G.puzzleAction(p3,"check") and p3.scene=="chronicle_proof")
+local m=M.new("bolt",6,function() return 5 end)
+for i=1,#m.notes do local n=M.current(m); M.update(m,n.at-m.time); assert(M.tap(m,n.x,n.y)) end
+assert(m.done and m.perfect==4 and M.result(m)==1)
+local miss=M.new("bolt",6); M.update(miss,100)
+assert(miss.done and miss.miss==4 and M.result(miss)==0)
+local mage=G.new(); mage.scene="forest"; assert(G.choose(mage,1))
+local eHp=mage.combat.hp; local oldMana=mage.mana
+assert(G.cast(mage,"bolt",0) and mage.combat.hp==eHp and mage.mana==oldMana-5)
+assert(not G.cast(mage,"flame",1))
+assert(G.cast(mage,"bolt",1))
+assert(not mage.combat or mage.combat.hp<eHp)
+-- Grafo narrativo: todas as cenas devem ser acessíveis pelo grafo,
+-- ignorando condições de jogo para a checagem estrutural.
+local seen={}; local stack={"start"}
+while #stack>0 do
+ local id=table.remove(stack)
+ if not seen[id] then
+  seen[id]=true; local scene=assert(W.scenes[id])
+  if scene.puzzle then stack[#stack+1]=P.defs[scene.puzzle].win end
+  for _,choice in ipairs(scene.choices) do
+   for _,k in ipairs({"to","win","flee"}) do if choice[k] then stack[#stack+1]=choice[k] end end
+   if choice.enemy and not choice.win then stack[#stack+1]="victory" end
+  end
+ end
+end
+for id in pairs(W.scenes) do assert(seen[id],"Cena inacessível: "..id) end
+print("150 cenas; seis tabuleiros, magia, navegação e saves: testes concluídos.")
