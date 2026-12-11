@@ -314,7 +314,8 @@ function love.draw()
  local w,h=love.graphics.getDimensions()
  if naming then drawName(w,h); return end
  if magicState then hits={}; regions={}; magicRect=Activity.magic(magicState,w,h,fonts); return end
- local desktop=w>=840
+ local os=love.system.getOS()
+ local desktop=w>=840 and os~="Android" and os~="iOS"
  local top,bottom=desktop and 70 or 76, h-(desktop and 25 or 58)
  hits={}; regions={}; sheetHandle=nil
  local day=math.floor(s.minutes/1440)+1
