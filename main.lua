@@ -2,6 +2,10 @@ local utf8=require("utf8")
 local G=require("core.game")
 local S=require("core.save")
 local W=require("data.world")
+local Activity=require("ui.activities")
+local magicState,magicRect
+local spellMenu=false
+local focused,visible=true,true
 local s,fonts,notice,selected
 local naming=false
 local nameInput=""
@@ -47,6 +51,7 @@ end
 local function change(fn,story)
  if fn() then
   if story then offsets.story=0; selected=nil end
+  if not s.combat then spellMenu=false end
   save()
  end
 end
@@ -104,7 +109,7 @@ local function story(x,top,w,h)
  paragraph("NÃO ERA ESSA A PROFECIA!",fonts.tiny,C.muted,18)
  paragraph(scene.title,fonts.title,C.ink,22)
  if s.scene=="town" or s.scene=="market" or s.scene=="border" then paragraph(G.simulation.context(s),fonts.small,C.muted,18) end
- if scene.blocks then
+ if not s.combat and scene.blocks then
   for _,block in ipairs(scene.blocks) do
    local speaker=block.speaker and W.speakers[block.speaker]
    if speaker then
@@ -114,7 +119,7 @@ local function story(x,top,w,h)
     paragraph(block.text,fonts.body,C.ink,18)
    end
   end
- else
+ elseif not s.combat then
   paragraph(scene.text or "",fonts.body,C.ink,30)
  end
  rule(x,y,w); y=y+17
@@ -125,15 +130,38 @@ local function story(x,top,w,h)
   local e=W.enemies[s.combat.id]
   paragraph(e.name,fonts.heading)
   y=meter("Vida do inimigo",s.combat.hp,e.hp,x,y,w,{.65,.29,.26})
-  local intents={attack="Prepara um ataque.",heavy="Ergue a arma para um golpe pesado. Defender pode ser decisivo.",guard="Protege-se. Magia atravessa a guarda."}
+  local intents={attack="Prepara um ataque.",heavy="Ergue a arma para um golpe pesado. Defender pode ser decisivo.",guard="Protege-se. Magia atravessa a guarda.",magic="As runas do inimigo começam a brilhar. Prepare uma barreira ou interrompa a conjuração."}
   paragraph("Turno "..(s.combat.turn or 1).." · "..intents[G.intent(s)],fonts.small,C.muted,14)
-  if s.log[1] then paragraph(s.log[1],fonts.small,C.muted) end
-  local moves={{"attack","Ataque normal"},{"heavy","Golpe pesado (-8 energia)"},{"guard","Defender"},{"focus","Analisar e recuperar mana"},{"magic","Magia (-5 mana)"},{"flee","Recuar"}}
+  for i=math.min(2,#s.log),1,-1 do paragraph(s.log[i],fonts.small,C.muted,5) end
+  local moves={{"attack","Ataque normal"},{"heavy","Golpe pesado (-8 energia)"},{"guard","Defender"},{"focus","Analisar e recuperar mana"},{"flee","Recuar"}}
   for _,m in ipairs(moves) do
    local action=m[1]
-   choice(m[2],function() change(function() return G.fight(s,action) end,true) end,G.canFight(s,action))
+   choice(m[2],function() spellMenu=false; change(function() return G.fight(s,action) end,true) end,G.canFight(s,action))
+  end
+  choice(spellMenu and "Ocultar grimório" or "Conjurar magia",function() spellMenu=not spellMenu end)
+  if spellMenu then
+   for _,id in ipairs(G.magic.order) do
+    local key=id; local d=G.magic.spells[key]
+    local ok,reason=G.canCast(s,key)
+    choice(d.name.." ("..d.cost.." mana)"..(reason and " · "..reason or ""),function()
+     magicState=G.magic.new(key,s.int); magicRect=nil; spellMenu=false
+    end,ok)
+    paragraph(d.description,fonts.tiny,C.muted,8)
+   end
   end
  else
+  if scene.puzzle then
+   local p,d=G.puzzles.get(s,scene.puzzle)
+   y=Activity.puzzle(p,d,x,y,w,fonts,function(action,index)
+    local old=s.scene
+    local ok=G.puzzleAction(s,action,index)
+    if ok then
+     if s.scene~=old then offsets.story=0 end
+     save()
+    end
+   end,function(px,py,pw,ph,fn) hit(px,py,pw,ph,fn,"story") end)
+   rule(x,y,w); y=y+15
+  end
   paragraph("O que você faz?",fonts.heading,C.muted,8)
   for i,c in ipairs(scene.choices) do
    local index=i
@@ -243,6 +271,13 @@ local function openPanel(name)
 end
 local function closePanel() mobilePanel=false; sheetTarget=1; selected=nil end
 function love.update(dt)
+ if magicState then
+  if focused and visible then G.magic.update(magicState,dt) end
+  if magicState.done then
+   local a=magicState; magicState=nil; magicRect=nil
+   change(function() return G.cast(s,a.id,G.magic.result(a)) end,true)
+  end
+ end
  sheetY=sheetY+(sheetTarget-sheetY)*math.min(1,dt*15)
  if not mobilePanel and sheetY>.995 then sheetY=1; sheetSection=nil end
 end
@@ -270,6 +305,7 @@ end
 function love.draw()
  local w,h=love.graphics.getDimensions()
  if naming then drawName(w,h); return end
+ if magicState then hits={}; regions={}; magicRect=Activity.magic(magicState,w,h,fonts); return end
  local desktop=w>=840
  local top,bottom=desktop and 70 or 76, h-(desktop and 25 or 58)
  hits={}; regions={}; sheetHandle=nil
@@ -364,14 +400,25 @@ local function motion(p,x,y,dy)
  if p.drag and p.handle and y-p.y>35 then closePanel()
  elseif p.drag and not p.handle then move(p.region,-dy) end
 end
+local function magicTap(x,y)
+ if not magicState then return false end
+ if magicRect and focused and visible then
+  G.magic.tap(magicState,(x-magicRect.x)/magicRect.size,(y-magicRect.y)/magicRect.size)
+ end
+ return true
+end
 local down
-function love.mousepressed(x,y,b,touch) if b==1 and not touch then down=begin(x,y) end end
+function love.mousepressed(x,y,b,touch)
+ if b==1 and not touch then
+  if magicTap(x,y) then down=nil else down=begin(x,y) end
+ end
+end
 function love.mousemoved(x,y,dx,dy,touch) if not touch then motion(down,x,y,dy) end end
 function love.mousereleased(x,y,b,touch)
  if b==1 and not touch then if down and not down.drag then click(x,y) end; down=nil end
 end
 local fingers={}
-function love.touchpressed(id,x,y) fingers[id]=begin(x,y) end
+function love.touchpressed(id,x,y) if magicTap(x,y) then fingers[id]=nil else fingers[id]=begin(x,y) end end
 function love.touchmoved(id,x,y,dx,dy) motion(fingers[id],x,y,dy) end
 function love.touchreleased(id,x,y)
  local f=fingers[id]; if f and not f.drag then click(x,y) end; fingers[id]=nil
@@ -395,8 +442,11 @@ function love.keypressed(k)
   end
   return
  end
+ if magicState then return end
  if k=="f5" then save()
  elseif k=="f9" then local v=S.read(); if v then s=v; selected=nil; offsets={story=0,info=0}; notice="Progresso carregado"; if not s.name or s.name=="" then requestName() end end
  elseif k=="escape" then closePanel() end
 end
-function love.resize() offsets={story=0,info=0} end
+function love.resize() offsets={story=0,info=0}; magicRect=nil end
+function love.focus(f) focused=f end
+function love.visible(v) visible=v end
