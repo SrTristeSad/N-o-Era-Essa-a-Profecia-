@@ -5,8 +5,7 @@ return function(W)
  function H.C(label,to,options)
   local c=options or {}; c.label=label; c.to=to; return c
  end
- function H.S(id,title,paragraphs,choices,puzzle)
-  assert(not W.scenes[id],"Cena duplicada: "..id)
+ local function blocksFor(paragraphs)
   local blocks={}
   if type(paragraphs)=="string" then paragraphs={paragraphs} end
   for _,p in ipairs(paragraphs) do
@@ -16,7 +15,15 @@ return function(W)
     blocks[#blocks+1]={speaker=p[1],text=p[2]}
    end
   end
-  W.scenes[id]={title=title,blocks=blocks,choices=choices,puzzle=puzzle}
+  return blocks
+ end
+ function H.S(id,title,paragraphs,choices,puzzle)
+  assert(not W.scenes[id],"Cena duplicada: "..id)
+  W.scenes[id]={title=title,blocks=blocksFor(paragraphs),choices=choices,puzzle=puzzle}
+ end
+ function H.R(id,requires,paragraphs)
+  local s=assert(W.scenes[id]); s.alternatives=s.alternatives or {}
+  s.alternatives[#s.alternatives+1]={requires=requires,blocks=blocksFor(paragraphs)}
  end
  function H.A(id,c) table.insert(assert(W.scenes[id]).choices,c) end
  function H.V(id,requires,text)
