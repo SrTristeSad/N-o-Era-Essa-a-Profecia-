@@ -8,7 +8,7 @@ G.puzzles=P
 G.magic=M
 local function clamp(x,a,b) return math.max(a,math.min(b,x)) end
 function G.new(name)
- return {version=1,name=name or "",scene="start",minutes=480,hp=100,maxhp=100,mana=20,food=85,energy=90,gold=0,level=1,xp=0,str=5,int=6,cha=7,luck=2,bag={bread=1,clothes=1},gear={},relations={},flags={},log={},combat=false}
+ return {version=1,storyRevision=4,name=name or "",scene="start",minutes=480,hp=100,maxhp=100,mana=20,food=85,energy=90,gold=0,level=1,xp=0,str=5,int=6,cha=7,luck=2,bag={bread=1,clothes=1},gear={},relations={},flags={},log={},combat=false}
 end
 function G.note(s,msg)
  table.insert(s.log,1,msg)
@@ -38,6 +38,32 @@ function G.meets(s,requires)
  end
  return true
 end
+function G.blocks(s,scene)
+ local blocks=scene.blocks
+ for _,alternative in ipairs(scene.alternatives or {}) do
+  if G.meets(s,alternative.requires) then blocks=alternative.blocks end
+ end
+ return blocks
+end
+function G.visible(s,c)
+ if c.once and s.flags[c.once] then return false end
+ if c.hideLocked and not G.meets(s,c.requires) then return false end
+ return true
+end
+function G.objective(s)
+ local f=s.flags
+ if f.life_returned then return "A aventura terminou. Você retornou ao seu mundo." end
+ if f.war_resolved then return "A crise foi resolvida. Escolha sua próxima etapa de vida em Eldória ou visite o portal." end
+ if not f.briefed then return "Entenda a invocação, conheça Elizabeth e descubra como retornar." end
+ if not f.road_tip then return "Investigue os primeiros sinais da crise. Fale com Eleonora, Lilith ou a guilda." end
+ if not f.letter then return "Encontre a mercadora na estrada da fronteira e descubra por que a carga foi bloqueada." end
+ if not f.crossed then return "Atravesse a serra com a carta da curandeira." end
+ if not f.heard_seraphina then return "Entregue a carta e converse com Seraphina sobre o que acontece na fronteira." end
+ if not f.seal then return "Visite as ruínas e encontre o selo do acordo original." end
+ if not f.source_seen then return "Verifique a estação sob a serra com o selo e a carta." end
+ if not f.conduit_solved then return "Consiga acesso à sala de manutenção e repare o conduto. Reúna provas e aliados se desejar." end
+ return "Decida o destino da fonte: negociação, reforma da coroa ou apoio a Seraphina."
+end
 function G.reason(s,c)
  if s.hp<=0 or s.combat then return "Indisponível agora" end
  if c.once and s.flags[c.once] then return "Já realizado" end
@@ -60,6 +86,13 @@ end
 function G.choose(s,index)
  local c=W.scenes[s.scene].choices[index]
  if not c or not G.available(s,c) then return false end
+ if c.restart then
+  local nextState=G.new(s.name)
+  for k in pairs(s) do s[k]=nil end
+  for k,v in pairs(nextState) do s[k]=v end
+  return true
+ end
+ local awardXP=c.xp and (not c.xpOnce or not s.flags[c.xpOnce])
  s.gold=s.gold+(c.gold or 0)-G.cost(s,c)
  if c.consume then s.bag[c.consume]=s.bag[c.consume]-1 end
  if c.item then G.add(s,c.item); G.note(s,"Recebeu: "..W.items[c.item].name) end
@@ -68,7 +101,7 @@ function G.choose(s,index)
  for k,v in pairs(c.stat or {}) do s[k]=s[k]+v end
  local w=Sim.ensure(s)
  for k,v in pairs(c.faction or {}) do w.factions[k]=clamp((w.factions[k] or 0)+v,-100,100) end
- if c.xp and (not c.xpOnce or not s.flags[c.xpOnce]) then
+ if awardXP then
   G.gainXP(s,c.xp); if c.xpOnce then s.flags[c.xpOnce]=true end
  end
  if c.collect then local amount=w.tavernProfit or 0; s.gold=s.gold+amount; w.tavernProfit=0; G.note(s,"Lucros retirados: "..amount.." ouro.") end
@@ -131,6 +164,11 @@ function G.retaliate(s,guard)
   if guard then damage=math.max(1,math.floor(damage*(type(guard)=="number" and guard or .3))) end
   s.hp=clamp(s.hp-damage,0,s.maxhp)
   G.note(s,e.name..": "..damage.." de dano recebido.")
+  if s.hp==0 and e.nonlethal then
+   s.hp=1; s.scene=c.flee or "castle"; s.combat=false
+   G.note(s,"O treino foi interrompido antes de uma lesão grave.")
+   return
+  end
  end
  c.turn=(c.turn or 1)+1
 end
