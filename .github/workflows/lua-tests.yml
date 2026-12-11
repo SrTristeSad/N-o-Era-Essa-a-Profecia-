@@ -20,3 +20,8 @@ jobs:
           cp main.lua game_main.lua
           cp tests/love_smoke.lua main.lua
           SDL_AUDIODRIVER=dummy timeout 45s xvfb-run -a love .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Previa-arte-2D
+          path: preview-2d.png
+          if-no-files-found: error
