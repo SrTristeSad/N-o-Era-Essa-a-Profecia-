@@ -57,7 +57,7 @@ for id,scene in pairs(W.scenes) do
   assert(not choice.to or choice.to~="epilogue" or id=="after_5" or choice.set and choice.set.war_resolved or choice.requires and choice.requires.war_resolved==true,id.." acesso prematuro ao epílogo")
  end
 end
-assert(count==150,"Total de cenas: "..count)
+assert(count==160,"Total de cenas: "..count)
 local seen,stack={},{"start"}
 while #stack>0 do
  local id=table.remove(stack)
@@ -158,7 +158,7 @@ assert(peace.scene=="start" and peace.name=="Teste" and not peace.flags.war_reso
 
 -- Fim militar: a conquista não substitui o reparo e o novo acordo.
 local demon=clone(ready)
-go(demon,"border"); go(demon,"demoncourt"); go(demon,"war")
+go(demon,"border"); go(demon,"demoncourt"); go(demon,"demoncourt","Mostrar a carta"); go(demon,"war")
 act(demon,"Ajudar Seraphina a tomar")
 assert(demon.combat and demon.combat.id=="inquisitor")
 for i=1,4 do
@@ -173,7 +173,7 @@ assert(G.blocks(demon,W.scenes.demoncourt)~=W.scenes.demoncourt.blocks)
 
 -- Fim da reforma humana: precisa de prova adicional e testemunho.
 local crown=clone(ready)
-go(crown,"castle"); go(crown,"town"); go(crown,"rumors"); go(crown,"witness")
+go(crown,"castle"); go(crown,"crown"); go(crown,"town","Aceitar a investigação oficial"); go(crown,"rumors"); go(crown,"witness")
 go(crown,"town","Pedir uma cópia"); go(crown,"archive")
 go(crown,"chronicle_1"); go(crown,"chronicle_2")
 for _,i in ipairs({1,3,2,4}) do assert(G.puzzleAction(crown,"tile",i)) end
@@ -184,6 +184,52 @@ go(crown,"royal_trial"); go(crown,"royal_reform","Apresentar a testemunha")
 go(crown,"epilogue","Concluir a reforma")
 assert(crown.flags.ending=="crown" and crown.flags.trial_proved)
 print("Três desfechos distintos alcançados por escolhas reais; retorno ao mundo original testado.")
+
+-- Encontros pessoais: escolhas voluntárias, relação persistente, amizade e retorno.
+local lil=intro(1)
+go(lil,"town"); go(lil,"tavern"); go(lil,"tavern_talk","Jantar")
+go(lil,"lilith_evening","Convidá-la")
+local friend=clone(lil)
+go(friend,"tavern","manter a amizade")
+assert(friend.flags.lilith_friend and not friend.flags.romance_lilith and not canGo(friend,"lilith_evening"))
+go(lil,"tavern","ir devagar")
+assert(lil.flags.lilith_slow and not lil.flags.romance_lilith)
+go(lil,"lilith_evening")
+assert(G.blocks(lil,W.scenes.lilith_evening)~=W.scenes.lilith_evening.blocks)
+local rel=lil.relations.lilith or 0
+go(lil,"lilith_kiss","Beijá-la")
+assert(lil.flags.romance_lilith and lil.relations.lilith==rel+5)
+go(lil,"tavern"); assert(not canGo(lil,"lilith_evening"))
+assert(clone(lil).flags.romance_lilith)
+
+local mo=intro(1)
+go(mo,"armory"); go(mo,"arena_1"); go(mo,"arena_2"); go(mo,"arena_4")
+act(mo,"Aceitar o duelo")
+while mo.combat do assert(G.fight(mo,"attack",function() return 6 end)) end
+assert(mo.scene=="arena_6")
+go(mo,"arena_7","Receber o prêmio"); go(mo,"guild"); go(mo,"town"); go(mo,"castle"); go(mo,"armory")
+go(mo,"morgana_evening")
+go(mo,"morgana_kiss"); assert(mo.flags.romance_morgana)
+go(mo,"armory"); assert(not canGo(mo,"morgana_evening"))
+
+local az=clone(ready)
+go(az,"border"); go(az,"dragon"); go(az,"stars_5","Convidá-la")
+go(az,"azura_evening","Convidá-la")
+go(az,"azura_kiss","Aceitar o convite")
+go(az,"dragon"); assert(az.flags.romance_azura and not canGo(az,"azura_evening"))
+
+local el=clone(crown)
+go(el,"town"); go(el,"castle"); go(el,"crown")
+go(el,"eleonora_evening"); go(el,"eleonora_kiss")
+assert(el.flags.romance_eleonora and el.flags.ending=="crown")
+
+local se=clone(demon)
+assert(se.scene=="demoncourt" and se.flags.letter_shown)
+go(se,"seraphina_evening"); go(se,"seraphina_kiss")
+assert(se.flags.romance_seraphina and se.flags.ending=="demons")
+go(se,"demoncourt"); assert(not canGo(se,"seraphina_evening"))
+print("Cinco encontros pessoais alcançados; amizade, retorno e persistência verificados.")
+
 
 -- Economia, progressão, combate, ritmo e persistência.
 local sim=G.new("Simulação"); local world=G.simulation.ensure(sim)
