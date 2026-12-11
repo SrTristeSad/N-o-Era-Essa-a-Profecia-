@@ -31,15 +31,20 @@ end
 function G.cost(s,c)
  return c.price and Sim.price(s,c.price) or c.cost or 0
 end
+function G.meets(s,requires)
+ for k,v in pairs(requires or {}) do
+  local actual=s.flags[k]; if actual==nil then actual=false end
+  if actual~=v then return false end
+ end
+ return true
+end
 function G.reason(s,c)
  if s.hp<=0 or s.combat then return "Indisponível agora" end
  if c.once and s.flags[c.once] then return "Já realizado" end
  if s.gold<G.cost(s,c) then return "Ouro insuficiente" end
  if c.consume and (s.bag[c.consume] or 0)<1 then return "Falta "..W.items[c.consume].name end
- for k,v in pairs(c.requires or {}) do
-  local actual=s.flags[k]; if actual==nil then actual=false end
-  if actual~=v then return "Investigue mais pistas" end
- end
+ if c.requires and c.requires.war_resolved==false and s.flags.war_resolved then return "A guerra terminou" end
+ if not G.meets(s,c.requires) then return "Investigue mais pistas" end
  if c.minInt and s.int<c.minInt then return "Inteligência insuficiente" end
  if c.period and Sim.period(s)~=c.period then return "Disponível: "..c.period end
  if c.collect and (Sim.ensure(s).tavernProfit or 0)==0 then return "Sem lucros acumulados" end
