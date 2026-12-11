@@ -49,6 +49,7 @@ return function(W)
  scene("archive","A biblioteca proibida","O arquivista entrega três documentos. Um registro de impostos, um mapa riscado e uma oração antiga. Alguém arrancou páginas do livro de história oficial.",{
   {label="Estudar o registro de impostos",to="ledger_room",minutes=45},
   {label="Ler a oração antiga",to="clue_room",minutes=30},
+  {label="Traduzir as notas em runas",minInt=8,set={clue=true},xp=15,xpOnce="runes_reward",once="runes",to="clue_room",minutes=20},
   {label="Examinar o mapa",to="map_room",minutes=20},
   {label="Viajar às ruínas",to="ruins",minutes=90},
   {label="Voltar à cidade",to="town"}
@@ -81,18 +82,18 @@ return function(W)
   {label="Enfrentar a sentinela",enemy="sentinel",win="vault",flee="archive",once="sentinel"},
   {label="Voltar à biblioteca",to="archive"}
  })
- scene("puzzle1","O primeiro disco","Qual elemento deve ocupar o primeiro lugar? A raiz precisa beber antes de crescer.",{
+ scene("puzzle1","O primeiro disco","Qual elemento deve ocupar o primeiro lugar? As três marcas estão gastas. A oração do arquivo talvez ajude.",{
   {label="Água",to="puzzle2"},
   {label="Fogo",to="puzzle_fail"},
   {label="Vento",to="puzzle_fail"},
   {label="Sair",to="ruins"}
  })
- scene("puzzle2","O segundo disco","O segundo símbolo representa aquilo que ilumina.",{
+ scene("puzzle2","O segundo disco","O primeiro disco encaixou. O segundo possui os mesmos três símbolos, sem qualquer indicação da ordem.",{
   {label="Vento",to="puzzle_fail"},
   {label="Fogo",to="puzzle3"},
   {label="Água",to="puzzle_fail"}
  })
- scene("puzzle3","O terceiro disco","O último elemento carrega a palavra para longe.",{
+ scene("puzzle3","O terceiro disco","O mecanismo vibra. Falta o último símbolo. Uma resposta errada reinicia toda a sequência.",{
   {label="Fogo",to="puzzle_fail"},
   {label="Água",to="puzzle_fail"},
   {label="Vento",to="vault",set={puzzle_solved=true},xpOnce="puzzle_reward",xp=50}
@@ -131,7 +132,7 @@ return function(W)
   {label="Voltar à fronteira",to="border"}
  })
  scene("council","O conselho dos sete reinos","A rainha humana, a emissária demoníaca e representantes da guilda se reúnem. A Igreja nega os documentos. Você precisa escolher como apresentar a verdade.",{
-  {label="Apresentar as contas e o selo",requires={ledger=true,seal=true},set={public_proof=true},to="peace"},
+  {label="Apresentar as contas e o selo",requires={ledger=true,seal=true},to="deduction"},
   {label="Pedir que Azura garanta o acordo",requires={dragon_ally=true},to="peace"},
   {label="Desafiar o inquisidor",enemy="inquisitor",win="peace",flee="town"},
   {label="Abandonar o conselho",to="town"}
@@ -169,7 +170,8 @@ return function(W)
   {label="Não envolvê-lo",to="town"}
  })
  scene("tavern","O Chifre Dourado","Lilith passa um pano sobre o balcão. Há uma mesa torta, duas velas e um aviso proibindo aventureiros de testar magias dentro do estabelecimento. A dona da taverna explica que o maior perigo de Valdória não são os monstros: é a taxa de licença comercial.",{
-  {label="Servir mesas por uma noite (+18 ouro)",gold=18,minutes=240,energy=-20,to="tavern"},
+  {label="Servir mesas por uma noite (+18 ouro)",period="Noite",gold=18,minutes=240,energy=-20,to="tavern"},
+  {label="Esperar até o próximo horário (1 hora)",minutes=60,to="tavern"},
   {label="Jantar com Lilith (6 ouro)",cost=6,relation={lilith=3},minutes=60,food=25,to="tavern_talk"},
   {label="Investir na taverna (50 ouro)",cost=50,once="tavern_share",set={tavern_owner=true},to="tavern_end"},
   {label="Consultar os lucros",requires={tavern_owner=true},to="tavern_profit"},
@@ -212,12 +214,22 @@ return function(W)
  })
  scene("strategy_report","O relatório dos batedores","A noite cai. A próxima decisão determinará se a aldeia terá condições de resistir. Não é possível proteger todas as rotas com os mesmos soldados. Uma patrulha pode atrasar o inimigo enquanto os civis atravessam a passagem.",{
   {label="Organizar retirada pela passagem",requires={evac=true,passage=true},set={protected=true},faction={demons=15},once="safe_retreat",to="border"},
-  {label="Defender a ponte com a guarda",requires={bridge=true},enemy="bandit",win="strategy_win",flee="border"},
+  {label="Defender a ponte com a guarda",requires={bridge=true},enemy="bandit",win="strategy_win",flee="border",once="bridge_battle"},
   {label="Evacuar com cobertura de Azura",requires={air_support=true},set={protected=true},faction={demons=15},once="air_evac",to="border"},
   {label="Voltar para reorganizar o plano",to="strategy"}
  })
  scene("strategy_win","A ponte continua de pé","A guarda repele os mercenários. Os refugiados atravessam a ponte sob escolta. O comandante agradece, mas explica que a vitória só compra tempo; a guerra não terminará sem uma decisão política.",{
   {label="Receber o reconhecimento",set={protected=true},faction={demons=10},once="bridge_reward",to="border"}
+ })
+ scene("deduction","A contradição dos documentos","O inquisidor garante que a fonte de magia foi entregue voluntariamente. O selo registra a retirada da fonte; as contas registram o pagamento de expedições; a carta relata a escassez atual. Qual conclusão pode ser sustentada por essas provas, sem inventar fatos?",{
+  {label="A retirada precedeu a crise e a Igreja lucrou com as expedições",requires={ledger=true,seal=true,letter=true},set={public_proof=true},xp=35,xpOnce="deduction_reward",to="peace"},
+  {label="Todos os sacerdotes participaram pessoalmente do roubo",to="deduction_fail"},
+  {label="Os demônios nunca cometeram nenhum crime",to="deduction_fail"},
+  {label="Voltar ao conselho",to="council"}
+ })
+ scene("deduction_fail","Uma acusação sem prova","O inquisidor exige a documentação que sustentaria sua afirmação. Os representantes do conselho não aceitam uma conclusão que vai além das evidências.",{
+  {label="Reexaminar os documentos",to="deduction",minutes=20},
+  {label="Voltar ao conselho",to="council"}
  })
  -- A segunda passagem pelo enigma deve continuar possível sem repetir a recompensa.
  add("strategy_win",{label="Voltar à aldeia",to="border"})
