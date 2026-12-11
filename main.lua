@@ -138,7 +138,7 @@ local function info(x,top,w,h)
   local key=slot; local id=s.gear[slot]
   local label=(slot=="weapon" and "Arma" or "Corpo")..": "..(id and W.items[id].name or "Vazio")
   if id then
-   row(label,function() selected=selected=="gear:"..key and nil or "gear:"..key end)
+   row(label,function() if selected=="gear:"..key then selected=nil else selected="gear:"..key end end)
    if selected=="gear:"..key then
     line(detail(W.items[id]),fonts.tiny,C.muted)
     y=y+link("Desequipar",x+8,y,w-8,function() change(function() return G.unequip(s,key) end); selected=nil end,not s.combat,"info")
@@ -151,7 +151,7 @@ local function info(x,top,w,h)
   local key=id; local i=W.items[id]; local n=s.bag[id] or 0
   if n>0 then
    count=count+n
-   row(i.name.."  ×"..n,function() selected=selected=="bag:"..key and nil or "bag:"..key end)
+   row(i.name.."  ×"..n,function() if selected=="bag:"..key then selected=nil else selected="bag:"..key end end)
    if selected=="bag:"..key then
     line(detail(i),fonts.tiny,C.muted)
     y=y+link(i.slot and "Equipar" or "Usar",x+8,y,w-8,function() change(function() return G.use(s,key) end); selected=nil end,s.hp>0 and not (s.combat and i.slot),"info")
