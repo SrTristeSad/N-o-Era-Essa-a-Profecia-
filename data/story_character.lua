@@ -42,10 +42,10 @@ return function(W)
  V("tavern",{romance_lilith=true},"Quando passa pelo balcão, Lilith faz um carinho breve em sua mão e murmura que há uma mesa reservada para você. Elizabeth exige que a reserva inclua um lugar para a espada.")
 
  S("morgana_evening","Sem armadura",{
-  "Ao fim do treinamento, Morgana está sentada nos degraus do pátio. A armadura repousa ao lado dela. Sem o metal, parece até estranha: uma mulher adulta de braços cansados, cabelo preso de qualquer jeito e uma caneca na mão.",
+  "Você encontra Morgana nos degraus do pátio, depois que os recrutas encerram o treinamento. A armadura repousa ao lado dela. Sem a armadura, ela parece menos imponente, com o cabelo preso de qualquer jeito e uma caneca na mão.",
   {"morgana","Você aprendeu a não entrar de cabeça num golpe. Estou impressionada."},
-  "Ela oferece a outra caneca. Por alguns instantes, vocês observam os recrutas recolherem as armas.",
-  {"morgana","Lembra quando apareceu de cueca no salão? Passei uma semana impedindo os guardas de fazerem apostas sobre o tamanho da sua... coragem."},
+  "Ela pega uma segunda caneca que estava ao lado do degrau e a oferece a você. Por alguns instantes, vocês observam os recrutas recolherem as armas.",
+  {"morgana","Lembra quando apareceu de cueca no salão? Desde aquele dia, tenho de ouvir os guardas fazerem apostas sobre o tamanho da sua... coragem."},
   "Ela ergue uma sobrancelha.",
   {"morgana","Não se anime. A maioria apostava que você correria."},
   "Morgana ri pela primeira vez sem tentar esconder. Quando o pátio fica vazio, ela encosta a caneca na sua.",
@@ -56,13 +56,13 @@ return function(W)
   C("Brindar ao treino e despedir-me","armory",{set={morgana_slow=true},minutes=15})
  })
  S("morgana_kiss","A comandante perde a postura",{
-  "Morgana para com a caneca a meio caminho dos lábios. Você quase acredita que acabou de cometer o erro mais perigoso do dia.",
+  "Quando você faz o convite, Morgana para com a caneca a meio caminho dos lábios. Você quase acredita que acabou de cometer o erro mais perigoso do dia.",
   {"morgana","Gostaria, é?"},
   "Ela olha para a entrada do pátio. Depois coloca a caneca no degrau, aproxima-se por vontade própria e toca seu rosto.",
   {"morgana","Então não fique falando."},
   "Ela o beija. Quando se afasta, os passos de um recruta ecoam no corredor. Morgana recupera a expressão severa tão depressa que você quase começa a rir.",
   {"morgana","Uma palavra sobre isso na guilda e amanhã você treina com o escudo grande."},
-  "O sorriso dela, porém, não combina com a ameaça."
+  "Ela tenta manter a expressão severa, mas acaba sorrindo."
  },{
   C("Prometer discrição e ficar com ela","armory",{minutes=30}),
   C("Voltar ao castelo","castle")
@@ -155,7 +155,7 @@ return function(W)
   {"seraphina","Amanhã os bardos vão jurar que precisei de três maldições para conseguir isso."},
   "Ela toca a sua testa com a própria.",
   {"seraphina","Por uma noite, deixe que inventem o que quiserem."},
-  "Ao longe, as torres continuam iluminadas. A rainha permanece junto à janela, segurando sua mão."
+  "Ao longe, as torres continuam iluminadas. A rainha permanece junto à balaustrada, segurando sua mão."
  },{
   C("Continuar conversando com ela","demoncourt",{minutes=45}),
   C("Despedir-me e voltar à aldeia","border")
@@ -171,7 +171,7 @@ return function(W)
  })
  R("morgana_evening",{morgana_slow=true},{
   "Morgana encontra você nos degraus do pátio. Desta vez, já trouxe duas canecas.",
-  {"morgana","Pensei que fosse fugir do treino. Ou de mim. Não sei qual das duas hipóteses me ofenderia mais."},
+  {"morgana","Achei que hoje você fosse descansar. Ainda bem que trouxe outra caneca."},
   "Ela toca de leve a sua caneca com a dela.",
   {"morgana","Fique. Não estou com pressa."}
  })
