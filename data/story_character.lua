@@ -2,7 +2,7 @@
 -- Nenhum deles é necessário para concluir a profecia.
 return function(W)
  local H=require("data.story_builder")(W)
- local S,C,A,V=H.S,H.C,H.A,H.V
+ local S,C,A,V,R=H.S,H.C,H.A,H.V,H.R
 
  S("lilith_evening","Depois da última caneca",{
   "Lilith tranca a porta da taverna e apaga duas das lamparinas. Uma vela continua acesa junto à mesa do canto. Há uma garrafa de vinho e dois copos limpos.",
@@ -24,7 +24,7 @@ return function(W)
   "Lilith inclina a cabeça e encontra seus lábios. O beijo é breve no início; quando se afasta, ela não consegue esconder o sorriso.",
   {"lilith","Nada mal."},
   "Ela passa o polegar no canto da boca, pensativa.",
-  {"lilith","Para alguém que chegou a este mundo de cueca, até que aprendeu depressa."},
+  {"lilith","Ouvi dizer que você chegou aqui de cueca. Até que aprendeu depressa."},
   "Do suporte de espadas, vem uma voz indignada.",
   {"elizabeth","O que está acontecendo aí? Não consigo ver!"},
   "Lilith pega uma toalha e a coloca sobre o suporte.",
@@ -38,7 +38,7 @@ return function(W)
  for _,c in ipairs(W.scenes.tavern_talk.choices) do
   if c.once=="lilith_date" then c.to="lilith_evening" end
  end
- A("tavern",C("Convidar Lilith para conversar depois do expediente","lilith_evening",{requires={lilith_date=true,romance_lilith=false,lilith_friend=false},once="lilith_second_evening"}))
+ A("tavern",C("Convidar Lilith para conversar depois do expediente","lilith_evening",{requires={lilith_date=true,romance_lilith=false,lilith_friend=false}}))
  V("tavern",{romance_lilith=true},"Quando passa pelo balcão, Lilith faz um carinho breve em sua mão e murmura que há uma mesa reservada para você. Elizabeth exige que a reserva inclua um lugar para a espada.")
 
  S("morgana_evening","Sem armadura",{
@@ -53,7 +53,7 @@ return function(W)
  },{
   C("Dizer que gostaria de beijá-la","morgana_kiss",{requires={romance_morgana=false},once="morgana_invite",set={romance_morgana=true},relation={morgana=5},minutes=20}),
   C("Dizer que fico feliz por ter uma amiga como ela","armory",{set={morgana_friend=true},minutes=20}),
-  C("Brindar ao treino e despedir-me","armory",{minutes=15})
+  C("Brindar ao treino e despedir-me","armory",{set={morgana_slow=true},minutes=15})
  })
  S("morgana_kiss","A comandante perde a postura",{
   "Morgana para com a caneca a meio caminho dos lábios. Você quase acredita que acabou de cometer o erro mais perigoso do dia.",
@@ -67,7 +67,7 @@ return function(W)
   C("Prometer discrição e ficar com ela","armory",{minutes=30}),
   C("Voltar ao castelo","castle")
  })
- A("armory",C("Convidar Morgana para descansar depois do treino","morgana_evening",{requires={morgana_met=true,arena_duel=true,romance_morgana=false,morgana_friend=false},once="morgana_evening"}))
+ A("armory",C("Convidar Morgana para descansar depois do treino","morgana_evening",{requires={morgana_met=true,arena_duel=true,romance_morgana=false,morgana_friend=false}}))
  V("armory",{romance_morgana=true},"Morgana deixa sua mão pousar sobre a sua por um instante quando entrega o equipamento. Depois ordena que você endireite as costas. O armeiro parece muito interessado em não perceber nada.")
 
  S("azura_evening","O perigo das camas de dragão",{
@@ -98,7 +98,7 @@ return function(W)
  for _,c in ipairs(W.scenes.stars_5.choices) do
   if c.once=="star_date" then c.to="azura_evening" end
  end
- A("dragon",C("Convidar Azura para outra noite no terraço","azura_evening",{requires={star_date=true,romance_azura=false,azura_friend=false},once="azura_second_evening"}))
+ A("dragon",C("Convidar Azura para outra noite no terraço","azura_evening",{requires={star_date=true,romance_azura=false,azura_friend=false}}))
  V("dragon",{romance_azura=true},"Azura inclina a cabeça ao vê-lo, tomando cuidado com os chifres. Um dos antigos pretendentes coloca duas taças sobre a mesa e finge que não está sorrindo.")
 
  S("eleonora_evening","Uma rainha sem plateia",{
@@ -115,7 +115,7 @@ return function(W)
  },{
   C("Dizer que gostaria de beijá-la","eleonora_kiss",{once="romance_eleonora",set={romance_eleonora=true},relation={eleonora=5},minutes=20}),
   C("Dizer que a respeito, mas prefiro uma amizade","crown",{set={eleonora_friend=true},minutes=20}),
-  C("Pedir para conversar com mais calma em outra ocasião","crown",{minutes=15})
+  C("Pedir para conversar com mais calma em outra ocasião","crown",{set={eleonora_slow=true},minutes=15})
  })
  S("eleonora_kiss","Fora do protocolo",{
   "Eleonora deixa a taça de lado. Olha para você durante um instante, aproxima-se e o beija. O silêncio da sala torna o momento mais estranho e mais íntimo do que qualquer cerimônia.",
@@ -130,7 +130,7 @@ return function(W)
   C("Ficar com ela até a próxima audiência","castle",{minutes=30}),
   C("Despedir-me antes que a guarda entre","castle")
  })
- A("crown",C("Convidar Eleonora para uma conversa particular","eleonora_evening",{requires={war_resolved=true,crown_job=true,romance_eleonora=false,eleonora_friend=false},once="eleonora_evening"}))
+ A("crown",C("Convidar Eleonora para uma conversa particular","eleonora_evening",{requires={war_resolved=true,crown_job=true,romance_eleonora=false,eleonora_friend=false}}))
  V("crown",{romance_eleonora=true},"Eleonora ergue os olhos quando você entra. A rainha mantém a postura até os conselheiros saírem; então sorri de um jeito que nenhuma audiência exige.")
 
  S("seraphina_evening","A rainha que não precisava de um herói",{
@@ -141,11 +141,11 @@ return function(W)
   "Ela ri e observa as luzes recém-acendidas nas torres.",
   {"seraphina","Falando sério... gostei de ter alguém ao meu lado que me contradiz. Gostaria de conhecê-lo quando ninguém estiver ameaçando invadir coisa alguma."},
   "Ela estende a mão, deixando-a aberta entre vocês.",
-  {"seraphina","Posso?"}
+  {"seraphina","Posso beijá-lo?"}
  },{
   C("Segurar a mão dela e aceitar um beijo","seraphina_kiss",{once="romance_seraphina",set={romance_seraphina=true},relation={seraphina=5},minutes=20}),
   C("Segurar a mão dela como amiga","demoncourt",{set={seraphina_friend=true},minutes=20}),
-  C("Dizer que prefiro ir devagar","demoncourt",{minutes=15})
+  C("Dizer que prefiro ir devagar","demoncourt",{set={seraphina_slow=true},minutes=15})
  })
  S("seraphina_kiss","Trégua particular",{
   "Seraphina entrelaça os dedos aos seus. Inclina a cabeça e o beija, sem a pressa de quem precisa voltar a uma batalha.",
@@ -160,6 +160,37 @@ return function(W)
   C("Continuar conversando com ela","demoncourt",{minutes=45}),
   C("Despedir-me e voltar à aldeia","border")
  })
- A("demoncourt",C("Convidar Seraphina para uma conversa longe da corte","seraphina_evening",{requires={war_resolved=true,heard_seraphina=true,letter_shown=true,romance_seraphina=false,seraphina_friend=false},once="seraphina_evening"}))
+ A("demoncourt",C("Convidar Seraphina para uma conversa longe da corte","seraphina_evening",{requires={war_resolved=true,heard_seraphina=true,letter_shown=true,romance_seraphina=false,seraphina_friend=false}}))
  V("demoncourt",{romance_seraphina=true},"Seraphina pede que tragam duas taças. Ao dispensar os oficiais, diz que a próxima conversa não constará dos registros da corte.")
+ -- Conversas de retorno respeitam a decisão de ir devagar.
+ R("lilith_evening",{lilith_slow=true},{
+  "Lilith coloca uma taça diante de você e se senta do outro lado da mesa.",
+  {"lilith","Eu guardei a última garrafa. E não, não vou cobrar juros pelo beijo que ficou para outra ocasião."},
+  "Ela ri, depois segura a sua mão por um instante.",
+  {"lilith","Gosto dessas noites. Se quiser se aproximar, estou aqui."}
+ })
+ R("morgana_evening",{morgana_slow=true},{
+  "Morgana encontra você nos degraus do pátio. Desta vez, já trouxe duas canecas.",
+  {"morgana","Pensei que fosse fugir do treino. Ou de mim. Não sei qual das duas hipóteses me ofenderia mais."},
+  "Ela toca de leve a sua caneca com a dela.",
+  {"morgana","Fique. Não estou com pressa."}
+ })
+ R("azura_evening",{azura_slow=true},{
+  "Azura abre as cortinas do terraço e se acomoda entre as almofadas.",
+  {"azura","Voltou. E eu que pensei que teria de esperar mais um século."},
+  "Ela aproxima uma almofada, deixando espaço suficiente para você se sentar.",
+  {"azura","Desta vez, não vou fazer perguntas difíceis. Quer ficar comigo um pouco?"}
+ })
+ R("eleonora_evening",{eleonora_slow=true},{
+  "A rainha deixa de lado as últimas cartas quando você chega.",
+  {"eleonora","Reservei meia hora. Se alguém disser que o reino precisa de mim, mande entrar pela outra porta."},
+  "Ela sorri.",
+  {"eleonora","Quero saber se ainda gostaria daquela conversa. Sem pressa, como combinamos."}
+ })
+ R("seraphina_evening",{seraphina_slow=true},{
+  "Seraphina observa a lua sobre a serra. Quando ouve seus passos, deixa a segunda taça junto à primeira.",
+  {"seraphina","Achei que tivesse esquecido nossa conversa. Fico feliz que não."},
+  "Ela estende a mão sem diminuir a distância.",
+  {"seraphina","Ainda quero beijá-lo. E ainda prefiro que a decisão seja sua."}
+ })
 end
