@@ -27,7 +27,7 @@ function love.load()
    assert(area.size>0)
    love.graphics.present()
   end
-  love.filesystem.remove("save.dat")
+  love.filesystem.remove(S.filename)
  end,debug.traceback)
  if not ok then io.stderr:write(err.."\n"); love.event.quit(1)
  else print("LÖVE: 3 resoluções, leitura, seis enigmas, combate e arena de magia renderizados."); love.event.quit(0) end
