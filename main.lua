@@ -109,8 +109,9 @@ local function story(x,top,w,h)
  paragraph("NÃO ERA ESSA A PROFECIA!",fonts.tiny,C.muted,18)
  paragraph(scene.title,fonts.title,C.ink,22)
  if s.scene=="town" or s.scene=="market" or s.scene=="border" then paragraph(G.simulation.context(s),fonts.small,C.muted,18) end
- if not s.combat and scene.blocks then
-  for _,block in ipairs(scene.blocks) do
+ local narrative=G.blocks(s,scene)
+ if not s.combat and narrative then
+  for _,block in ipairs(narrative) do
    local speaker=block.speaker and W.speakers[block.speaker]
    if speaker then
     local hero=block.speaker=="hero"
@@ -170,7 +171,7 @@ local function story(x,top,w,h)
   paragraph("O que você faz?",fonts.heading,C.muted,8)
   for i,c in ipairs(scene.choices) do
    local index=i
-   if not (c.once and s.flags[c.once]) then
+   if G.visible(s,c) then
     local label=c.label
     if c.price then label=label.." ("..G.cost(s,c).." ouro)" end
     local reason=G.reason(s,c)
@@ -249,12 +250,15 @@ local function info(x,top,w,h,section)
  end
  if not section or section=="Diário" then
  heading("Diário")
+ heading("Objetivo atual")
+ line(G.objective(s),fonts.small)
+ heading("Situação de Eldória")
  local world=G.simulation.ensure(s)
  line("Tensão da guerra: "..world.threat.."% · Prosperidade: "..world.prosperity.."%",fonts.small,C.muted)
  line("Coroa: "..world.factions.crown.." · Demônios: "..world.factions.demons.." · Guilda: "..world.factions.guild,fonts.small,C.muted)
  for _,msg in ipairs(world.news) do line(msg,fonts.tiny,C.muted) end
  heading("Pistas")
- local clues={{"letter","Carta da fronteira"},{"ledger","Contas do templo"},{"clue","Ordem: água, fogo e vento"},{"passage","Passagem secreta"},{"seal","Selo dos sete reinos"}}
+ local clues={{"canal_clue","Registro do canal exterior"},{"engineer_note","Desenho técnico da engenheira"},{"letter","Carta da fronteira"},{"distribution_proof","Comprovantes de distribuição"},{"ledger","Contas de transporte"},{"clue","Ordem: água, fogo e vento"},{"passage","Rota de manutenção da serra"},{"seal","Selo do primeiro acordo"},{"chronicle_evidence","Cronologia certificada"},{"temple_payments","Pagamentos do templo"},{"mine_order","Ordem de extração"},{"source_plan","Plano de distribuição conjunta"},{"protected","Rota de retirada dos civis"}}
  local found=false
  for _,v in ipairs(clues) do if s.flags[v[1]] then line(v[2],fonts.small); found=true end end
  if not found then line("Nenhuma pista registrada.",fonts.tiny,C.muted) end
@@ -267,7 +271,7 @@ end
 function love.load()
  fonts={title=love.graphics.newFont(30),heading=love.graphics.newFont(19),body=love.graphics.newFont(20),choice=love.graphics.newFont(17),small=love.graphics.newFont(15),tiny=love.graphics.newFont(13)}
  fonts.body:setLineHeight(1.48)
- s=S.read() or G.new(); notice=""; love.graphics.setBackgroundColor(C.paper)
+ s=S.read() or G.new(S.previousName()); notice=""; love.graphics.setBackgroundColor(C.paper)
  if not s.name or s.name=="" then requestName() end
 end
 local function openPanel(name)
