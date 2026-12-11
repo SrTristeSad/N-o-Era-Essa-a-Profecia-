@@ -1,148 +1,241 @@
 local G=require("core.game")
 local S=require("core.save")
 local W=require("data.world")
-local s,tab,scroll,limit,buttons,fonts,notice
+local s,fonts,notice,selected
+local mobilePanel=false
+local offsets={story=0,info=0}
+local limits={story=0,info=0}
+local regions,hits={},{}
+local C={paper={.98,.96,.92},ink={.19,.16,.13},muted={.45,.40,.34},rule={.86,.82,.75},accent={.48,.25,.12},panel={.94,.91,.85},hover={.91,.87,.79}}
+local function color(c) love.graphics.setColor(c[1],c[2],c[3],1) end
+local function fill(x,y,w,h,c,r)
+ color(c); love.graphics.rectangle("fill",x,y,w,h,r or 0,r or 0)
+end
+local function rule(x,y,w) fill(x,y,w,1,C.rule) end
+local function txt(t,x,y,w,f,c)
+ f=f or fonts.body
+ love.graphics.setFont(f); color(c or C.ink)
+ love.graphics.printf(t,x,y,w)
+ local _,lines=f:getWrap(t,w)
+ return math.max(1,#lines)*f:getHeight()*f:getLineHeight()
+end
 local function save()
  local ok,err=S.write(s)
- notice=ok and "Progresso salvo" or tostring(err)
+ notice=ok and "Salvo automaticamente" or ("Erro ao salvar: "..tostring(err))
 end
-local function change(fn)
- if fn() then scroll=0; save() end
+local function change(fn,story)
+ if fn() then
+  if story then offsets.story=0; selected=nil end
+  save()
+ end
 end
-local function color(r,g,b) love.graphics.setColor(r,g,b,1) end
-local function rect(x,y,w,h,r,g,b)
- color(r,g,b); love.graphics.rectangle("fill",x,y,w,h,5,5)
+local function hit(x,y,w,h,fn,region)
+ hits[#hits+1]={x=x,y=y,w=w,h=h,fn=fn,region=region}
 end
-local function text(t,x,y,w,font)
- love.graphics.setFont(font or fonts.body); color(.19,.15,.12)
- love.graphics.printf(t,x,y,w)
- local _,lines=love.graphics.getFont():getWrap(t,w)
- return #lines*love.graphics.getFont():getHeight()*love.graphics.getFont():getLineHeight()
+local function inside(x,y,r)
+ return x>=r.x and x<r.x+r.w and y>=r.y and y<r.y+r.h
 end
-local function button(label,x,y,w,h,fn,enabled,header)
- if enabled==nil then enabled=true end
- rect(x,y,w,h,enabled and .91 or .85,enabled and .85 or .83,enabled and .73 or .80)
- love.graphics.setFont(fonts.small); color(.19,.15,.12)
- love.graphics.printf(label,x+8,y+7,w-16,"center")
- if enabled then buttons[#buttons+1]={x=x,y=y,w=w,h=h,fn=fn,header=header} end
+local function link(label,x,y,w,fn,enabled,region,font)
+ font=font or fonts.small
+ local _,lines=font:getWrap(label,w-14)
+ local h=math.max(32,#lines*font:getHeight()*font:getLineHeight()+10)
+ local mx,my=love.mouse.getPosition()
+ local r={x=x,y=y,w=w,h=h}
+ if enabled and inside(mx,my,r) and (not region or inside(mx,my,regions[region])) then
+  fill(x-4,y,w+8,h,C.hover,4)
+ end
+ txt(label,x+2,y+5,w-8,font,enabled and C.accent or C.muted)
+ if enabled then hit(x,y,w,h,fn,region) end
+ return h
 end
-local function action(label,x,y,w,fn,enabled)
- local _,lines=fonts.small:getWrap(label,w-16)
- local h=math.max(44,#lines*fonts.small:getHeight()+16)
- button(label,x,y,w,h,fn,enabled,false)
- return y+h+9
+local function beginRegion(name,x,y,w,h)
+ regions[name]={x=x,y=y,w=w,h=h}
+ love.graphics.setScissor(x,y,w,h)
+ return y-offsets[name]
+end
+local function endRegion(name,y)
+ local r=regions[name]
+ limits[name]=math.max(0,y+offsets[name]-r.y-r.h+16)
+ offsets[name]=math.min(offsets[name],limits[name])
+ love.graphics.setScissor()
+end
+local function meter(label,value,max,x,y,w,tint)
+ txt(label.."  "..math.floor(value).."/"..max,x,y,w,fonts.small)
+ fill(x,y+22,w,5,C.rule,2)
+ fill(x,y+22,w*math.max(0,math.min(1,value/max)),5,tint,2)
+ return y+36
+end
+local function sortedKeys(t)
+ local a={}; for k in pairs(t) do a[#a+1]=k end
+ table.sort(a); return a
+end
+local function story(x,top,w,h)
+ local y=beginRegion("story",x,top,w,h)+22
+ local pad=math.min(30,math.floor(w*.055))
+ x=x+pad; w=w-pad*2
+ local scene=W.scenes[s.scene]
+ local function paragraph(t,f,c,space)
+  y=y+txt(t,x,y,w,f,c)+(space or 14)
+ end
+ local function choice(label,fn,ok)
+  y=y+link("›  "..label,x,y,w,fn,ok~=false,"story",fonts.choice)+3
+ end
+ paragraph("NÃO ERA ESSA A PROFECIA!",fonts.tiny,C.muted,18)
+ paragraph(scene.title,fonts.title,C.ink,22)
+ paragraph(scene.text,fonts.body,C.ink,30)
+ rule(x,y,w); y=y+17
+ if s.hp<=0 then
+  paragraph("Sua aventura terminou.",fonts.choice)
+  choice("Começar uma nova aventura",function() s=G.new(); selected=nil; offsets={story=0,info=0}; save() end)
+ elseif s.combat then
+  local e=W.enemies[s.combat.id]
+  paragraph(e.name,fonts.heading)
+  y=meter("Vida do inimigo",s.combat.hp,e.hp,x,y,w,{.65,.29,.26})
+  choice("Atacar",function() change(function() return G.fight(s,"attack") end,true) end)
+  choice("Fugir",function() change(function() return G.fight(s,"flee") end,true) end)
+  if s.log[1] then paragraph(s.log[1],fonts.small,C.muted) end
+ else
+  paragraph("O que você faz?",fonts.heading,C.muted,8)
+  for i,c in ipairs(scene.choices) do
+   local index=i
+   if not (c.once and s.flags[c.once]) then
+    choice(c.label,function() change(function() return G.choose(s,index) end,true) end,G.available(s,c))
+   end
+  end
+ end
+ endRegion("story",y)
+end
+local function detail(i)
+ if i.attack then return "Ataque +"..i.attack end
+ if i.defense then return "Defesa +"..i.defense end
+ if i.food then return "Saciedade +"..i.food end
+ if i.heal then return "Vida +"..i.heal end
+ return ""
+end
+local function info(x,top,w,h)
+ fill(x,top,w,h,C.panel)
+ local y=beginRegion("info",x,top,w,h)+16
+ x=x+18; w=w-36
+ local function line(t,f,c,gap) y=y+txt(t,x,y,w,f,c)+(gap or 6) end
+ local function heading(t)
+  y=y+10; rule(x,y,w); y=y+12
+  line(t,fonts.heading,C.ink,9)
+ end
+ local function row(label,fn)
+  y=y+link(label,x,y,w,fn,true,"info",fonts.small)
+ end
+ local a,d=G.stats(s)
+ line("Alex  ·  Nível "..s.level,fonts.heading,C.ink,12)
+ y=meter("Vida",s.hp,s.maxhp,x,y,w,{.66,.32,.29})
+ y=meter("Mana",s.mana,20,x,y,w,{.33,.46,.65})
+ y=meter("Saciedade",s.food,100,x,y,w,{.65,.49,.25})
+ y=meter("Energia",s.energy,100,x,y,w,{.38,.53,.34})
+ y=meter("Experiência",s.xp,s.level*50,x,y,w,{.57,.46,.65})
+ line("Ouro: "..s.gold,fonts.small)
+ line("Força "..s.str.."   Inteligência "..s.int.."\nCarisma "..s.cha.."   Sorte "..s.luck.."\nAtaque "..a.."   Defesa "..d,fonts.small)
+ heading("Equipamentos")
+ for _,slot in ipairs({"weapon","body"}) do
+  local key=slot; local id=s.gear[slot]
+  local label=(slot=="weapon" and "Arma" or "Corpo")..": "..(id and W.items[id].name or "Vazio")
+  if id then
+   row(label,function() selected=selected=="gear:"..key and nil or "gear:"..key end)
+   if selected=="gear:"..key then
+    line(detail(W.items[id]),fonts.tiny,C.muted)
+    y=y+link("Desequipar",x+8,y,w-8,function() change(function() return G.unequip(s,key) end); selected=nil end,not s.combat,"info")
+   end
+  else line(label,fonts.small,C.muted) end
+ end
+ heading("Mochila")
+ local count=0
+ for _,id in ipairs(sortedKeys(W.items)) do
+  local key=id; local i=W.items[id]; local n=s.bag[id] or 0
+  if n>0 then
+   count=count+n
+   row(i.name.."  ×"..n,function() selected=selected=="bag:"..key and nil or "bag:"..key end)
+   if selected=="bag:"..key then
+    line(detail(i),fonts.tiny,C.muted)
+    y=y+link(i.slot and "Equipar" or "Usar",x+8,y,w-8,function() change(function() return G.use(s,key) end); selected=nil end,s.hp>0 and not (s.combat and i.slot),"info")
+   end
+  end
+ end
+ if count==0 then line("Vazia",fonts.small,C.muted) end
+ heading("Relacionamentos")
+ for _,id in ipairs(sortedKeys(W.people)) do line(W.people[id]..": "..(s.relations[id] or 0),fonts.small,C.muted) end
+ heading("Diário")
+ if #s.log==0 then line("Sem registros.",fonts.small,C.muted) end
+ for _,msg in ipairs(s.log) do line(msg,fonts.tiny,C.muted) end
+ endRegion("info",y)
 end
 function love.load()
- fonts={title=love.graphics.newFont(25),body=love.graphics.newFont(19),small=love.graphics.newFont(15)}
- fonts.body:setLineHeight(1.35)
- s=S.read() or G.new(); tab="Livro"; scroll=0; limit=0; notice=""
- love.graphics.setBackgroundColor(.96,.93,.87)
+ fonts={title=love.graphics.newFont(30),heading=love.graphics.newFont(19),body=love.graphics.newFont(20),choice=love.graphics.newFont(17),small=love.graphics.newFont(15),tiny=love.graphics.newFont(13)}
+ fonts.body:setLineHeight(1.48)
+ s=S.read() or G.new(); notice=""; love.graphics.setBackgroundColor(C.paper)
 end
 function love.draw()
  local w,h=love.graphics.getDimensions()
- local width=math.min(w-32,760); local x=(w-width)/2
- buttons={}
+ local desktop=w>=840
+ local top,bottom=70,h-25
+ hits={}; regions={}
  local day=math.floor(s.minutes/1440)+1
  local clock=string.format("%02d:%02d",math.floor(s.minutes/60)%24,s.minutes%60)
- text("Dia "..day.."  •  "..clock.."  |  Vida "..math.floor(s.hp).."/"..s.maxhp.."  |  Ouro "..s.gold,x,12,width,fonts.small)
- local tabs={"Livro","Status","Mochila","Equip.","Diário"}
- for i,name in ipairs(tabs) do
-  local n=name
-  button((tab==n and "• " or "")..n,x+(i-1)*width/5,38,width/5-3,36,function() tab=n; scroll=0 end,true,true)
+ fill(0,0,w,top,C.paper)
+ txt("Dia "..day.."  ·  "..clock,16,10,w-32,fonts.small,C.muted)
+ txt("Vida "..math.floor(s.hp).."/"..s.maxhp.."   ·   Ouro "..s.gold,16,33,w-32,fonts.small)
+ if not desktop then
+  local label=mobilePanel and "Fechar ×" or "Personagem ›"
+  link(label,w-130,6,118,function() mobilePanel=not mobilePanel end,true,nil)
  end
- local top,bottom=86,h-34
- love.graphics.setScissor(0,top,w,bottom-top)
- local y=top+12-scroll
- local function line(t,f) y=y+text(t,x,y,width,f)+12 end
- local function act(t,fn,enabled) y=action(t,x,y,width,fn,enabled) end
- if tab=="Livro" then
-  local scene=W.scenes[s.scene]
-  line(scene.title,fonts.title); line(scene.text)
-  if s.hp<=0 then
-   line("Sua aventura terminou.")
-   act("Começar uma nova aventura",function() s=G.new(); scroll=0; save() end)
-  elseif s.combat then
-   line(W.enemies[s.combat.id].name.." — Vida: "..s.combat.hp)
-   act("Atacar",function() change(function() return G.fight(s,"attack") end) end)
-   act("Fugir",function() change(function() return G.fight(s,"flee") end) end)
-   line("Você pode usar consumíveis na mochila.",fonts.small)
-  else
-   for i,c in ipairs(scene.choices) do
-    local index=i
-    act(c.label,function() change(function() return G.choose(s,index) end) end,G.available(s,c))
-   end
-  end
- elseif tab=="Status" then
-  line("Alex • Nível "..s.level,fonts.title)
-  local a,d=G.stats(s)
-  line("Vida: "..math.floor(s.hp).."/"..s.maxhp.."\nMana: "..s.mana.."/20\nSaciedade: "..math.floor(s.food).."%\nEnergia: "..math.floor(s.energy).."%\nExperiência: "..s.xp.."/"..s.level*50.."\nForça: "..s.str.."\nInteligência: "..s.int.."\nCarisma: "..s.cha.."\nSorte: "..s.luck.."\nAtaque: "..a.."\nDefesa: "..d)
-  line("Relacionamentos",fonts.title)
-  for id,name in pairs(W.people) do line(name..": "..(s.relations[id] or 0),fonts.small) end
- elseif tab=="Mochila" then
-  line("Mochila",fonts.title)
-  local count=0
-  for id,item in pairs(W.items) do
-   local key=id; local n=s.bag[id] or 0
-   if n>0 then
-    count=count+n
-    local desc=item.slot and "Equipar" or "Usar"
-    local detail=item.attack and " | Ataque +"..item.attack or item.defense and " | Defesa +"..item.defense or item.food and " | Saciedade +"..item.food or item.heal and " | Vida +"..item.heal or ""
-    line(item.name.." ×"..n..detail)
-    act(desc,function() change(function() return G.use(s,key) end) end,s.hp>0 and not (s.combat and item.slot))
-   end
-  end
-  if count==0 then line("Sua mochila está vazia.") end
- elseif tab=="Equip." then
-  line("Equipamentos",fonts.title)
-  for _,slot in ipairs({"weapon","body"}) do
-   local key=slot
-   line((slot=="weapon" and "Arma" or "Corpo")..": "..(s.gear[slot] and W.items[s.gear[slot]].name or "Vazio"))
-   if s.gear[slot] then act("Desequipar",function() change(function() return G.unequip(s,key) end) end,not s.combat) end
-  end
+ rule(0,top-1,w)
+ if desktop then
+  local side=math.max(260,math.min(310,math.floor(w*.29)))
+  local sw=math.min(w-side-32,800)
+  story((w-side-sw)/2,top,sw,bottom-top)
+  info(w-side,top,side,bottom-top)
+  fill(w-side,top,1,bottom-top,C.rule)
+ elseif mobilePanel then
+  info(0,top,w,bottom-top)
  else
-  line("Diário",fonts.title)
-  if #s.log==0 then line("Nenhum acontecimento registrado.") end
-  for _,msg in ipairs(s.log) do line(msg,fonts.small) end
-  act("Salvar progresso",save)
-  act("Carregar progresso",function() local v=S.read(); if v then s=v; scroll=0; notice="Progresso carregado" end end)
+  story(0,top,w,bottom-top)
  end
- limit=math.max(0,y+scroll-bottom+10)
- love.graphics.setScissor()
- rect(0,bottom,w,34,.92,.88,.80)
- text(notice,x,bottom+8,width,fonts.small)
+ fill(0,bottom,w,25,C.paper); rule(0,bottom,w)
+ txt(notice,12,bottom+5,w-24,fonts.tiny,C.muted)
+end
+local function regionAt(x,y)
+ for name,r in pairs(regions) do if inside(x,y,r) then return name end end
 end
 local function click(x,y)
- local _,h=love.graphics.getDimensions()
- for _,b in ipairs(buttons) do
-  if (b.header or (y>=86 and y<h-34)) and x>=b.x and x<=b.x+b.w and y>=b.y and y<=b.y+b.h then b.fn(); return end
+ for i=#hits,1,-1 do
+  local b=hits[i]
+  if inside(x,y,b) and (not b.region or regions[b.region] and inside(x,y,regions[b.region])) then b.fn(); return end
  end
 end
-local down,drag
-function love.mousepressed(x,y,b,touch)
- if b==1 and not touch then down={x=x,y=y}; drag=false end
+local function move(name,dy)
+ if name then offsets[name]=math.max(0,math.min(limits[name],offsets[name]+dy)) end
 end
-function love.mousemoved(x,y,dx,dy,touch)
- if down and not touch and down.y>=86 then
-  if math.abs(y-down.y)>8 then drag=true end
-  if drag then scroll=math.max(0,math.min(limit,scroll-dy)) end
- end
+local function begin(x,y) return {x=x,y=y,region=regionAt(x,y),drag=false} end
+local function motion(p,x,y,dy)
+ if not p then return end
+ if math.abs(x-p.x)>8 or math.abs(y-p.y)>8 then p.drag=true end
+ if p.drag then move(p.region,-dy) end
 end
+local down
+function love.mousepressed(x,y,b,touch) if b==1 and not touch then down=begin(x,y) end end
+function love.mousemoved(x,y,dx,dy,touch) if not touch then motion(down,x,y,dy) end end
 function love.mousereleased(x,y,b,touch)
- if b==1 and not touch then if down and not drag then click(x,y) end; down=nil end
+ if b==1 and not touch then if down and not down.drag then click(x,y) end; down=nil end
 end
 local fingers={}
-function love.touchpressed(id,x,y) fingers[id]={y=y,drag=false} end
-function love.touchmoved(id,x,y,dx,dy)
- local f=fingers[id]; if f and f.y>=86 then
-  if math.abs(y-f.y)>8 then f.drag=true end
-  if f.drag then scroll=math.max(0,math.min(limit,scroll-dy)) end
- end
-end
+function love.touchpressed(id,x,y) fingers[id]=begin(x,y) end
+function love.touchmoved(id,x,y,dx,dy) motion(fingers[id],x,y,dy) end
 function love.touchreleased(id,x,y)
  local f=fingers[id]; if f and not f.drag then click(x,y) end; fingers[id]=nil
 end
-function love.wheelmoved(x,y) scroll=math.max(0,math.min(limit,scroll-y*55)) end
-function love.keypressed(k)
- if k=="f5" then save() elseif k=="f9" then local v=S.read(); if v then s=v; scroll=0 end end
+function love.wheelmoved(x,y)
+ local mx,my=love.mouse.getPosition(); move(regionAt(mx,my),-y*55)
 end
-function love.resize() scroll=0 end
+function love.keypressed(k)
+ if k=="f5" then save()
+ elseif k=="f9" then local v=S.read(); if v then s=v; selected=nil; offsets={story=0,info=0}; notice="Progresso carregado" end
+ elseif k=="escape" then mobilePanel=false; selected=nil end
+end
+function love.resize() offsets={story=0,info=0} end
