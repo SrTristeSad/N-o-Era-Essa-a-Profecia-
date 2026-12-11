@@ -34,6 +34,8 @@ function G.reason(s,c)
  if c.consume and (s.bag[c.consume] or 0)<1 then return "Falta "..W.items[c.consume].name end
  for k,v in pairs(c.requires or {}) do if s.flags[k]~=v then return "Investigue mais pistas" end end
  if c.minInt and s.int<c.minInt then return "Inteligência insuficiente" end
+ if c.period and Sim.period(s)~=c.period then return "Disponível: "..c.period end
+ if c.collect and (Sim.ensure(s).tavernProfit or 0)==0 then return "Sem lucros acumulados" end
 end
 function G.available(s,c) return G.reason(s,c)==nil end
 function G.gainXP(s,n)
@@ -54,10 +56,14 @@ function G.choose(s,index)
  for k,v in pairs(c.stat or {}) do s[k]=s[k]+v end
  local w=Sim.ensure(s)
  for k,v in pairs(c.faction or {}) do w.factions[k]=clamp((w.factions[k] or 0)+v,-100,100) end
- if c.xp then G.gainXP(s,c.xp) end
+ if c.xp and (not c.xpOnce or not s.flags[c.xpOnce]) then
+  G.gainXP(s,c.xp); if c.xpOnce then s.flags[c.xpOnce]=true end
+ end
+ if c.collect then local amount=w.tavernProfit or 0; s.gold=s.gold+amount; w.tavernProfit=0; G.note(s,"Lucros retirados: "..amount.." ouro.") end
  for id,v in pairs(c.relation or {}) do s.relations[id]=clamp((s.relations[id] or 0)+v,-100,100) end
  G.time(s,c.minutes or 5)
  s.energy=clamp(s.energy+(c.energy or 0),0,100)
+ s.food=clamp(s.food+(c.food or 0),0,100)
  if c.rest then s.energy=100; s.hp=clamp(s.hp+30,0,s.maxhp); s.mana=20 end
  if c.to then s.scene=c.to end
  if c.enemy and s.hp>0 then s.combat={id=c.enemy,hp=W.enemies[c.enemy].hp,turn=1,focus=0,win=c.win or "victory",flee=c.flee or "town",once=c.once} end
