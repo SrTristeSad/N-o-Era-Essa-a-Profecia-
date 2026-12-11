@@ -7,7 +7,7 @@ return {
  },
  people={eleonora="Eleonora",morgana="Morgana",lilith="Lilith"},
  speakers={
-  alex={name="Alex",color={.19,.36,.64}},
+  hero={color={.19,.36,.64}},
   eleonora={name="Eleonora",color={.57,.23,.39}},
   morgana={name="Morgana",color={.32,.29,.53}},
   mage={name="Mago",color={.48,.34,.16}},
@@ -17,7 +17,7 @@ return {
  scenes={
   start={title="A invocação deu merda",blocks={
    {text="Você acorda em um círculo mágico, vestindo apenas uma cueca. A rainha Eleonora anuncia que você deve salvar o mundo. Morgana joga algumas roupas aos seus pés."},
-   {speaker="alex",text="Quanto vocês pagam?"},
+   {speaker="hero",text="Quanto vocês pagam?"},
    {text="O mago fecha o livro da profecia, preocupado."}
   },choices={
    {label="Negociar uma recompensa",to="castle",gold=20,relation={eleonora=1}},
@@ -43,7 +43,7 @@ return {
   }},
   talk={title="Uma proposta comercial",blocks={
    {speaker="lilith",text="Quero abrir a melhor taverna do reino. Você parece um investimento de alto risco."},
-   {speaker="alex",text="Isso foi um elogio?"},
+   {speaker="hero",text="Isso foi um elogio?"},
    {speaker="lilith",text="Ainda estou fazendo as contas."}
   },choices={{label="Voltar à praça",to="town"}}},
   forest={title="A floresta",text="Um slime bloqueia a estrada. Ele parece mais interessado na sua mochila do que na profecia.",choices={{label="Enfrentar o slime",enemy="slime"},{label="Voltar à cidade",to="town"}}},
