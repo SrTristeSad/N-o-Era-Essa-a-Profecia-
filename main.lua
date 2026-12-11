@@ -115,7 +115,9 @@ local function story(x,top,w,h)
   local aw=math.min(w,480)
   local ah=Illustration.height(aw)
   if y+ah>top and y<top+h then
-   Illustration.draw(s,x+(w-aw)/2,y,aw,ah,artTime)
+   local ax=x+(w-aw)/2
+   Illustration.draw(s,ax,y,aw,ah,artTime)
+   hit(ax,y,aw,ah,function() artPaused=not artPaused; notice=artPaused and "Ilustrações pausadas" or "Ilustrações animadas" end,"story")
   end
   y=y+ah+20
  end
