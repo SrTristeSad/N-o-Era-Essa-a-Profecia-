@@ -95,7 +95,7 @@ return function(W)
  scene("puzzle3","O terceiro disco","O último elemento carrega a palavra para longe.",{
   {label="Fogo",to="puzzle_fail"},
   {label="Água",to="puzzle_fail"},
-  {label="Vento",to="vault",set={puzzle_solved=true},xp=50,once="puzzle_reward"}
+  {label="Vento",to="vault",set={puzzle_solved=true},xpOnce="puzzle_reward",xp=50}
  })
  scene("puzzle_fail","A resposta errada","Os discos retornam à posição inicial. Elizabeth comenta que até uma espada seria capaz de resolver aquilo.",{
   {label="Tentar novamente",to="puzzle1",minutes=20,energy=-5},
@@ -152,4 +152,75 @@ return function(W)
   {label="Visitar Azura",to="dragon"},
   {label="Voltar à fronteira",to="border"}
  })
+ -- Caminhos de investigação, vida cotidiana e estratégia.
+ add("town",{label="Visitar a taverna de Lilith",to="tavern"})
+ add("town",{label="Ler os avisos da praça",to="rumors"})
+ add("crown",{label="Apresentar as provas à rainha",requires={seal=true,ledger=true},to="royal_trial"})
+ add("border",{label="Ajudar a organizar a defesa",to="strategy"})
+ add("demoncourt",{label="Conversar em particular com Seraphina",to="seraphina_talk"})
+ add("epilogue",{label="Investir na taverna (50 ouro)",cost=50,once="tavern_share",set={tavern_owner=true},to="tavern_end"})
+ scene("rumors","As notícias correm mais que os cavalos","Um mensageiro chega à praça. Antes que consiga abrir a boca, três comerciantes já estão vendendo versões diferentes da notícia. Um deles garante que a rainha demoníaca possui sete cabeças. Outro afirma que ela coleciona maridos. Elizabeth acha a segunda versão mais interessante.",{
+  {label="Perguntar sobre as aldeias",to="road"},
+  {label="Investigar o mensageiro",to="witness"},
+  {label="Voltar",to="town"}
+ })
+ scene("witness","Uma testemunha inconveniente","O mensageiro admite que recebeu ordens para alterar relatórios da fronteira. Ele não sabe quem escreveu a ordem, mas reconhece o selo do templo. Se falar publicamente, perderá o emprego. Você pode ajudá-lo sem exigir que se torne um mártir.",{
+  {label="Prometer proteção",set={witness=true},faction={guild=5},once="witness",to="town"},
+  {label="Não envolvê-lo",to="town"}
+ })
+ scene("tavern","O Chifre Dourado","Lilith passa um pano sobre o balcão. Há uma mesa torta, duas velas e um aviso proibindo aventureiros de testar magias dentro do estabelecimento. A dona da taverna explica que o maior perigo de Valdória não são os monstros: é a taxa de licença comercial.",{
+  {label="Servir mesas por uma noite (+18 ouro)",gold=18,minutes=240,energy=-20,to="tavern"},
+  {label="Jantar com Lilith (6 ouro)",cost=6,relation={lilith=3},minutes=60,food=25,to="tavern_talk"},
+  {label="Investir na taverna (50 ouro)",cost=50,once="tavern_share",set={tavern_owner=true},to="tavern_end"},
+  {label="Consultar os lucros",requires={tavern_owner=true},to="tavern_profit"},
+  {label="Voltar à praça",to="town"}
+ })
+ scene("tavern_talk","Uma noite sem profecias","Pela primeira vez desde a invocação, ninguém exige que você salve o mundo. Lilith conta que sonhava abrir um restaurante antes de a guerra destruir sua cidade. Você descobre que ela coleciona receitas e tem uma fraqueza por pessoas que pagam as próprias contas.",{
+  {label="Propor outro encontro",relation={lilith=2},once="lilith_date",to="tavern"},
+  {label="Oferecer ajuda com o negócio",to="tavern"},
+  {label="Despedir-se",to="town"}
+ })
+ scene("tavern_end","O sócio do Chifre Dourado","Lilith entrega um contrato. A última cláusula proíbe que você use o título de herói para deixar de lavar pratos. Você agora possui uma participação na taverna. Mesmo que abandone a profecia, pode trabalhar e receber sua parte dos lucros.",{
+  {label="Voltar ao balcão",to="tavern"},
+  {label="Continuar a aventura",to="town"}
+ })
+ scene("tavern_profit","O livro-caixa","Lilith mostra as contas. A taverna gera renda diariamente; durante a guerra, os custos sobem. O dinheiro não aparece por magia, mesmo que o contador seja um mago.",{
+  {label="Retirar os lucros acumulados",collect=true,to="tavern"},
+  {label="Voltar",to="tavern"}
+ })
+ scene("royal_trial","O julgamento da coroa","Eleonora examina o selo enquanto os nobres protestam. A rainha não aceita entregar a fonte de magia sem um plano que proteja sua população. Morgana bloqueia a saída quando o inquisidor tenta fugir. O reino inteiro aguarda uma decisão.",{
+  {label="Convocar a testemunha",requires={witness=true},to="royal_reform"},
+  {label="Apresentar um plano de divisão da fonte",requires={letter=true},to="council"},
+  {label="Deter o inquisidor",enemy="inquisitor",win="royal_reform",flee="castle"},
+  {label="Adiar a decisão",to="castle"}
+ })
+ scene("royal_reform","Uma coroa sem mentiras","A rainha reconhece o crime dos antigos reis. Os conselheiros mais radicais pedem sua abdicação, mas Morgana convence a guarda a proteger a população. Você precisa escolher entre transformar o reino ou sair antes que comecem a lhe oferecer cargos públicos.",{
+  {label="Aceitar o cargo de conselheiro",set={war_resolved=true,ending="crown"},once="crown_end",gold=55,to="epilogue"},
+  {label="Propor um tratado com Seraphina",requires={letter=true},to="council"},
+  {label="Deixar a política",to="town"}
+ })
+ scene("seraphina_talk","Uma rainha cansada","Seraphina tira a coroa e a coloca sobre a mesa. Pela primeira vez, parece apenas uma pessoa que não dorme direito há semanas. Ela pergunta se um herói pode escolher não ser herói. Elizabeth permanece estranhamente silenciosa.",{
+  {label="Dizer que ninguém precisa carregar tudo sozinho",relation={seraphina=5},once="seraphina_trust",to="demoncourt"},
+  {label="Perguntar sobre a fonte de magia",to="vault"},
+  {label="Voltar ao conselho",to="demoncourt"}
+ })
+ scene("strategy","A defesa da fronteira","A aldeia tem três problemas: uma ponte vulnerável, uma reserva de água quase vazia e refugiados chegando. Só há tempo para organizar uma prioridade antes de escurecer. Os batedores avistaram soldados na estrada.",{
+  {label="Fortificar a ponte",set={bridge=true},once="bridge",minutes=120,to="strategy_report"},
+  {label="Distribuir água e organizar a evacuação",set={evac=true},once="evac",minutes=90,to="strategy_report"},
+  {label="Pedir ajuda a Azura",requires={dragon_ally=true},set={air_support=true},once="air_support",to="strategy_report"},
+  {label="Retornar à aldeia",to="border"}
+ })
+ scene("strategy_report","O relatório dos batedores","A noite cai. A próxima decisão determinará se a aldeia terá condições de resistir. Não é possível proteger todas as rotas com os mesmos soldados. Uma patrulha pode atrasar o inimigo enquanto os civis atravessam a passagem.",{
+  {label="Organizar retirada pela passagem",requires={evac=true,passage=true},set={protected=true},faction={demons=15},once="safe_retreat",to="border"},
+  {label="Defender a ponte com a guarda",requires={bridge=true},enemy="bandit",win="strategy_win",flee="border"},
+  {label="Evacuar com cobertura de Azura",requires={air_support=true},set={protected=true},faction={demons=15},once="air_evac",to="border"},
+  {label="Voltar para reorganizar o plano",to="strategy"}
+ })
+ scene("strategy_win","A ponte continua de pé","A guarda repele os mercenários. Os refugiados atravessam a ponte sob escolta. O comandante agradece, mas explica que a vitória só compra tempo; a guerra não terminará sem uma decisão política.",{
+  {label="Receber o reconhecimento",set={protected=true},faction={demons=10},once="bridge_reward",to="border"}
+ })
+ -- A segunda passagem pelo enigma deve continuar possível sem repetir a recompensa.
+ add("strategy_win",{label="Voltar à aldeia",to="border"})
+ add("peace",{label="Voltar ao mundo",requires={war_resolved=true},to="epilogue"})
+ add("demon_end",{label="Voltar ao mundo",requires={war_resolved=true},to="epilogue"})
 end
