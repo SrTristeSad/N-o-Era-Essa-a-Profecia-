@@ -1,8 +1,8 @@
 local W=require("data.world")
 local G={}
 local function clamp(x,a,b) return math.max(a,math.min(b,x)) end
-function G.new()
- return {version=1,scene="start",minutes=480,hp=100,maxhp=100,mana=20,food=85,energy=90,gold=0,level=1,xp=0,str=5,int=6,cha=7,luck=2,bag={bread=1,clothes=1},gear={},relations={},flags={},log={},combat=false}
+function G.new(name)
+ return {version=1,name=name or "",scene="start",minutes=480,hp=100,maxhp=100,mana=20,food=85,energy=90,gold=0,level=1,xp=0,str=5,int=6,cha=7,luck=2,bag={bread=1,clothes=1},gear={},relations={},flags={},log={},combat=false}
 end
 function G.note(s,msg)
  table.insert(s.log,1,msg)
