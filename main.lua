@@ -1,7 +1,12 @@
+local utf8=require("utf8")
 local G=require("core.game")
 local S=require("core.save")
 local W=require("data.world")
 local s,fonts,notice,selected
+local naming=false
+local nameInput=""
+local function heroName() return s.name and s.name~="" and s.name or "Herói" end
+local function personalize(t) return (t:gsub("{hero}",function() return heroName() end)) end
 local mobilePanel=false
 local sheetSection=nil
 local sheetY=1
@@ -26,6 +31,18 @@ end
 local function save()
  local ok,err=S.write(s)
  notice=ok and "Salvo automaticamente" or ("Erro ao salvar: "..tostring(err))
+end
+local function requestName()
+ naming=true; nameInput=""
+ love.keyboard.setTextInput(true)
+end
+local function acceptName()
+ local name=nameInput:match("^%s*(.-)%s*$")
+ if not name or name=="" then return end
+ s.name=name
+ naming=false
+ love.keyboard.setTextInput(false)
+ save()
 end
 local function change(fn,story)
  if fn() then
@@ -79,7 +96,7 @@ local function story(x,top,w,h)
  x=x+pad; w=w-pad*2
  local scene=W.scenes[s.scene]
  local function paragraph(t,f,c,space)
-  y=y+txt(t,x,y,w,f,c)+(space or 14)
+  y=y+txt(personalize(t),x,y,w,f,c)+(space or 14)
  end
  local function choice(label,fn,ok)
   y=y+link("›  "..label,x,y,w,fn,ok~=false,"story",fonts.choice)+3
@@ -90,8 +107,9 @@ local function story(x,top,w,h)
   for _,block in ipairs(scene.blocks) do
    local speaker=block.speaker and W.speakers[block.speaker]
    if speaker then
-    paragraph(speaker.name,fonts.heading,speaker.color,3)
-    paragraph("- "..block.text,fonts.body,C.ink,17)
+    local hero=block.speaker=="hero"
+    local name=hero and heroName() or speaker.name
+    paragraph(name..": - "..block.text,fonts.body,hero and speaker.color or C.ink,17)
    else
     paragraph(block.text,fonts.body,C.ink,18)
    end
@@ -102,7 +120,7 @@ local function story(x,top,w,h)
  rule(x,y,w); y=y+17
  if s.hp<=0 then
   paragraph("Sua aventura terminou.",fonts.choice)
-  choice("Começar uma nova aventura",function() s=G.new(); selected=nil; offsets={story=0,info=0}; save() end)
+  choice("Começar uma nova aventura",function() s=G.new(heroName()); selected=nil; offsets={story=0,info=0}; save() end)
  elseif s.combat then
   local e=W.enemies[s.combat.id]
   paragraph(e.name,fonts.heading)
@@ -142,7 +160,7 @@ local function info(x,top,w,h,section)
  end
  local a,d=G.stats(s)
  if not section or section=="Status" then
- line("Alex  ·  Nível "..s.level,fonts.heading,C.ink,12)
+ line(heroName().."  ·  Nível "..s.level,fonts.heading,C.ink,12)
  y=meter("Vida",s.hp,s.maxhp,x,y,w,{.66,.32,.29})
  y=meter("Mana",s.mana,20,x,y,w,{.33,.46,.65})
  y=meter("Saciedade",s.food,100,x,y,w,{.65,.49,.25})
@@ -196,6 +214,7 @@ function love.load()
  fonts={title=love.graphics.newFont(30),heading=love.graphics.newFont(19),body=love.graphics.newFont(20),choice=love.graphics.newFont(17),small=love.graphics.newFont(15),tiny=love.graphics.newFont(13)}
  fonts.body:setLineHeight(1.48)
  s=S.read() or G.new(); notice=""; love.graphics.setBackgroundColor(C.paper)
+ if not s.name or s.name=="" then requestName() end
 end
 local function openPanel(name)
  if mobilePanel==name then mobilePanel=false; sheetTarget=1
@@ -211,8 +230,22 @@ local function miniMeter(label,value,max,x,y,w,tint)
  fill(x,y+18,w-5,4,C.rule,2)
  fill(x,y+18,(w-5)*math.max(0,math.min(1,value/max)),4,tint,2)
 end
+local function drawName(w,h)
+ hits={}; regions={}; sheetHandle=nil
+ local width=math.min(400,w-36)
+ local x=(w-width)/2
+ local y=math.max(24,math.min(100,h*.16))
+ y=y+txt("Não Era Essa a Profecia!",x,y,width,fonts.title)+24
+ y=y+txt("Qual é o seu nome, herói?",x,y,width,fonts.body)+16
+ fill(x,y,width,48,C.panel,5)
+ txt(nameInput=="" and "Digite seu nome" or nameInput,x+10,y+10,width-20,fonts.body,nameInput=="" and C.muted or C.ink)
+ hit(x,y,width,48,function() love.keyboard.setTextInput(true,x,y,width,48) end,nil)
+ y=y+58
+ link("Começar aventura ›",x,y,width,acceptName,nameInput:match("%S")~=nil,nil,fonts.choice)
+end
 function love.draw()
  local w,h=love.graphics.getDimensions()
+ if naming then drawName(w,h); return end
  local desktop=w>=840
  local top,bottom=desktop and 70 or 76, h-(desktop and 25 or 58)
  hits={}; regions={}; sheetHandle=nil
@@ -322,9 +355,24 @@ end
 function love.wheelmoved(x,y)
  local mx,my=love.mouse.getPosition(); move(regionAt(mx,my),-y*55)
 end
+function love.textinput(t)
+ if not naming then return end
+ t=t:gsub("[%c]","")
+ local combined=nameInput..t
+ local n=utf8.len(combined)
+ if n and n<=24 then nameInput=combined end
+end
 function love.keypressed(k)
+ if naming then
+  if k=="backspace" then
+   local p=utf8.offset(nameInput,-1)
+   if p then nameInput=nameInput:sub(1,p-1) end
+  elseif k=="return" or k=="kpenter" then acceptName()
+  end
+  return
+ end
  if k=="f5" then save()
- elseif k=="f9" then local v=S.read(); if v then s=v; selected=nil; offsets={story=0,info=0}; notice="Progresso carregado" end
+ elseif k=="f9" then local v=S.read(); if v then s=v; selected=nil; offsets={story=0,info=0}; notice="Progresso carregado"; if not s.name or s.name=="" then requestName() end end
  elseif k=="escape" then closePanel() end
 end
 function love.resize() offsets={story=0,info=0} end
