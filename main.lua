@@ -237,10 +237,13 @@ local function drawName(w,h)
  local y=math.max(24,math.min(100,h*.16))
  y=y+txt("Não Era Essa a Profecia!",x,y,width,fonts.title)+24
  y=y+txt("Qual é o seu nome, herói?",x,y,width,fonts.body)+16
- fill(x,y,width,48,C.panel,5)
- txt(nameInput=="" and "Digite seu nome" or nameInput,x+10,y+10,width-20,fonts.body,nameInput=="" and C.muted or C.ink)
- hit(x,y,width,48,function() love.keyboard.setTextInput(true,x,y,width,48) end,nil)
- y=y+58
+ local fieldY=y
+ local _,lines=fonts.body:getWrap(nameInput,width-20)
+ local fieldHeight=math.max(48,#lines*fonts.body:getHeight()*fonts.body:getLineHeight()+20)
+ fill(x,fieldY,width,fieldHeight,C.panel,5)
+ txt(nameInput=="" and "Digite seu nome" or nameInput,x+10,fieldY+10,width-20,fonts.body,nameInput=="" and C.muted or C.ink)
+ hit(x,fieldY,width,fieldHeight,function() love.keyboard.setTextInput(true,x,fieldY,width,fieldHeight) end,nil)
+ y=fieldY+fieldHeight+10
  link("Começar aventura ›",x,y,width,acceptName,nameInput:match("%S")~=nil,nil,fonts.choice)
 end
 function love.draw()
