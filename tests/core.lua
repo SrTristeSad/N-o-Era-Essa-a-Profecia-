@@ -20,13 +20,15 @@ local function canGo(s,destination)
 end
 local function intro(index)
  local s=G.new("Teste")
- assert(G.choose(s,index))
- go(s,"debt_4"); go(s,"debt_5")
+ assert(s.gold==0 and next(s.bag)==nil and next(s.gear)==nil)
+ assert(G.choose(s,index) and s.gold==0)
+ go(s,"debt_4"); assert(s.gear.body=="clothes" and s.bag.bread==1)
+ go(s,"debt_5")
  assert(s.bag.sword==1 and s.flags.sword)
  go(s,"debt_6"); go(s,"debt_7"); go(s,"castle")
  assert(s.flags.briefed and s.flags.permit and s.storyRevision==4)
  assert(G.use(s,"sword") and G.stats(s)==11)
- assert(G.use(s,"clothes"))
+ assert(s.gear.body=="clothes")
  return s
 end
 for i=1,3 do local s=intro(i); assert(s.scene=="castle") end
