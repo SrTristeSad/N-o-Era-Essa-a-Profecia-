@@ -8,7 +8,7 @@ G.puzzles=P
 G.magic=M
 local function clamp(x,a,b) return math.max(a,math.min(b,x)) end
 function G.new(name)
- return {version=1,storyRevision=4,name=name or "",scene="start",minutes=480,hp=100,maxhp=100,mana=20,food=85,energy=90,gold=0,level=1,xp=0,str=5,int=6,cha=7,luck=2,bag={bread=1,clothes=1},gear={},relations={},flags={},log={},combat=false}
+ return {version=1,storyRevision=4,name=name or "",scene="start",minutes=480,hp=100,maxhp=100,mana=20,food=85,energy=90,gold=0,level=1,xp=0,str=5,int=6,cha=7,luck=2,bag={},gear={},relations={},flags={},log={},combat=false}
 end
 function G.note(s,msg)
  table.insert(s.log,1,msg)
@@ -96,6 +96,14 @@ function G.choose(s,index)
  s.gold=s.gold+(c.gold or 0)-G.cost(s,c)
  if c.consume then s.bag[c.consume]=s.bag[c.consume]-1 end
  if c.item then G.add(s,c.item); G.note(s,"Recebeu: "..W.items[c.item].name) end
+ if c.starterKit and not s.flags.starter_kit then
+  if not s.gear.body then
+   if (s.bag.clothes or 0)<1 then G.add(s,"clothes") end
+   G.use(s,"clothes")
+  end
+  if (s.bag.bread or 0)<1 then G.add(s,"bread") end
+  s.flags.starter_kit=true
+ end
  if c.once and not c.enemy then s.flags[c.once]=true end
  for k,v in pairs(c.set or {}) do s.flags[k]=v end
  for k,v in pairs(c.stat or {}) do s[k]=s[k]+v end
