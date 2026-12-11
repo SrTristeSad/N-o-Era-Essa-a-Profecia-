@@ -108,8 +108,7 @@ local function story(x,top,w,h)
    local speaker=block.speaker and W.speakers[block.speaker]
    if speaker then
     local hero=block.speaker=="hero"
-    local name=hero and heroName() or speaker.name
-    paragraph(name..": - "..block.text,fonts.body,hero and speaker.color or C.ink,17)
+    paragraph("- "..block.text,fonts.body,hero and speaker.color or C.ink,17)
    else
     paragraph(block.text,fonts.body,C.ink,18)
    end
