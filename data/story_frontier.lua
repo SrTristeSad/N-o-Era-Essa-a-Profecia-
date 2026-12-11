@@ -3,8 +3,9 @@ return function(W)
  local H=require("data.story_builder")(W)
  local S,C,A,V=H.S,H.C,H.A,H.V
  S("winter_1","A estrada das famílias",{
-  "Uma fila de carroças deixa o norte. A guia explica que não está fugindo de um exército; está levando famílias a um lugar onde os cristais ainda aquecem as casas. A rota atravessa uma estação abandonada e um vale onde animais encantados buscam calor.",
-  "Você acompanha a guia enquanto ela confere a lista de passageiros. Alguns nomes correspondem a localidades mencionadas na carta da curandeira."
+  "A guia percorre a fila de carroças com uma lista nas mãos. Uma mulher tenta prender uma manta sobre o teto da primeira, mas o vento a arranca duas vezes.",
+  {"guide","Vamos sair antes de escurecer. Confiram as crianças e não deixem as pedras de aquecimento descobertas."},
+  "Você reconhece alguns dos nomes das aldeias escritos na carta. A última carroça não carrega móveis, apenas pessoas e pequenos sacos amarrados."
  },{
   C("Reconhecer a trilha antes das carroças","winter_2",{minutes=30}),
   C("Examinar a estação de abrigo","winter_3"),
@@ -12,16 +13,18 @@ return function(W)
  })
  V("winter_1",{lilith_family=true},"Você mostra à guia os nomes da família de Lilith. Ela reconhece a aldeia e promete verificar a lista de chegada.")
  S("winter_2","Pegadas de cristal",{
-  "As pegadas de um lobo brilham perto das rodas. Ele permanece longe do grupo, mas acompanha a carroça onde estão as pedras de aquecimento. Um trecho de estrada desabou e obrigará as famílias a reduzir a velocidade.",
-  "Existe uma torre velha perto do caminho. Você pode usá-la para proteger o grupo ou tentar afastar o animal antes da chegada das carroças."
+  "Na lama aparecem pegadas que brilham mesmo quando uma nuvem cobre o sol. São grandes demais para um cachorro. Entre as árvores, algo se move acompanhando a carroça que transporta os cristais.",
+  "A guia manda o grupo parar. À frente, parte da estrada desabou. Uma torre sem telhado se destaca entre as rochas.",
+  {"guide","Precisamos tirar essas famílias do vento antes que a noite caia."}
  },{
   C("Levar o grupo à torre","winter_3"),
   C("Afastar o lobo","winter_4"),
   C("Usar a trilha de manutenção","winter_5",{requires={passage=true},minutes=45})
  })
  S("winter_3","A estação que perdeu o teto",{
-  "A torre já serviu aos técnicos da rede antiga. Duas paredes estão de pé; uma janela se abre para o vento. As famílias usam caixas e mantas para improvisar uma proteção. A guia separa comida suficiente para uma única noite.",
-  "Você percebe o mesmo desenho de duas válvulas gravado na pedra. O ramal que aquecia a torre está inativo."
+  "Restam duas paredes da torre. A guia prende mantas numa abertura, enquanto um homem arrasta uma caixa para servir de banco. Uma criança sopra sobre os próprios dedos.",
+  "Na parede, sob o musgo, você encontra o desenho de dois ramais. Um pequeno cristal pendurado ao lado permanece escuro.",
+  "A guia abre o saco de comida e conta as porções. Depois fecha o saco e olha para a fila de pessoas."
  },{
   C("Compartilhar pão com o grupo","winter_5",{consume="bread",once="winter_food",faction={demons=3}}),
   C("Reforçar a parede e organizar a partida","winter_5",{minutes=60,energy=-8}),
@@ -29,8 +32,9 @@ return function(W)
   C("Voltar à aldeia e pedir ajuda","border")
  })
  S("winter_4","O animal faminto de calor",{
-  "O lobo se aproxima dos cristais. A guia afasta as crianças e os carregadores cobrem os sacos de energia. O animal tem placas cristalinas no dorso; a falta de energia o tornou agressivo.",
-  "Uma luz rúnica forte pode desviá-lo. Se não souber conjurá-la, terá de lutar ou recuar para o abrigo."
+  "Entre duas pedras, um lobo de dorso cristalino se aproxima. O brilho dos cristais de aquecimento se reflete em seus olhos. Ele não desvia o olhar quando você se coloca entre ele e a carroça.",
+  {"guide","Para trás! Levem os pequenos para a torre!"},
+  "O lobo baixa a cabeça. Elizabeth permanece quieta dentro da bainha enquanto você observa suas patas."
  },{
   {label="Defender a caravana",enemy="wolf",win="winter_5",flee="border",once="winter_wolf"},
   C("Criar uma luz rúnica para desviar o lobo","winter_5",{minInt=8,energy=-5,minutes=15,set={wolf_safe=true}}),
@@ -38,8 +42,10 @@ return function(W)
   C("Retomar a rota liberada","winter_5",{requires={winter_wolf=true}})
  })
  S("winter_5","Os nomes na lista de chegada",{
-  "A caravana chega à estação de descanso. A guia marca os nomes das famílias e envia uma lista para a curandeira. Um velho guarda oferece um manto de viagem que seu filho deixou antes de partir para trabalhar em outra aldeia.",
-  "A estação não tem um abastecimento regular; será necessário organizar novas entregas para que outras famílias possam usar o abrigo."
+  "A guia conduz a última carroça até a estação de descanso. Uma mulher corre para abraçar alguém que esperava junto à entrada. Os responsáveis conferem os nomes, um a um.",
+  "Um velho de chifres curtos tira um manto da bagagem.",
+  {"guard","Era do meu filho. Ele encontrou trabalho numa aldeia mais ao sul. Aqui você vai precisar mais do que eu."},
+  "Ele estende a roupa. Atrás dele, algumas pessoas tentam acender uma fogueira com gravetos úmidos."
  },{
   C("Aceitar o manto","winter_6",{item="cloak",once="winter_cloak"}),
   C("Deixar o manto com o grupo","winter_6",{once="winter_cloak",faction={demons=5}}),
@@ -47,16 +53,18 @@ return function(W)
  })
  V("winter_5",{lilith_family=true},"Entre os nomes recebidos, você encontra dois parentes de Lilith. Estão em segurança na estação; a guia prepara uma mensagem para a taverna.")
  S("winter_6","A reserva de inverno",{
-  "A guia calcula a quantidade de lenha, alimentos e cristais necessária para uma semana. Uma reserva financiada agora permitirá receber a próxima caravana antes que a situação piore.",
-  "Ela não pede que você resolva todos os problemas do norte. Pede ajuda para manter aberta uma única estação."
+  "A guia mostra o interior do depósito. Há duas pilhas de lenha, um saco de farinha quase vazio e apenas três pedras de aquecimento.",
+  {"guide","A próxima caravana chega em poucos dias. Se não encontrarmos mais suprimentos, vamos mandar gente de volta para o frio."},
+  "Ela desenrola uma folha com o custo das provisões e a coloca sobre a caixa de madeira."
  },{
   C("Financiar a reserva (12 ouro)","winter_7",{cost=12,once="winter_aid",set={winter_aid=true},faction={demons=10}}),
   C("Registrar a necessidade para o conselho","winter_7",{set={winter_report=true}}),
   C("Retornar à aldeia","border")
  })
  S("winter_7","Uma rota que não desaparece",{
-  "A guia fixa um mapa das rotas no interior da torre. Agora a aldeia conhece um abrigo que poderá servir durante uma eventual retirada. A lista de necessidades segue para o posto de defesa.",
-  "Você não ganhou uma guerra. Ganhou a possibilidade de salvar pessoas quando a guerra chegar."
+  "A guia fixa um mapa na parede da estação. Desenha uma seta ligando a trilha à aldeia e escreve o nome do responsável pelo abrigo.",
+  {"guide","Vou enviar uma cópia à comandante. Quem vier depois não precisa ficar perdido na serra."},
+  "Do lado de fora, duas famílias se acomodam junto à primeira fogueira acesa daquela tarde."
  },{
   C("Levar o relatório à aldeia","border",{set={border_pass=true},once="winter_reported"}),
   C("Voltar à aldeia","border"),
@@ -64,24 +72,32 @@ return function(W)
  })
  -- A mina revela o custo material do aumento de extração.
  S("mine_1","A mina dos cristais frios",{
-  "O supervisor da mina espera diante do túnel. Os cristais eram usados para armazenar energia da fonte, mas a produção cresceu muito nos últimos meses. Um golem de manutenção passou a bloquear a extração.",
-  "Os trabalhadores temem que a administração da fronteira feche o local. Você pode investigar o mecanismo ou aceitar um contrato para afastar o guardião."
+  "O chão treme quando você se aproxima da entrada da mina. Um homem de mãos limpas discute com trabalhadores cobertos de pó azul.",
+  {"supervisor","Vocês vão voltar ao turno. O contrato não espera!"},
+  "Uma mineira ergue a lanterna e aponta para dentro do túnel. Um enorme corpo de pedra permanece entre as ferramentas e os veios de cristal.",
+  {"miner","Então entre o senhor primeiro."},
+  "O supervisor percebe sua presença e encerra a discussão."
  },{
   C("Ouvir a equipe de mineiros","mine_2"),
   C("Examinar o guardião","mine_3"),
   C("Voltar à aldeia","border")
  })
  S("mine_2","O turno que dobrou",{
-  "Uma mineira mostra o registro de produção. O supervisor recebeu uma ordem de aumentar as remessas de cristais para Valdória. O golem possui um limite de segurança gravado em sua programação rúnica; foi construído para evitar desabamentos.",
-  "A última máquina continua funcionando sem autorização do guardião. O relatório indica que desligá-la interromperia a ameaça."
+  "A mineira abre um caderno manchado de pó. Mostra as marcas diárias de produção. Nas últimas semanas, os números dobraram.",
+  {"miner","O templo pediu mais cristais. A máquina nova nunca desliga."},
+  "Ela indica um limite anotado em tinta vermelha.",
+  {"miner","O guardião foi construído para impedir que escavássemos além disso. Se ele não nos deixar entrar, a montanha não desaba em cima da gente."},
+  "Ao fundo, uma máquina continua rangendo."
  },{
   C("Copiar o limite e examinar a máquina","mine_4",{set={mine_limit=true}}),
   C("Ver o guardião pessoalmente","mine_3"),
   C("Voltar à entrada","mine_1")
  })
  S("mine_3","A máquina que diz não",{
-  "O golem ergue os braços diante dos trabalhadores, mas não ataca quem permanece longe dos cristais. Uma luz em seu peito indica excesso de extração. O supervisor insiste que destruí-lo será mais rápido que revisar o contrato.",
-  "Você pode abrir caminho pela força ou desligar a máquina que provoca a reação."
+  "O golem ergue os braços diante da pilha de cristais. Um símbolo vermelho pulsa em seu peito. Quando uma ferramenta cai perto da entrada, a criatura nem se move.",
+  "O supervisor aperta os lábios.",
+  {"supervisor","Quebre essa coisa e voltaremos a trabalhar."},
+  "A mineira olha para a máquina em funcionamento, depois para a figura de pedra. O teto solta um punhado de poeira."
  },{
   {label="Enfrentar o golem",enemy="golem",win="mine_5",flee="border",once="mine_golem"},
   C("Examinar o relatório de segurança","mine_2"),
@@ -89,32 +105,39 @@ return function(W)
   C("Retornar pela passagem liberada","mine_5",{requires={mine_golem=true}})
  })
  S("mine_4","A alavanca de emergência",{
-  "O relatório identifica uma alavanca que desliga apenas a máquina excedente. As outras ferramentas podem permanecer em funcionamento. O supervisor reclama que perderá uma bonificação; os mineiros lembram que o turno só precisa ser seguro.",
-  "Quando você puxa a alavanca, a vibração da montanha diminui. O golem volta a se posicionar ao lado do túnel."
+  "A alavanca fica atrás da máquina maior. A mineira limpa a placa até que as inscrições apareçam.",
+  {"miner","Esta desliga só a escavadeira nova. As outras ferramentas ficam como estão."},
+  "O supervisor estende a mão, como se pretendesse impedi-la.",
+  {"supervisor","A minha bonificação depende dessa máquina!"},
+  "Um estrondo ecoa no túnel. Os trabalhadores se afastam do teto."
  },{
   C("Registrar o desligamento e a cota segura","mine_5",{once="mine_safe",set={mine_safe=true},faction={demons=5}}),
   C("Levar a informação aos trabalhadores","mine_5",{requires={mine_safe=true}}),
   C("Retornar à aldeia","border")
  })
  S("mine_5","O cristal de pagamento",{
-  "A equipe separa uma peça de cristal que já estava fora da montanha, incluída no pagamento previsto pelo supervisor. Um artesão pode transformá-la em um foco mágico; o comerciante da aldeia também aceita comprá-la.",
-  "Você não precisa retirar mais minério para receber pelo trabalho."
+  "A mineira coloca um cristal lapidado pela metade sobre uma caixa. O supervisor confere o recibo e concorda que a peça faz parte do pagamento combinado.",
+  {"miner","O artesão da aldeia consegue transformar isso num foco. Ou pode vender. Foi retirado antes da ordem de aumentar a produção."},
+  "Ela sopra o pó da superfície. A pedra brilha por um instante na sua mão."
  },{
   C("Lapidar o foco mágico","mine_6",{item="crystal",once="mine_reward",minutes=60}),
   C("Vender a peça","mine_6",{gold=22,once="mine_reward"}),
   C("Deixar o pagamento com os mineiros","mine_6")
  })
  S("mine_6","O contrato que mudou a extração",{
-  "A mineira encontra a ordem original no armário do supervisor. O templo aumentou as remessas no mesmo período em que os cristais das aldeias começaram a perder carga. O documento não mostra que o supervisor sabia das consequências.",
-  "Você pode guardar a ordem e apoiar a criação de um conselho de trabalhadores que respeite a cota."
+  "De volta ao escritório, a mineira abre a gaveta do supervisor e encontra uma folha com a ordem de aumento das remessas.",
+  "Ela bate o dedo na data.",
+  {"miner","Foi nessa semana que o guardião começou a nos impedir de entrar."},
+  "Do lado de fora, os trabalhadores discutem a escala dos próximos turnos. O supervisor olha pela janela, mas não participa da conversa."
  },{
   C("Copiar a ordem e apoiar o conselho","mine_7",{once="mine_vote",set={mine_coop=true,mine_order=true},faction={guild=7}}),
   C("Copiar apenas a ordem","mine_7",{set={mine_order=true}}),
   C("Retornar à aldeia","border")
  })
  S("mine_7","O primeiro turno seguro",{
-  "Os mineiros retomam o trabalho dentro das condições acordadas, ou aguardam a revisão do contrato se o guardião foi destruído. A ordem de produção é uma prova adicional sobre a pressão exercida na rede durante os últimos meses.",
-  "A administração da fonte terá de considerar a capacidade real da montanha, não apenas as metas de extração."
+  "Na entrada da mina, os trabalhadores marcam as cotas do turno num quadro. A mineira confere o número e entrega uma cópia ao supervisor.",
+  "Uma placa nova foi colocada junto ao túnel: nenhum turno começa sem a autorização da equipe de segurança.",
+  "Você dobra a ordem de extração. O selo na folha é o mesmo que viu nos recibos do templo."
  },{
   C("Voltar à aldeia","border"),
   C("Levar a ordem ao arquivo","archive",{requires={permit=true}}),
@@ -122,54 +145,70 @@ return function(W)
  })
  -- Azura guarda um registro independente da primeira guerra.
  S("stars_1","O observatório da dragonesa",{
-  "Azura leva você a uma torre no alto da montanha. Ela viveu durante boa parte da história de Eldória e conservou instrumentos dos antigos astrônomos. Uma porta trancada protege o registro do céu na época em que a rede foi construída.",
-  {"azura","Eu poderia arrancar a porta, mas preferia não destruir o único mapa que ainda tenho."},
-  {"hero","Finalmente alguém que não me pede para resolver arqueologia com uma espada."}
+  "Azura abre as asas para atravessar um trecho quebrado da escadaria. Depois percebe que você continua do outro lado.",
+  {"azura","Ah. Esqueci."},
+  "Ela indica um caminho lateral e espera que você suba. No alto, uma torre circular se ergue contra o céu.",
+  {"azura","Minha astrônoma guardava os mapas aqui. A porta está emperrada há séculos. E antes que pergunte: sim, eu poderia arrancá-la."},
+  "Ela dobra as garras, olhando para o mecanismo com desgosto."
  },{
   C("Examinar o mosaico","stars_2"),
   C("Consultar as anotações","stars_3"),
   C("Voltar à caverna","dragon")
  })
  S("stars_2","O piso do observatório",{
-  "O mapa celeste é montado com oito peças e um espaço vazio. Cada fragmento desliza apenas para uma posição adjacente. Quando o desenho estiver completo, o mecanismo alinhará as lentes do observatório.",
-  "Azura se afasta para não pisar em nenhuma das peças."
+  "O piso diante da porta é composto de oito placas de pedra. Entre elas, um espaço vazio deixa à mostra uma parte do trilho. Você empurra de leve uma das placas; ela desliza até encontrar a seguinte.",
+  "Azura recolhe a cauda e se senta perto da escada.",
+  {"azura","Vou ficar aqui. A última coisa de que precisamos é que eu esmague outra peça."}
  },{C("Ler as anotações da astrônoma","stars_3"),C("Voltar à entrada","stars_1")},"mosaic")
  S("stars_3","A ordem das estrelas",{
-  "A astrônoma numerou os fragmentos da esquerda para a direita, de cima para baixo. O último espaço representa uma estrela que não pôde observar. A solução deve deixar o espaço vazio no canto inferior direito.",
-  "O diário também menciona que o movimento das constelações permitia calcular a posição das antigas estações."
+  "Na parede há um desenho desbotado feito pela astrônoma. Os números seguem as fileiras do piso, e o último quadrado permanece vazio.",
+  "Azura sopra a poeira de um caderno.",
+  {"azura","Ela dizia que aquele espaço pertencia a uma estrela que ainda não havia encontrado."},
+  "Você compara o desenho com o piso. O vazio está representado no canto inferior direito."
  },{
   C("Retornar ao mosaico","stars_2",{set={star_hint=true}}),
   C("Voltar à caverna","dragon")
  })
  S("mosaic_open","O céu de mil anos atrás",{
-  "As lentes se alinham. Pontos de luz surgem sobre uma mesa circular, acompanhados de linhas que representam a rede antiga. Uma estação conecta Valdória e as terras demoníacas, e um símbolo neutro identifica a chave de manutenção.",
-  "Azura confirma que o símbolo corresponde à marca em seu pulso. O mapa indica onde ficava o mecanismo original de retorno e distribuição."
+  "As placas se encaixam. Uma engrenagem gira sob o piso e a porta se abre. No centro da torre, as lentes projetam pontos de luz sobre uma mesa de pedra.",
+  "Azura passa o dedo entre duas linhas brilhantes. Uma segue para Valdória e a outra atravessa a serra.",
+  {"azura","É a estação antiga. E isso..."},
+  "Ela aponta o símbolo entre os ramais. Você ergue o pulso ao lado da projeção. Os desenhos coincidem."
  },{
   C("Copiar as coordenadas","stars_5",{once="star_map",set={star_map=true,passage=true}}),
   C("Perguntar a Azura sobre a história da estação","stars_6"),
   C("Voltar à caverna","dragon")
  })
  S("stars_5","Uma conversa acima das nuvens",{
-  "Azura prepara duas taças e aponta para as luzes da serra. Lembra-se da época em que viajantes dos dois lados vendiam mercadorias na mesma estrada. Você pergunta como ela suporta viver durante tantos séculos.",
-  {"azura","Não suportamos todos os dias. Apenas encontramos motivos novos para atravessá-los."},
-  "Ela não exige um compromisso em troca do mapa. Se houver interesse, vocês podem conhecer um ao outro sem misturar a conversa com o conflito."
+  "Azura serve duas taças perto da janela. O vento move a chama das velas. A cidade lá embaixo parece um punhado de pontos luminosos.",
+  {"hero","Você vê isso há quanto tempo?"},
+  "Ela gira a taça.",
+  {"azura","Tempo suficiente para lembrar quando as pessoas atravessavam aquela serra para vender frutas, e não para fugir."},
+  "Ela olha novamente para o horizonte.",
+  {"azura","Às vezes sinto falta de conversar com alguém que não quer me pedir nada."}
  },{
   C("Perguntar pelo testemunho dela","stars_6"),
   C("Convidá-la para outro encontro","stars_7",{relation={azura=3},once="star_date",minutes=45}),
   C("Agradecer e retornar","dragon")
  })
  S("stars_6","A última caravana do acordo",{
-  "Azura afirma ter visto os primeiros cristais serem levados para Valdória durante uma guerra antiga. Era uma medida de emergência aprovada pelas coroas. Depois do cessar-fogo, os carregamentos continuaram e os guardas mudaram de uniforme.",
-  "Ela não viu a decisão administrativa que manteve o desvio. Seu testemunho pode confirmar a cronologia dos carregamentos, desde que seja apresentado com essa limitação."
+  "Azura abre um mapa antigo e apoia duas moedas sobre as bordas.",
+  {"azura","Eu vi as primeiras carroças. Havia uma guerra, e as cidades precisavam de energia. Depois a guerra acabou."},
+  "Ela empurra uma das moedas pela linha que leva a Valdória.",
+  {"azura","As carroças continuaram. Os guardas trocaram de uniforme. Não me perguntaram o que eu pensava daquilo."},
+  "Ela fecha o mapa.",
+  {"azura","Não vi quem assinou as ordens. Só posso contar o que vi."}
  },{
   C("Pedir autorização para citar seu relato","stars_7",{once="dragon_testimony",set={dragon_testimony=true},relation={azura=2}}),
   C("Respeitar o relato particular","stars_7"),
   C("Voltar ao observatório","stars_1")
  })
  S("stars_7","O que fica depois de uma estrela",{
-  "Antes de deixar a torre, você vê o símbolo da testemunha projetado sobre o mapa. Azura recorda que a rede foi construída para ser operada por alguém fora das disputas entre coroas.",
-  {"azura","O mago procurava um campeão. Talvez a profecia tenha encontrado um fiscal."},
-  {"hero","Eu devia ter cobrado por hora."}
+  "A última luz do dia desaparece atrás das montanhas. Azura recolhe os livros da mesa e guarda as taças.",
+  "Antes de sair, você observa mais uma vez o símbolo sem brasão projetado no mapa.",
+  {"azura","É curioso que os sacerdotes tenham esperado mil anos por um guerreiro. Aquilo não parece a marca de uma espada."},
+  "Elizabeth vibra na bainha.",
+  {"elizabeth","Finalmente alguém presta atenção."}
  },{
   C("Voltar à caverna","dragon"),
   C("Levar o relato ao arquivo","archive",{requires={permit=true}}),
@@ -177,8 +216,10 @@ return function(W)
  })
  -- Os remédios ligam os comprovantes falsos ao bloqueio atual.
  S("smug_1","O armazém das entregas inexistentes",{
-  "Os comprovantes do posto indicam que caixas de remédios passaram por um armazém humano antes de serem dadas como entregues. A mercadora conhece o endereço. O estabelecimento permanece fechado durante o dia, embora carroças entrem pelos fundos.",
-  "Você pode verificar os números de transporte ou acompanhar o intermediário que recebe as caixas."
+  "Uma carroça chega ao armazém quando as janelas ainda estão fechadas. O cocheiro entrega uma folha a um homem que espera perto da porta dos fundos.",
+  "A mercadora reconhece os selos nas caixas.",
+  {"merchant","São as mesmas caixas do posto. Veja os números."},
+  "O homem recolhe a folha e desaparece no corredor. O portão fica aberto por alguns instantes."
  },{
   C("Examinar os números das caixas","smug_2"),
   C("Seguir o intermediário","smug_3"),
@@ -186,24 +227,31 @@ return function(W)
   C("Voltar à estrada","road_saved")
  })
  S("smug_2","Três caixas, um comprovante",{
-  "As caixas possuem destinos diferentes e o mesmo número de recebimento. O documento original pertence a uma remessa que nunca atravessou a serra. Alguém marcou a entrega como concluída para justificar a retirada do estoque.",
-  "Você copia o número e encontra uma referência ao escritório do tesoureiro do templo."
+  "Você se aproxima de três caixas empilhadas. Os destinos escritos na madeira são diferentes, mas o número do comprovante é o mesmo.",
+  "A mercadora retira do bolso a cópia que guardou no posto. Compara os algarismos e aponta o carimbo no verso.",
+  {"merchant","Escritório do tesoureiro. Outra vez."},
+  "Passos ecoam no corredor. Ela dobra o papel antes que alguém perceba."
  },{
   C("Guardar os números e procurar o comprador","smug_4",{set={smug_note=true}}),
   C("Seguir o intermediário","smug_3"),
   C("Retornar à estrada","road_saved")
  })
  S("smug_3","O mercado clandestino",{
-  "O intermediário leva você a uma sala onde os frascos são vendidos a viajantes. Ele afirma que compra os lotes do templo antes que sejam descartados. O preço é menor que o da cidade, mas os medicamentos pertenciam a postos que já haviam pago por eles.",
-  "Ele evita responder quando você pergunta por que os comprovantes possuem destinos falsos."
+  "O intermediário abre uma porta lateral. Dentro da sala, frascos ocupam prateleiras inteiras. Dois viajantes contam moedas diante do balcão.",
+  {"broker","Recebo os lotes que o templo não usa. Os meus preços são melhores que os da praça."},
+  "A mercadora aponta uma caixa onde ainda está escrito o nome da aldeia.",
+  {"merchant","Eles pagaram por isso."},
+  "O intermediário recolhe a caixa sem responder."
  },{
   C("Confrontar o responsável pela venda","smug_4"),
   C("Propor verificar os livros de compra","smug_5",{requires={smug_note=true}}),
   C("Sair e buscar mais provas","smug_2")
  })
  S("smug_4","A porta fechada",{
-  "Um contrabandista rúnico bloqueia a saída. Ele conhece a marca do templo nas caixas e tenta impedir que os comprovantes saiam do depósito. O intermediário recua: não quer lutar por uma venda que já não consegue justificar.",
-  "Com os números copiados, você pode pressioná-lo a aceitar uma entrega fiscalizada. Sem eles, a alternativa é defender-se ou recuar."
+  "Um homem de capuz surge na porta do depósito. Runas acendem ao redor de sua mão. O intermediário se afasta para trás do balcão.",
+  {"broker","Não preciso de uma briga aqui dentro."},
+  "O homem de capuz olha para o papel que você carrega. A luz nas runas aumenta.",
+  "A mercadora aperta o envelope contra o peito."
  },{
   {label="Enfrentar o contrabandista",enemy="smuggler",win="smug_6",flee="road_saved",once="smug_fight"},
   C("Apresentar os números e exigir devolução","smug_5",{requires={smug_note=true}}),
@@ -211,23 +259,28 @@ return function(W)
   C("Verificar a carga recuperada","smug_6",{requires={smug_fight=true}})
  })
  S("smug_5","Um acordo que deixa rastros",{
-  "O intermediário abre os livros. Os pagamentos foram recebidos por um representante do tesoureiro; as caixas deveriam ser retiradas das remessas destinadas à fronteira. Ele aceita devolver a carga e assinar o registro de origem se não for obrigado a enfrentar o templo sozinho.",
-  "Você promete entregar cópias à guilda e à curandeira, não imunidade que não possui autoridade para conceder."
+  "O intermediário tira um livro de dentro do balcão e o abre na página dos pagamentos. Vários recibos trazem a mesma assinatura.",
+  {"broker","Eu pagava ao representante do tesoureiro. Se devolver essas caixas, ele vai descobrir."},
+  "Você vê a mercadora puxar uma cadeira para perto da mesa.",
+  {"merchant","Então deixe o seu nome no registro de devolução. Não vou atravessar a serra carregando outra mentira."},
+  "Ele encara a pena e, por fim, a aproxima do papel."
  },{
   C("Registrar o acordo e os pagamentos","smug_6",{once="smug_proof",set={smug_proof=true,distribution_proof=true}}),
   C("Voltar à estrada","road_saved")
  })
  S("smug_6","O estoque recuperado",{
-  "Com o depósito acessível, voluntários da guilda separam os medicamentos e conferem os rótulos. Os frascos não serão usados até que a curandeira verifique seu estado. Um livro de recibos permanece no armário do responsável.",
-  "A recuperação demonstra que as aldeias foram prejudicadas também por um desvio de suprimentos recente."
+  "Os voluntários da guilda chegam com cestos vazios e começam a conferir os frascos. A mercadora entrega a lista ao responsável pelo transporte.",
+  "Num armário aberto, você encontra o livro de recibos. As folhas registram caixas destinadas às aldeias e pagamentos feitos por comerciantes de Valdória.",
+  "Um voluntário chama da porta. As primeiras caixas estão prontas para sair."
  },{
   C("Copiar o livro e ajudar na distribuição","smug_7",{once="smug_done",set={smug_done=true,smug_proof=true,distribution_proof=true},minutes=90,faction={demons=7}}),
   C("Receber a recompensa da guilda e guardar os recibos","smug_7",{once="smug_done",set={smug_done=true,smug_proof=true,distribution_proof=true},gold=16}),
   C("Voltar à estrada","road_saved")
  })
  S("smug_7","Dois registros da mesma entrega",{
-  "A curandeira registra o que de fato chegou ao posto. O arquivo da guilda conserva cópias dos recibos originais, e a relação entre o intermediário e o templo pode ser verificada.",
-  "O caso não prova a autoria da antiga apropriação da fonte, mas revela por que as tentativas recentes de reposição falharam."
+  "No posto, a curandeira risca os números da lista antiga e registra as caixas que finalmente chegaram. Coloca uma cópia do recibo da guilda junto ao comprovante do templo.",
+  {"healer","Agora tenho os dois papéis. E tenho os remédios."},
+  "Ela fecha o livro e se apressa para atender uma mulher que espera junto à janela."
  },{
   C("Ir ao arquivo real","archive",{requires={permit=true}}),
   C("Voltar à aldeia","border",{requires={crossed=true}}),
@@ -235,53 +288,63 @@ return function(W)
  })
  -- Estratégia: uma carga real, capacidades reais e consequências para a evacuação.
  S("relief_1","O celeiro de emergência",{
-  "A comandante reúne seis caixas de suprimentos. A rota até o abrigo do norte suporta duas carroças pequenas, e cada carroça aceita um peso limitado. A aldeia precisa enviar todas as caixas sem provocar um acidente na serra.",
-  "O intendente oferece um quadro para distribuir as cargas. Se Azura estiver disposta a ajudar, também existe uma rota aérea."
+  "Seis caixas ocupam o celeiro. O intendente bate na lateral de uma carroça pequena.",
+  {"quartermaster","A ponte não aguenta uma maior. Tenho duas destas, e a carga toda precisa chegar ao abrigo."},
+  "Ele separa as caixas e coloca uma folha com os pesos sobre uma mesa.",
+  "Do lado de fora, um cavalo puxa as rédeas enquanto os carregadores aguardam."
  },{
   C("Organizar a carga das carroças","relief_2"),
   C("Consultar o intendente","relief_3"),
   C("Voltar ao posto de defesa","strategy")
  })
  S("relief_2","Seis caixas e duas carroças",{
-  "O intendente coloca os pesos sobre a mesa. Você pode alternar cada caixa entre o depósito e as duas carroças. Ambas suportam exatamente dez unidades; nenhuma caixa deve ficar para trás.",
-  "Quando a distribuição estiver correta, o responsável poderá liberar o transporte."
+  "O intendente abre o quadro de distribuição. Seis pedras representam as caixas, cada uma marcada com o respectivo peso. Dois espaços foram desenhados para as carroças.",
+  {"quartermaster","Dez unidades em cada uma. Nem uma a mais."},
+  "Ele se vira para acalmar os cavalos. As pedras permanecem sobre a mesa."
  },{C("Consultar a capacidade","relief_3"),C("Voltar ao celeiro","relief_1")},"relief")
  S("relief_3","A capacidade da passagem",{
-  "A ponte de manutenção não suporta carroças maiores. O intendente confirma os limites e observa que caixas diferentes podem ter o mesmo peso. Não importa qual carroça receba cada uma, desde que a soma de ambas seja segura.",
-  "Se a rota terrestre não funcionar, o conselho poderá solicitar ajuda à dragonesa."
+  "O intendente mede a largura da roda e aponta o desenho da passagem.",
+  {"quartermaster","Uma terceira carroça não passa. As duas pequenas, carregadas até o limite, conseguem atravessar."},
+  "Ele volta ao quadro. Ao longe, uma sombra enorme cruza o teto do celeiro quando Azura passa sobre a aldeia."
  },{
   C("Organizar as caixas","relief_2",{set={relief_hint=true}}),
   C("Solicitar ajuda de Azura","relief_4",{requires={dragon_ally=true}}),
   C("Voltar ao posto de defesa","strategy")
  })
  S("relief_4","As asas sobre a passagem",{
-  "Azura pousa longe dos telhados e aceita transportar parte da carga. Ela lembra que a ponte ainda precisa ser usada pelos moradores; sua ajuda resolve a urgência, mas não substitui a manutenção.",
-  {"hero","Você tem algum formulário para eu assinar?"},
-  {"azura","Não. Mas pode ajudar a descarregar."}
+  "Azura pousa longe das casas. O vento de suas asas levanta poeira e arranca um chapéu da cabeça do intendente.",
+  {"azura","Onde querem que eu deixe as caixas?"},
+  "O homem aponta para o mapa do abrigo enquanto tenta recuperar o chapéu. Azura se abaixa para examiná-lo.",
+  {"azura","Certo. Alguém me ajuda a amarrar isso? Não tenho mais quatro mãos do que vocês."}
  },{
   C("Enviar a carga com cobertura aérea","relief_done",{set={relief_air=true},minutes=60}),
   C("Manter a rota terrestre","relief_2"),
   C("Voltar ao celeiro","relief_1")
  })
  S("relief_done","O abrigo recebe as caixas",{
-  "Os responsáveis conferem os suprimentos ao chegar. O abrigo poderá receber mais famílias e manter uma reserva de alimentos durante a retirada. A comandante risca uma das pendências de seu mapa.",
-  "A cozinheira oferece um prato quente. Pela primeira vez, o abastecimento da rota está registrado em vez de depender de promessas."
+  "No abrigo, os responsáveis abrem o depósito. Conferem os números das caixas e chamam os carregadores para dentro.",
+  "Uma cozinheira põe uma panela sobre a mesa. O cheiro de comida quente se espalha pelo salão.",
+  {"healer","Finalmente chegou tudo. Hoje não teremos de dividir uma porção entre duas famílias."},
+  "Ela aproxima um prato da sua cadeira."
  },{
   C("Comer e recuperar o fôlego","relief_6",{once="relief_meal",food=35,energy=10,minutes=30}),
   C("Ajudar a descarregar","relief_6",{once="relief_help",minutes=90,energy=-6,faction={demons=5}}),
   C("Acompanhar a decisão do conselho","relief_6")
  })
  S("relief_6","O ponto de distribuição",{
-  "O conselho discute onde manter a reserva. O posto de socorro tem pessoal treinado, se você ajudou a restabelecê-lo. A escola possui uma sala protegida e também pode receber alimentos.",
-  "Uma reserva permanente permitirá organizar uma evacuação sem depender da próxima caravana."
+  "O conselho reúne os mapas da aldeia sobre uma mesa. A escola tem uma sala vazia; o posto possui armários e pessoas acostumadas a receber as entregas.",
+  "Uma mulher aponta a rota que liga os dois prédios.",
+  {"commander","Precisamos de um lugar onde os moradores encontrem a próxima reserva sem depender de quem estiver de guarda."},
+  "O intendente anota os nomes dos responsáveis por cada local."
  },{
   C("Usar o posto de socorro","relief_7",{requires={medicine=true},once="relief_station",set={relief_station=true}}),
   C("Organizar a reserva na escola","relief_7",{once="relief_station",set={relief_station=true},minutes=60}),
   C("Deixar o plano com o conselho","relief_7")
  })
  S("relief_7","A rota preparada",{
-  "O intendente publica a lista de suprimentos. A comandante inclui o abrigo no plano de retirada e entrega cópias aos responsáveis pelas carroças.",
-  "Os governantes poderão discutir o futuro da fonte, mas agora a população tem uma chance maior de sobreviver à discussão."
+  "O intendente prega a lista de suprimentos na porta do celeiro. A comandante risca uma marca no mapa e chama o batedor.",
+  {"commander","Avise as famílias. A rota do abrigo já tem comida."},
+  "Um grupo de moradores começa a reunir os pertences perto das carroças. Desta vez, há um destino indicado no mapa."
  },{
   C("Retornar ao posto de defesa","strategy"),
   C("Visitar a aldeia","border"),
