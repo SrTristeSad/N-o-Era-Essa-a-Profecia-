@@ -33,44 +33,51 @@ return function(W)
   "Ela deixa o manto sobre o parapeito e espera."
  },{C("Pegar o manto e voltar para dentro","debt_4",{starterKit=true,relation={eleonora=1}})})
  S("debt_4","A espada que acordou",{
-  "Na sala ao lado, você termina de vestir a túnica e a calça que trouxeram. A cavaleira deixa um saco de provisões junto à cadeira. O mago espera até você se acomodar.",
+  "Na sala ao lado, você termina de vestir a roupa que trouxeram. A túnica tem mangas compridas demais e a calça precisa ser presa com uma corda. Não há espelho. Talvez seja melhor assim.",
+  "O mago espera até você se sentar. Morgana deixa um saco de provisões sobre a cadeira.",
   {"mage","Desculpe. Fomos nós que trouxemos você para cá."},
   {"hero","Então me leva de volta."},
-  "Ele abre a boca, fecha novamente e procura o livro sobre a mesa. A ardência no seu pulso recomeça. Uma vitrine coberta de poeira estala atrás dele.",
-  "Uma espada treme dentro da vitrine.",
-  {"elizabeth","Finalmente!"},
-  "Você recua tão depressa que bate a perna na cadeira.",
+  "Ele abre a boca, fecha novamente e procura o livro. A ardência no seu pulso recomeça. O vidro de uma vitrine estala atrás dele. Uma espada, escura até aquele instante, começa a emitir luz.",
+  {"elizabeth","Finalmente! Mil anos esperando alguém me pegar!"},
+  "Você se levanta de um salto e bate a perna na cadeira.",
   {"hero","Quem falou isso?"},
-  {"elizabeth","Eu. Aqui. Atrás do vidro. Meu nome é Elizabeth, a propósito."},
-  "O mago olha para a arma, depois para você. Abre a vitrine com uma chave que trazia no pescoço.",
+  {"elizabeth","Eu! Aqui, atrás do vidro. Elizabeth. Prazer."},
+  "O mago se aproxima da vitrine com as mãos trêmulas. Abre a fechadura com uma chave que trazia no pescoço.",
   {"mage","Ela não fala desde antes de meu avô nascer."},
-  {"elizabeth","E, aparentemente, os netos dele continuam incompetentes."},
-  "Você não sabe se deve tocar na espada ou sair correndo outra vez."
+  {"elizabeth","E os netos dele continuam incompetentes. Impressionante."},
+  "A espada volta a brilhar quando você aproxima a mão. O mago olha para a marca em seu pulso.",
+  {"mage","Talvez ela saiba o que a trouxe de volta à vida."},
+  "Você encara a arma. Depois de tudo o que aconteceu naquela sala, a possibilidade de uma espada falar já não parece a parte mais absurda."
  },{
   C("Aceitar Elizabeth como companheira","debt_5",{item="sword",once="sword",set={sword=true,sword_willing=true}}),
   C("Levá-la emprestada até resolver o problema","debt_5",{item="sword",once="sword",set={sword=true,sword_loan=true}}),
   C("Voltar com Elizabeth à câmara de invocação","debt_6",{requires={sword=true}})
  })
  S("debt_5","Uma cavaleira e um inconveniente",{
-  "Elizabeth pesa menos do que parecia. Quando você tenta prender a bainha à cintura, ela escorrega e bate no joelho.",
-  {"elizabeth","Com cuidado! Eu sou uma relíquia, não um saco de batatas."},
-  "Morgana segura a correia antes que você derrube a arma.",
-  {"morgana","Assim."},
-  "Ela aperta a fivela e lhe entrega um papel dobrado.",
-  {"morgana","Mostre isto aos guardas. E não ande por aí apontando a espada para os outros."},
-  "Você observa a bainha. Ainda não se acostumou à ideia de carregar uma coisa que reclama quando é carregada."
+  "Morgana segura a bainha enquanto você tenta prender a correia. Elizabeth reclama que está torta. Você ajeita a fivela, e a arma acaba batendo em seu joelho.",
+  {"elizabeth","Cuidado! É a primeira vez que me pegam em mil anos. Não quero começar com uma lesão."},
+  "A cavaleira aperta a correia com um único movimento.",
+  {"morgana","Assim. E nunca puxe a espada apontando para alguém."},
+  {"elizabeth","Ou apontando para você mesmo. Perderíamos um herói e algumas perspectivas interessantes."},
+  "Morgana fecha os olhos por um instante. Depois entrega um papel dobrado.",
+  {"morgana","Mostre aos guardas. E, se ouvir a espada sugerindo alguma coisa indecente, não envolva a minha guarda."},
+  "Ela se afasta. Elizabeth espera até que esteja longe.",
+  {"elizabeth","Acho que ela gosta de mim."}
  },{C("Perguntar ao mago como voltar para casa","debt_6",{set={morgana_met=true}})})
  S("debt_6","O portal fechado",{
-  "O mago espalha giz sobre o mármore e redesenha parte do círculo. Pede que você fique no centro. As velas se inclinam como se uma corrente de ar as puxasse para dentro.",
-  "Por um instante, você acha reconhecer o contorno de uma janela. Dá um passo na direção dela. A imagem se apaga, e o chão volta a ser apenas pedra.",
+  "O mago espalha giz sobre o mármore e acende as velas. Pede que você permaneça dentro do círculo. As chamas se inclinam na mesma direção; o ar fica pesado.",
+  "Por um instante, surge o contorno familiar de uma janela. Você reconhece uma sombra no seu quarto. Dá um passo, depois outro, mas a imagem se desfaz antes que consiga alcançá-la.",
   {"hero","Faz de novo."},
-  "O mago tenta. Nada acontece. Toca um cristal, e ele se parte entre os dedos.",
-  {"mage","A energia não chega. A marca está ligada à antiga estação da serra."},
-  {"hero","Você me trouxe até aqui. Tem que conseguir me levar de volta."},
-  "Ele fecha os olhos por um instante.",
-  {"mage","Eu vou tentar."},
-  "Elizabeth rompe o silêncio.",
-  {"elizabeth","Então vamos precisar encontrar essa estação."}
+  "O mago encosta a mão no cristal. Uma rachadura atravessa a pedra. A luz desaparece.",
+  {"hero","Não. Não, não... faz de novo!"},
+  "Ele tenta recolher os fragmentos. Um deles se desfaz entre seus dedos.",
+  {"mage","A energia não está chegando. Veja a marca. O símbolo pertence à estação da serra."},
+  "Você olha para o círculo vazio. A vontade de gritar é maior do que a de fazer outra pergunta.",
+  {"mage","Vou descobrir como abrir o caminho."},
+  "Elizabeth espera o mago sair de perto.",
+  {"elizabeth","Ei."},
+  "A voz dela já não parece a mesma da vitrine.",
+  {"elizabeth","Eu também sei como é esperar muito tempo para sair de um lugar. Vamos encontrar essa estação."}
  },{
   C("Pedir autorização para pesquisar a rede antiga","debt_7",{set={briefed=true,permit=true}}),
   C("Rever a situação e voltar ao corredor","castle",{requires={briefed=true}})
@@ -125,9 +132,11 @@ return function(W)
   C("Abandonar o torneio","guild")
  })
  S("arena_4","O círculo de combate",{
-  "A areia da arena cede sob suas botas. Bóris ergue o escudo e faz uma reverência. O árbitro se coloca entre os dois.",
+  "A arena ferve de vozes. Um vendedor passa pelas arquibancadas oferecendo amuletos contra impotência e ferimentos graves, nessa ordem. Bóris caminha até o centro, com uma lâmina de treino e um escudo gasto.",
   {"referee","Ao primeiro pedido de rendição, param. Entenderam?"},
-  "Bóris bate a lâmina contra o escudo. A multidão grita. Você reconhece o movimento de ombro que o treinador mostrou."
+  "Bóris bate a arma contra o escudo. Os tambores se calam. Você reconhece o movimento que o treinador havia demonstrado.",
+  {"elizabeth","Não se preocupe. Se você perder, pelo menos ninguém vai dizer que não se esforçou."},
+  "Você olha para a areia, para Bóris e para o árbitro. Agora o grito das arquibancadas parece bem distante."
  },{
   {label="Aceitar o duelo",enemy="duelist",win="arena_6",flee="guild",once="arena_duel"},
   C("Consultar o árbitro","arena_5"),
@@ -193,13 +202,15 @@ return function(W)
   C("Deixar a investigação para depois","tavern")
  })
  S("ghost_4","A memória de Mara",{
-  "A mulher no espelho estende a mão para o desenho. A imagem treme quando ela tenta falar.",
-  {"mara","A segunda saída... fecharam a segunda saída."},
-  "Ela aponta a linha interrompida. Depois procura alguma coisa sobre a mesa, sem conseguir tocar em nada.",
-  {"mara","O caderno. Minha aliança. Ele precisa saber que eu tentei voltar."},
-  "Você pergunta quem instalou a placa. A imagem balança a cabeça.",
+  "O espelho escurece, embora a lamparina continue acesa. A mulher surge atrás de seu reflexo. Tenta tocar o desenho de dois ramais, mas seus dedos atravessam o vidro.",
+  {"mara","Fecharam a segunda saída."},
+  "A voz chega tão baixa que você precisa aproximar o rosto. A imagem se estende na direção do caderno e da aliança.",
+  {"mara","Ele está me esperando?"},
+  "Você pergunta quem colocou a placa de metal. A mulher balança a cabeça.",
   {"mara","Não vi. Escrevi ao supervisor. Nunca recebi resposta."},
-  "Ela desaparece antes que você consiga fazer outra pergunta."
+  "A imagem começa a se desfazer. Ela volta a procurar a aliança.",
+  {"mara","Por favor. Diga a ele que tentei voltar."},
+  "Você olha para o próprio reflexo. O quarto parece frio de um jeito diferente."
  },{
   C("Prometer entregar os pertences","ghost_5",{set={ghost_promise=true,engineer_note=true}}),
   C("Registrar o relato e consultar Lilith","ghost_3",{set={engineer_note=true}}),
@@ -337,10 +348,12 @@ return function(W)
   C("Voltar à superfície","guild")
  })
  S("sewer_4","O guardião das migalhas",{
-  "O rato enorme se ergue quando você chega perto dos sacos. Uma das patas está ferida. Ele mostra os dentes, mas não avança.",
-  "Elizabeth fala baixinho dentro da bainha.",
-  {"elizabeth","Está defendendo comida. Olhe os pequenos atrás dele."},
-  "Você ouve o barulho da água e sente o peso do pão na mochila."
+  "O rato ergue a cabeça. Com os cristais presos ao dorso, tem o tamanho de um javali. Atrás dele, vários ratos menores se espremem entre as caixas. Uma das patas do animal está ferida.",
+  {"elizabeth","Não avance. Ele está defendendo os pequenos."},
+  "Você sente o cheiro da lama e olha para a saída inundada.",
+  "Elizabeth faz uma pausa.",
+  {"elizabeth","E, pelo amor dos deuses, se escreverem uma canção sobre isto, não permita que rimem Elizabeth com esgoto."},
+  "O animal mostra os dentes. Seu focinho se move quando sente o cheiro de comida."
  },{
   {label="Enfrentar o rato encantado",enemy="ratking",win="sewer_5",flee="guild",once="ratking"},
   C("Oferecer pão e liberar a saída","sewer_5",{consume="bread",set={rat_truce=true},once="rat_truce"}),
