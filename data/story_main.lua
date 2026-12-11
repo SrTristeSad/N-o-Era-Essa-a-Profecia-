@@ -297,7 +297,7 @@ return function(W)
  S("border","A aldeia da fronteira",{
   "A trilha termina diante de uma aldeia cercada de pilares apagados. Um velho com chifres arrasta dois baldes. Perto da primeira casa, uma mulher envolve a filha numa manta e bate uma pedra azul contra outra. Nenhuma acende.",
   "Um animal de seis patas corre entre as casas. Você se prepara para tirar a espada da bainha, mas ele para diante de um menino e se deita para receber carinho.",
-  "A curandeira abre a porta do posto. Seu olhar vai da carta às caixas de remédio que a mercadora carrega.",
+  "A curandeira abre a porta do posto. Seu olhar para nas roupas de Valdória e na bolsa de viagem.",
   {"healer","Você veio de Valdória?"},
   "Ela se levanta tão depressa que a cadeira cai. Mais pessoas se aproximam da janela, esperando a resposta."
  },{
@@ -467,8 +467,10 @@ return function(W)
   "A porta do Chifre Dourado range. Uma mulher adulta de chifres pequenos atravessa o salão com três canecas em cada mão. A cauda empurra uma cadeira para o lugar quando um cliente se levanta.",
   {"lilith","Não, querido. A cerveja custa três moedas. O que você está imaginando custa vergonha na cara."},
   "O cliente fica vermelho. Ela coloca a caneca no balcão e percebe você.",
-  {"lilith","Cara nova. E uma espada falante, pelo visto."},
-  {"elizabeth","Finalmente alguém que sabe reconhecer uma dama."},
+  {"lilith","Cara nova. Quer uma cerveja?"},
+  {"elizabeth","E a dama aqui não recebe nem um cumprimento?"},
+  "Lilith encara a espada, depois o seu rosto.",
+  {"lilith","Uma espada falante. Claro. Como se meus clientes já não falassem demais."},
   "Lilith observa a bainha, depois o seu rosto.",
   {"lilith","Duas bocas para alimentar e só uma carteira. Que situação triste."},
   "Ela apoia os cotovelos no balcão, sorrindo.",
